@@ -684,7 +684,9 @@ html, body {
 
           <!-- Upper & Lower Teeth -->
           <rect x="86" y="114" width="10" height="14" rx="3" fill="#FFFFFF" stroke="#D1D5DB" stroke-width="1.2"/>
-          <rect x="88" y="144" width="9" height="12" rx="3" fill="#FFFFFF" stroke="#D1D5DB" stroke-width="1.2"/>
+          <g id="lowerTeethGroup">
+            <rect x="88" y="144" width="9" height="12" rx="3" fill="#FFFFFF" stroke="#D1D5DB" stroke-width="1.2"/>
+          </g>
 
           <!-- Upper & Lower Lips (Animated transforms) -->
           <g id="upperLipGroup">
@@ -696,6 +698,7 @@ html, body {
 
           <!-- Dynamic Animated Tongue -->
           <path id="tonguePath" d="M 104 156 C 130 150, 168 152, 194 166 C 204 174, 208 188, 206 212 L 122 212 C 110 192, 100 172, 104 156 Z" fill="#EA7B86" stroke="#C6515E" stroke-width="2"/>
+          <path id="tongueGroove" d="" fill="none" stroke="#FFD3DA" stroke-width="3" stroke-linecap="round" opacity="0"/>
 
           <!-- Airflow Paths (Animated dashoffset) -->
           <path id="airOral" d="M 205 155 C 185 134, 145 128, 100 132 L 42 132" fill="none" stroke="#38BDF8" stroke-width="4" stroke-dasharray="7 6" stroke-linecap="round" opacity="0"/>
@@ -786,6 +789,7 @@ const ZONES = [
 
 // Neutral resting tongue coordinates: [p0x,p0y, c1x,c1y, c2x,c2y, p1x,p1y, c3x,c3y, c4x,c4y, p2x,p2y, p3x,p3y, c5x,c5y, c6x,c6y]
 const TONGUE_REST = [104,158, 130,154, 168,156, 194,168, 204,176, 208,190, 206,212, 122,212, 110,192, 100,172];
+const AIR_ORAL_DEFAULT = 'M 205 155 C 185 134, 145 128, 100 132 L 42 132';
 
 const PHONEMES = [
   {
@@ -798,7 +802,7 @@ const PHONEMES = [
     caption: '두 입술을 꼭 닫고 코로 "음~" 울림을 보내요',
     kidCue: '"맛있는 거 먹을 때 내는 음~ 소리예요!"',
     tip: '아랫입술과 윗입술을 가볍게 붙인 채 콧방울 옆에 손가락을 대어 떨림을 느끼게 해 주세요.',
-    speakText: '음, 마, 머, 모, 무',
+    speakText: '음',
     syllables: ['마', '머', '모', '무', '미'],
     words: [
       { pos: '첫소리', text: '모자', hl: '모' },
@@ -818,7 +822,7 @@ const PHONEMES = [
     caption: '두 입술을 살짝 붙였다가 부드럽게 터뜨려요',
     kidCue: '"비눗방울이 톡! 터지는 소리예요!"',
     tip: '입술에 힘을 너무 주지 않고 가볍게 다물었다 떼며 모음 "아"로 연결해 보세요.',
-    speakText: '브, 바, 버, 보, 부',
+    speakText: '브',
     syllables: ['바', '버', '보', '부', '비'],
     words: [
       { pos: '첫소리', text: '바나나', hl: '바' },
@@ -838,7 +842,7 @@ const PHONEMES = [
     caption: '입술에 힘을 꽉 모았다가 짧고 세게 "빠!" 내요',
     kidCue: '"자동차 경적 빵빵! 힘껏 누르는 소리예요!"',
     tip: '바람이 많이 나오지 않게 하면서 입술 긴장감을 높여 단단하게 발음하도록 돕습니다.',
-    speakText: '쁘, 빠, 뻐, 뽀, 뿌',
+    speakText: '쁘',
     syllables: ['빠', '뻐', '뽀', '뿌', '삐'],
     words: [
       { pos: '첫소리', text: '빵', hl: '빵' },
@@ -858,7 +862,7 @@ const PHONEMES = [
     caption: '두 입술을 붙였다가 바람을 "푸!" 세게 불어요',
     kidCue: '"촛불을 후~ 끄듯이 입술에서 바람이 팡!"',
     tip: '입 앞에 휴지나 손바닥을 대고 휴지가 크게 흔들리도록 바람 세기를 보여 주세요.',
-    speakText: '프, 파, 퍼, 포, 푸',
+    speakText: '프',
     syllables: ['파', '퍼', '포', '푸', '피'],
     words: [
       { pos: '첫소리', text: '포도', hl: '포' },
@@ -871,14 +875,14 @@ const PHONEMES = [
   {
     ch: 'ㄴ', zone: 'alveolar', manner: '잇몸소리 · 콧소리(비음)',
     sub: '혀끝을 윗잇몸에 대고 코로 울려요',
-    pin: [100, 118], lipMode: 'neutral',
-    tonguePts: [98,122, 116,126, 152,138, 190,156, 204,164, 208,182, 206,212, 120,212, 106,188, 94,142],
+    pin: [101, 118], lipMode: 'neutral',
+    tonguePts: [98,121, 110,119, 138,128, 184,152, 200,160, 208,180, 206,212, 122,212, 110,188, 99,148],
     air: 'nasal', vocal: true,
     steps: ['혀 준비', '혀끝 윗잇몸 닿기', '코로 "은~" 울림'],
     caption: '혀끝을 윗니 뒤 볼록한 잇몸에 붙이고 코로 울려요',
     kidCue: '"혀끝이 윗잇몸 의자에 앉아서 은~ 노래해요!"',
     tip: '치아 사이로 혀가 나오지 않게 하고, 콧등에 손가락을 대어 코 울림을 확인해 보세요.',
-    speakText: '은, 나, 너, 노, 누',
+    speakText: '은',
     syllables: ['나', '너', '노', '누', '니'],
     words: [
       { pos: '첫소리', text: '나비', hl: '나' },
@@ -891,14 +895,15 @@ const PHONEMES = [
   {
     ch: 'ㄷ', zone: 'alveolar', manner: '잇몸소리 · 예사소리',
     sub: '혀끝을 윗잇몸에 붙였다가 떼어요',
-    pin: [100, 118], lipMode: 'neutral',
-    tonguePts: [98,121, 116,125, 152,138, 190,156, 204,164, 208,182, 206,212, 120,212, 106,188, 94,140],
+    pin: [101, 118], lipMode: 'neutral',
+    tonguePts: [98,121, 110,119, 138,128, 184,152, 200,160, 208,180, 206,212, 122,212, 110,188, 99,148],
+    airPath: 'M 204 154 C 184 134, 150 131, 116 129 C 106 128, 98 130, 90 133 L 42 133',
     air: 'oral', vocal: false,
     steps: ['혀 준비', '윗잇몸 딱 붙이기', '톡! 떼며 소리'],
     caption: '혀끝을 윗잇몸에 딱 붙였다가 가볍게 떼어요',
     kidCue: '"혀끝으로 윗잇몸 문을 똑똑 두드리는 소리!"',
     tip: 'ㄱ과 ㄷ을 헷갈릴 때는 거울을 보고 혀끝이 보이는지 함께 확인하면 좋아요.',
-    speakText: '드, 다, 더, 도, 두',
+    speakText: '드',
     syllables: ['다', '더', '도', '두', '디'],
     words: [
       { pos: '첫소리', text: '다리', hl: '다' },
@@ -911,14 +916,15 @@ const PHONEMES = [
   {
     ch: 'ㄸ', zone: 'alveolar', manner: '잇몸소리 · 된소리',
     sub: '혀끝에 힘을 주어 윗잇몸에서 강하게 떼어요',
-    pin: [100, 118], lipMode: 'neutral',
-    tonguePts: [98,121, 116,125, 152,138, 190,156, 204,164, 208,182, 206,212, 120,212, 106,188, 94,140],
+    pin: [101, 118], lipMode: 'neutral',
+    tonguePts: [98,121, 110,119, 138,128, 184,152, 200,160, 208,180, 206,212, 122,212, 110,188, 99,148],
+    airPath: 'M 204 154 C 184 134, 150 131, 116 129 C 106 128, 98 130, 90 133 L 42 133',
     air: 'oral', vocal: false,
     steps: ['혀끝 힘 모으기', '윗잇몸 꽉 누르기', '힘차게 "따!"'],
     caption: '혀끝을 윗잇몸에 꽉 눌렀다가 세게 튕겨요',
     kidCue: '"작은 북을 딱! 딱! 치는 단단한 소리!"',
     tip: '바람이 새지 않도록 혀끝에 힘을 모아 짧고 강하게 "따!" 하고 떼게 유도하세요.',
-    speakText: '뜨, 따, 떠, 또, 뚜',
+    speakText: '뜨',
     syllables: ['따', '떠', '또', '뚜', '띠'],
     words: [
       { pos: '첫소리', text: '딸기', hl: '딸' },
@@ -931,14 +937,15 @@ const PHONEMES = [
   {
     ch: 'ㅌ', zone: 'alveolar', manner: '잇몸소리 · 거센소리',
     sub: '혀끝을 떼면서 바람을 세게 내보내요',
-    pin: [100, 118], lipMode: 'neutral',
-    tonguePts: [98,121, 116,125, 152,138, 190,156, 204,164, 208,182, 206,212, 120,212, 106,188, 94,140],
+    pin: [101, 118], lipMode: 'neutral',
+    tonguePts: [98,121, 110,119, 138,128, 184,152, 200,160, 208,180, 206,212, 122,212, 110,188, 99,148],
+    airPath: 'M 204 154 C 184 134, 150 131, 116 129 C 106 128, 98 130, 90 133 L 42 133',
     air: 'oral', vocal: false,
     steps: ['혀 준비', '윗잇몸 막기', '거센 바람 "타!"'],
     caption: '혀끝을 윗잇몸에서 떼며 입 밖으로 바람을 세게 뿜어요',
     kidCue: '"기차 바퀴가 칙칙폭폭! 타~ 하고 바람이 나가요!"',
     tip: '손등이나 휴지를 입 앞에 대고 ㄷ보다 바람이 훨씬 세게 나오는 차이를 보여 주세요.',
-    speakText: '트, 타, 터, 토, 투',
+    speakText: '트',
     syllables: ['타', '터', '토', '투', '티'],
     words: [
       { pos: '첫소리', text: '토끼', hl: '토' },
@@ -951,14 +958,15 @@ const PHONEMES = [
   {
     ch: 'ㅅ', zone: 'alveolar', manner: '잇몸소리 · 마찰음',
     sub: '혀끝과 윗잇몸 사이 좁은 틈으로 바람을 보내요',
-    pin: [96, 122], lipMode: 'neutral',
-    tonguePts: [98,130, 122,130, 156,140, 192,158, 204,166, 208,182, 206,212, 122,212, 110,188, 96,150],
+    pin: [100, 119], lipMode: 'neutral', jaw: 7, groove: true,
+    tonguePts: [99,125, 108,118, 130,122, 170,148, 194,153, 206,168, 206,212, 122,212, 112,190, 98,166],
+    airPath: 'M 212 160 C 200 140, 186 138, 170 143 C 150 138, 136 125, 118 119 C 108 116, 102 121, 96 130 C 93 133, 88 134, 82 134 L 42 134',
     air: 'oral', vocal: false,
     steps: ['치아 살짝 모으기', '좁은 틈 만들기', '길게 "스~" 바람'],
     caption: '윗니와 아랫니를 살짝 모으고 혀 가운데로 바람을 길게 보내요',
     kidCue: '"아기 뱀이 스~ 하고 쉬지 않고 부는 소리예요!"',
     tip: '빨대를 앞니 사이에 살짝 대고 바람이 가운데로 모이게 연습하면 측음화·치간음화를 줄일 수 있어요.',
-    speakText: '스, 사, 서, 소, 수',
+    speakText: '스',
     syllables: ['사', '서', '소', '수', '시'],
     words: [
       { pos: '첫소리', text: '사과', hl: '사' },
@@ -971,14 +979,15 @@ const PHONEMES = [
   {
     ch: 'ㅆ', zone: 'alveolar', manner: '잇몸소리 · 된마찰음',
     sub: '잇몸 틈에 힘을 주어 날카롭게 바람을 보내요',
-    pin: [96, 122], lipMode: 'neutral',
-    tonguePts: [98,128, 122,128, 156,140, 192,158, 204,166, 208,182, 206,212, 122,212, 110,188, 96,148],
+    pin: [100, 118], lipMode: 'neutral', jaw: 8, groove: true,
+    tonguePts: [99,124, 108,117, 130,121, 170,147, 194,152, 206,167, 206,212, 122,212, 112,190, 98,165],
+    airPath: 'M 212 160 C 200 140, 186 138, 170 142 C 150 137, 136 124, 118 118 C 108 115, 102 120, 96 129 C 93 133, 88 134, 82 134 L 42 134',
     air: 'oral', vocal: false,
     steps: ['입꼬리 당기기', '좁은 틈 힘주기', '날카롭게 "쓰!"'],
     caption: '입꼬리를 옆으로 당기고 좁은 틈으로 힘있게 "쓰!" 내요',
     kidCue: '"바람이 씽! 하고 아주 빠르게 지나가는 소리!"',
     tip: 'ㅅ 소리를 먼저 길게 낸 다음 배에 힘을 주면서 짧고 강하게 "싸!"로 이어 보세요.',
-    speakText: '쓰, 싸, 써, 쏘, 쑤',
+    speakText: '쓰',
     syllables: ['싸', '써', '쏘', '쑤', '씨'],
     words: [
       { pos: '첫소리', text: '쌀', hl: '쌀' },
@@ -991,14 +1000,15 @@ const PHONEMES = [
   {
     ch: 'ㄹ', zone: 'alveolar', manner: '잇몸소리 · 유음',
     sub: '혀끝을 윗잇몸에 가볍게 톡 튕기거나 대어요',
-    pin: [104, 117], lipMode: 'neutral',
-    tonguePts: [104,121, 120,128, 156,142, 192,158, 204,166, 208,182, 206,212, 122,212, 110,188, 100,144],
+    pin: [101, 118], lipMode: 'neutral',
+    tonguePts: [101,121, 112,120, 142,130, 186,154, 202,162, 208,182, 206,212, 122,212, 110,188, 100,148],
+    airPath: 'M 204 154 C 184 134, 150 131, 116 129 C 106 128, 98 130, 90 133 L 42 133',
     air: 'oral', vocal: true,
     steps: ['혀끝 들기', '윗잇몸 가볍게 톡!', '내려오며 소리'],
     caption: '어중에서는 혀끝이 윗잇몸을 한 번 톡! 치고 내려와요',
     kidCue: '"혀끝이 윗잇몸에 톡! 춤추고 내려오는 소리!"',
     tip: '모음 사이 "아라, 오로"처럼 어중 위치부터 시작해 혀끝 탄설 움직임을 연습하는 것이 쉬워요.',
-    speakText: '을, 라, 러, 로, 루',
+    speakText: '을',
     syllables: ['라', '러', '로', '루', '리'],
     words: [
       { pos: '어중', text: '오리', hl: '리' },
@@ -1011,14 +1021,15 @@ const PHONEMES = [
   {
     ch: 'ㅈ', zone: 'palatal', manner: '센입천장소리 · 예사소리',
     sub: '혓바닥 앞쪽을 딱딱한 입천장에 대었다 떼어요',
-    pin: [130, 110], lipMode: 'pucker',
-    tonguePts: [108,136, 126,112, 158,118, 190,152, 204,164, 208,182, 206,212, 122,212, 112,188, 104,156],
+    pin: [138, 112], lipMode: 'pucker',
+    tonguePts: [104,138, 124,104, 158,98, 192,150, 204,160, 208,182, 206,212, 122,212, 112,188, 102,160],
+    airPath: 'M 206 160 C 198 140, 184 136, 172 141 C 160 132, 150 114, 138 110 C 128 109, 118 116, 112 124 C 108 131, 100 134, 90 134 L 42 134',
     air: 'oral', vocal: false,
     steps: ['입술 살짝 오므리기', '센입천장 닿기', '미끄러지며 "즈"'],
     caption: '입을 살짝 오므리고 혓바닥 앞쪽을 센입천장에 붙였다 떼어요',
     kidCue: '"입술을 살짝 내밀고 즈~ 하고 미끄러지는 소리!"',
     tip: 'ㅅ(잇몸)보다 혀가 조금 더 뒤로, 입술은 살짝 내미는 모양을 거울로 같이 확인해 주세요.',
-    speakText: '즈, 자, 저, 조, 주',
+    speakText: '즈',
     syllables: ['자', '저', '조', '주', '지'],
     words: [
       { pos: '첫소리', text: '자동차', hl: '자' },
@@ -1031,14 +1042,15 @@ const PHONEMES = [
   {
     ch: 'ㅉ', zone: 'palatal', manner: '센입천장소리 · 된소리',
     sub: '혓바닥을 입천장에 꽉 붙였다가 강하게 떼어요',
-    pin: [130, 110], lipMode: 'pucker',
-    tonguePts: [108,134, 126,110, 158,116, 190,152, 204,164, 208,182, 206,212, 122,212, 112,188, 104,156],
+    pin: [138, 112], lipMode: 'pucker',
+    tonguePts: [104,138, 124,104, 158,98, 192,150, 204,160, 208,182, 206,212, 122,212, 112,188, 102,160],
+    airPath: 'M 206 160 C 198 140, 184 136, 172 141 C 160 132, 150 114, 138 110 C 128 109, 118 116, 112 124 C 108 131, 100 134, 90 134 L 42 134',
     air: 'oral', vocal: false,
     steps: ['혓바닥 힘 모으기', '입천장 꽉 붙이기', '힘차게 "짜!"'],
     caption: '혓바닥 앞쪽에 힘을 주어 센입천장에서 힘껏 떼어요',
     kidCue: '"짜잔! 하고 깜짝 등장할 때 내는 힘찬 소리!"',
     tip: '바람이 흩어지지 않도록 혓바닥 가운데를 모아 짧게 "짜!" 하고 터뜨리게 해 주세요.',
-    speakText: '쯔, 짜, 쩌, 쪼, 쭈',
+    speakText: '쯔',
     syllables: ['짜', '쩌', '쪼', '쭈', '찌'],
     words: [
       { pos: '첫소리', text: '짜장면', hl: '짜' },
@@ -1051,14 +1063,15 @@ const PHONEMES = [
   {
     ch: 'ㅊ', zone: 'palatal', manner: '센입천장소리 · 거센소리',
     sub: '입천장에서 혀를 떼며 바람을 세게 내보내요',
-    pin: [130, 110], lipMode: 'pucker',
-    tonguePts: [108,136, 126,112, 158,118, 190,152, 204,164, 208,182, 206,212, 122,212, 112,188, 104,156],
+    pin: [138, 112], lipMode: 'pucker',
+    tonguePts: [104,138, 124,104, 158,98, 192,150, 204,160, 208,182, 206,212, 122,212, 112,188, 102,160],
+    airPath: 'M 206 160 C 198 140, 184 136, 172 141 C 160 132, 150 114, 138 110 C 128 109, 118 116, 112 124 C 108 131, 100 134, 90 134 L 42 134',
     air: 'oral', vocal: false,
     steps: ['입술 살짝 내밀기', '센입천장 닿기', '거센 바람 "차!"'],
     caption: '혓바닥을 센입천장에서 떼면서 입 밖으로 바람을 크게 불어요',
     kidCue: '"칙칙폭폭! 기차가 출발할 때 내는 ㅊ 소리!"',
     tip: '휴지를 입 앞에 대고 "차!" 했을 때 휴지가 펄럭이는 것을 보여 주면 금방 이해해요.',
-    speakText: '츠, 차, 처, 초, 추',
+    speakText: '츠',
     syllables: ['차', '처', '초', '추', '치'],
     words: [
       { pos: '첫소리', text: '치즈', hl: '치' },
@@ -1071,14 +1084,15 @@ const PHONEMES = [
   {
     ch: 'ㄱ', zone: 'velar', manner: '여린입천장소리 · 예사소리',
     sub: '혀 뒤쪽(혀뿌리)을 여린입천장에 붙였다 떼어요',
-    pin: [184, 114], lipMode: 'neutral',
-    tonguePts: [108,158, 132,146, 168,116, 194,120, 206,128, 210,165, 206,212, 122,212, 112,192, 104,172],
+    pin: [191, 116], lipMode: 'neutral',
+    tonguePts: [108,156, 132,144, 168,115, 195,119, 206,128, 210,165, 206,212, 122,212, 112,192, 104,172],
+    airPath: 'M 203 140 C 199 124, 190 117, 178 118 C 168 118, 160 125, 150 130 C 138 133, 126 134, 110 133 L 42 133',
     air: 'oral', vocal: false,
     steps: ['혀끝 아래 두기', '혀 뒤쪽 올리기', '톡! 떼며 "그"'],
     caption: '혀끝은 아래에 두고 혀 뒤쪽을 들어 여린입천장에 대었다 떼어요',
     kidCue: '"목 안쪽에서 물방울이 톡! 하고 올라오는 소리!"',
     tip: '혀끝이 자꾸 올라가 ㄷ으로 바뀔 때는 고개를 살짝 젖히고 가글하듯 "아~그"부터 유도해 보세요.',
-    speakText: '그, 가, 거, 고, 구',
+    speakText: '그',
     syllables: ['가', '거', '고', '구', '기'],
     words: [
       { pos: '첫소리', text: '가방', hl: '가' },
@@ -1091,14 +1105,15 @@ const PHONEMES = [
   {
     ch: 'ㄲ', zone: 'velar', manner: '여린입천장소리 · 된소리',
     sub: '혀 뒤쪽에 힘을 꽉 주었다가 강하게 떼어요',
-    pin: [184, 114], lipMode: 'neutral',
-    tonguePts: [108,158, 132,146, 168,115, 194,119, 206,128, 210,165, 206,212, 122,212, 112,192, 104,172],
+    pin: [191, 116], lipMode: 'neutral',
+    tonguePts: [108,156, 132,144, 168,115, 195,119, 206,128, 210,165, 206,212, 122,212, 112,192, 104,172],
+    airPath: 'M 203 140 C 199 124, 190 117, 178 118 C 168 118, 160 125, 150 130 C 138 133, 126 134, 110 133 L 42 133',
     air: 'oral', vocal: false,
     steps: ['혀 뒤 힘 모으기', '여린입천장 꽉!', '세게 "까!"'],
     caption: '혀 뒤쪽을 여린입천장에 힘있게 붙였다가 짧고 세게 떼어요',
     kidCue: '"까마귀가 까악! 하고 힘차게 우는 소리예요!"',
     tip: '엄지로 턱 아래 부드러운 부분을 살짝 받쳐 혀 뒤가 올라가는 느낌을 느끼게 도울 수 있어요.',
-    speakText: '끄, 까, 꺼, 꼬, 꾸',
+    speakText: '끄',
     syllables: ['까', '꺼', '꼬', '꾸', '끼'],
     words: [
       { pos: '첫소리', text: '꼬리', hl: '꼬' },
@@ -1111,14 +1126,15 @@ const PHONEMES = [
   {
     ch: 'ㅋ', zone: 'velar', manner: '여린입천장소리 · 거센소리',
     sub: '혀 뒤쪽을 떼면서 입 안 바람을 세게 내보내요',
-    pin: [184, 114], lipMode: 'neutral',
-    tonguePts: [108,158, 132,146, 168,116, 194,120, 206,128, 210,165, 206,212, 122,212, 112,192, 104,172],
+    pin: [191, 116], lipMode: 'neutral',
+    tonguePts: [108,156, 132,144, 168,115, 195,119, 206,128, 210,165, 206,212, 122,212, 112,192, 104,172],
+    airPath: 'M 203 140 C 199 124, 190 117, 178 118 C 168 118, 160 125, 150 130 C 138 133, 126 134, 110 133 L 42 133',
     air: 'oral', vocal: false,
     steps: ['혀 뒤 올리기', '입 안 공기 모으기', '시원하게 "카!"'],
     caption: '혀 뒤쪽이 떨어지면서 시원하게 바람이 밖으로 나와요',
     kidCue: '"시원한 콜라 마시고 크~ 하는 소리예요!"',
     tip: '혀끝은 아랫니 뒤에 편안히 두고 목 안쪽에서 바람을 크게 내보내는 연습을 해요.',
-    speakText: '크, 카, 커, 코, 쿠',
+    speakText: '크',
     syllables: ['카', '커', '코', '쿠', '키'],
     words: [
       { pos: '첫소리', text: '코끼리', hl: '코' },
@@ -1131,14 +1147,14 @@ const PHONEMES = [
   {
     ch: 'ㅇ', zone: 'velar', manner: '여린입천장소리 · 받침 콧소리',
     sub: '혀 뒤쪽을 여린입천장에 대고 코로 울려요 (받침)',
-    pin: [186, 116], lipMode: 'neutral',
-    tonguePts: [108,158, 132,146, 168,116, 194,120, 206,128, 210,165, 206,212, 122,212, 112,192, 104,172],
+    pin: [192, 116], lipMode: 'neutral',
+    tonguePts: [108,156, 132,144, 168,115, 195,119, 206,128, 210,165, 206,212, 122,212, 112,192, 104,172],
     air: 'nasal', vocal: true,
     steps: ['입 열기', '혀 뒤쪽 막기', '코로 "응~" 울림'],
     caption: '받침으로 쓰일 때 혀 뒤쪽을 올려 막고 코로 "응~" 울려요',
     kidCue: '"고개 끄덕이며 응~ 하고 대답하는 소리!"',
     tip: '초성 ㅇ은 소리가 없고, 받침 ㅇ(공, 방, 빵)에서만 연구개 비음이 납니다.',
-    speakText: '응, 앙, 엉, 옹, 웅',
+    speakText: '응',
     syllables: ['앙', '엉', '옹', '웅', '잉'],
     words: [
       { pos: '받침', text: '공', hl: '공' },
@@ -1153,12 +1169,13 @@ const PHONEMES = [
     sub: '입과 혀를 편안히 두고 목에서 따뜻한 바람을 내보내요',
     pin: [212, 178], lipMode: 'neutral',
     tonguePts: [104,158, 130,154, 168,156, 194,168, 204,176, 208,190, 206,212, 122,212, 110,192, 100,172],
+    airPath: 'M 214 182 C 206 160, 188 144, 164 137 C 140 132, 112 132, 90 133 L 42 133',
     air: 'oral', vocal: false,
     steps: ['입·혀 편안히', '목청 좁히기', '따뜻한 "하~" 입김'],
     caption: '입을 벌리고 목 안쪽에서 "하~" 따뜻한 입김을 불어요',
     kidCue: '"추울 때 손에 호호~ 따뜻한 입김 부는 소리!"',
     tip: '손바닥을 입 앞에 대고 따뜻한 입김이 닿는 느낌을 먼저 경험하게 하면 쉽게 유도돼요.',
-    speakText: '흐, 하, 허, 호, 후',
+    speakText: '흐',
     syllables: ['하', '허', '호', '후', '히'],
     words: [
       { pos: '첫소리', text: '하마', hl: '하' },
@@ -1197,6 +1214,19 @@ function buildTonguePath(pts) {
   return `M ${pts[0].toFixed(1)} ${pts[1].toFixed(1)} C ${pts[2].toFixed(1)} ${pts[3].toFixed(1)}, ${pts[4].toFixed(1)} ${pts[5].toFixed(1)}, ${pts[6].toFixed(1)} ${pts[7].toFixed(1)} C ${pts[8].toFixed(1)} ${pts[9].toFixed(1)}, ${pts[10].toFixed(1)} ${pts[11].toFixed(1)}, ${pts[12].toFixed(1)} ${pts[13].toFixed(1)} L ${pts[14].toFixed(1)} ${pts[15].toFixed(1)} C ${pts[16].toFixed(1)} ${pts[17].toFixed(1)}, ${pts[18].toFixed(1)} ${pts[19].toFixed(1)}, ${pts[0].toFixed(1)} ${pts[1].toFixed(1)} Z`;
 }
 
+function buildGroovePath(pts) {
+  // Lighter channel along the tongue's midline (fricatives): top curve shifted down inside the tongue
+  const seg = [];
+  for (let i = 0; i <= 8; i++) {
+    const t = 0.14 + (0.86 - 0.14) * (i / 8);
+    const mt = 1 - t;
+    const x = mt*mt*mt*pts[0] + 3*mt*mt*t*pts[2] + 3*mt*t*t*pts[4] + t*t*t*pts[6];
+    const y = mt*mt*mt*pts[1] + 3*mt*mt*t*pts[3] + 3*mt*t*t*pts[5] + t*t*t*pts[7] + 6;
+    seg.push(`${x.toFixed(1)} ${y.toFixed(1)}`);
+  }
+  return 'M ' + seg.join(' L ');
+}
+
 function lerpPts(a, b, t) {
   return a.map((v, i) => v + (b[i] - v) * t);
 }
@@ -1226,7 +1256,7 @@ function stepAnimation(now) {
   } else if (raw < 0.90) {
     phaseIdx = 2;
     const rt = (raw - 0.60) / 0.30;
-    contact = p.ch === 'ㅅ' || p.ch === 'ㅆ' || p.air === 'nasal' ? 1 - rt * 0.35 : 1 - easeInOut(rt) * 0.85;
+    contact = p.groove ? 1 - rt * 0.10 : (p.air === 'nasal' ? 1 - rt * 0.2 : 1 - easeInOut(rt) * 0.85);
     airPower = Math.sin(rt * Math.PI);
   } else {
     phaseIdx = 0;
@@ -1239,25 +1269,38 @@ function stepAnimation(now) {
   const pts = lerpPts(TONGUE_REST, p.tonguePts, contact);
   document.getElementById('tonguePath').setAttribute('d', buildTonguePath(pts));
 
-  // Animate lips
+  // Midline groove for fricatives (narrow air channel on the tongue)
+  const grooveEl = document.getElementById('tongueGroove');
+  if (p.groove) {
+    grooveEl.setAttribute('d', buildGroovePath(pts));
+    grooveEl.setAttribute('opacity', Math.min(1, 0.75 * Math.max(contact * 0.9, airPower)).toFixed(2));
+  } else {
+    grooveEl.setAttribute('opacity', '0');
+  }
+
+  // Animate lips & lower jaw
   const upperLip = document.getElementById('upperLipGroup');
   const lowerLip = document.getElementById('lowerLipGroup');
+  const lowerTeeth = document.getElementById('lowerTeethGroup');
+  const jawUp = (p.jaw || 0) * contact;
+  if (lowerTeeth) lowerTeeth.setAttribute('transform', `translate(0, ${(-jawUp).toFixed(1)})`);
   if (p.lipMode === 'close' || p.lipMode === 'pop') {
     const closeAmt = p.lipMode === 'close' ? contact : (raw < 0.60 ? contact : Math.max(0, 1 - (raw - 0.60) * 4));
     upperLip.setAttribute('transform', `translate(0, ${(closeAmt * 11).toFixed(1)})`);
-    lowerLip.setAttribute('transform', `translate(0, ${(-closeAmt * 12).toFixed(1)})`);
+    lowerLip.setAttribute('transform', `translate(0, ${(-closeAmt * 12 - jawUp).toFixed(1)})`);
   } else if (p.lipMode === 'pucker') {
     const push = contact * -5;
     upperLip.setAttribute('transform', `translate(${push.toFixed(1)}, 0)`);
-    lowerLip.setAttribute('transform', `translate(${push.toFixed(1)}, 0)`);
+    lowerLip.setAttribute('transform', `translate(${push.toFixed(1)}, ${(-jawUp).toFixed(1)})`);
   } else {
     upperLip.setAttribute('transform', 'translate(0, 0)');
-    lowerLip.setAttribute('transform', 'translate(0, 0)');
+    lowerLip.setAttribute('transform', `translate(0, ${(-jawUp).toFixed(1)})`);
   }
 
   // Animate airflow
   const airOral = document.getElementById('airOral');
   const airNasal = document.getElementById('airNasal');
+  airOral.setAttribute('d', p.airPath || AIR_ORAL_DEFAULT);
   const dashOffset = -((now / 28) * speedMul) % 26;
   if (p.air === 'oral') {
     airOral.setAttribute('opacity', (airPower * 0.95).toFixed(2));
@@ -1271,9 +1314,10 @@ function stepAnimation(now) {
 
   // Vocal waves & Pin pulse
   document.getElementById('vocalWaves').setAttribute('opacity', p.vocal ? (0.35 + 0.65 * Math.max(contact, airPower)).toFixed(2) : '0');
-  const ringR = 8 + contact * 6 + airPower * 3;
+  const ringR = 5 + contact * 4.5;
   document.getElementById('pinRing').setAttribute('r', ringR.toFixed(1));
-  document.getElementById('pinRing').setAttribute('opacity', (0.3 + contact * 0.5).toFixed(2));
+  document.getElementById('pinRing').setAttribute('opacity', Math.max(0.22, 0.25 + contact * 0.45 - airPower * 0.42).toFixed(2));
+  document.getElementById('pinCore').setAttribute('opacity', Math.max(0.4, 1 - airPower * 0.6).toFixed(2));
 
   // Phase bar
   for (let i = 0; i < 3; i++) {
