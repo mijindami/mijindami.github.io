@@ -1,0 +1,2192 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<title>겨울 신체 놀이터 4종 게임 · 카메라 모션</title>
+<style>
+/*
+  own-look 세 가지 후보:
+  1. 눈 덮인 야외 스키장 슬로프 — 맑은 겨울 하늘빛(#CFEAFF)과 하얀 눈밭(#FFFFFF), 나무·깃발 포인트
+  2. 따뜻한 목재 산장 칠판 — 짙은 전나무 초록과 나무 프레임, 분필 글씨
+  3. 빙판 위 아케이드 보드 — 짙은 밤하늘 네이비와 네온 얼음빛
+
+  선택: 1번 '눈 덮인 야외 스키장 슬로프' — 5~7세 아이들이 치료실이나 집에서 열었을 때
+  가장 밝고 신나며 눈밭·과녁·제설·북극곰 4종 게임이 한 공간 안에 자연스럽게 어울리는 무대.
+  바탕색은 맑은 겨울 하늘~눈빛(#D8EFFF -> #F4FAFF), 다크모드는 밤 눈밭(#0E1D30).
+  모든 게임은 이 눈밭 무대 위에 올라가며 제목은 Jua, 본문은 Pretendard를 쓴다.
+*/
+:root {
+  --sky-top: #cbe8ff;
+  --sky-bot: #f2f9ff;
+  --surface: #ffffff;
+  --surface-soft: #eef7ff;
+  --ink: #10243a;
+  --ink-sub: #47627d;
+  --border: #b8daf5;
+  --accent: #0b74de;
+  --accent-dark: #0757aa;
+  --accent-soft: #dceeff;
+  --warm: #ff6b4a;
+  --gold: #f59e0b;
+  --mint: #10b981;
+  --danger: #e11d48;
+  --shadow: 0 10px 26px rgba(16, 48, 84, 0.12);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --sky-top: #0b192c;
+    --sky-bot: #132842;
+    --surface: #18314f;
+    --surface-soft: #1f3c5e;
+    --ink: #f1f7ff;
+    --ink-sub: #a8c4e0;
+    --border: #2c527a;
+    --accent: #4aa3ff;
+    --accent-dark: #2584e8;
+    --accent-soft: #1c3f66;
+    --shadow: 0 10px 26px rgba(0, 0, 0, 0.35);
+  }
+}
+
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; user-select: none; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+  font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif;
+  background: linear-gradient(180deg, var(--sky-top) 0%, var(--sky-bot) 100%);
+  color: var(--ink);
+  overflow-x: hidden;
+}
+
+body {
+  padding-bottom: calc(20px + env(safe-area-inset-bottom));
+}
+
+.app-wrap {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 14px 16px calc(24px + env(safe-area-inset-bottom));
+}
+
+/* Header */
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.brand-title {
+  font-family: 'Jua', 'Pretendard', sans-serif;
+  font-size: clamp(22px, 4.8vw, 30px);
+  line-height: 1.15;
+  margin: 0;
+  color: var(--ink);
+}
+
+.brand-sub {
+  font-size: 13px;
+  color: var(--ink-sub);
+  margin-top: 2px;
+}
+
+.top-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.pill-btn {
+  min-height: 44px;
+  padding: 0 14px;
+  border-radius: 999px;
+  border: 2px solid var(--border);
+  background: var(--surface);
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  box-shadow: 0 3px 0 var(--border);
+  transition: transform 0.08s ease;
+}
+
+.pill-btn:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--border); }
+.pill-btn.active { background: var(--accent); color: #fff; border-color: var(--accent-dark); box-shadow: 0 3px 0 var(--accent-dark); }
+
+/* Home Hub */
+.hero-banner {
+  background: var(--surface);
+  border: 2px solid var(--border);
+  border-radius: 24px;
+  padding: 16px 18px;
+  box-shadow: var(--shadow);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  margin-bottom: 16px;
+  flex-wrap: wrap;
+}
+
+.hero-stats {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.stat-chip {
+  background: var(--surface-soft);
+  border: 1.5px solid var(--border);
+  border-radius: 16px;
+  padding: 8px 14px;
+  font-weight: 700;
+  font-size: 15px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.diff-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.diff-btn {
+  min-height: 44px;
+  padding: 0 14px;
+  border-radius: 14px;
+  border: 2px solid var(--border);
+  background: var(--surface-soft);
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.diff-btn.active {
+  background: var(--accent);
+  color: #fff;
+  border-color: var(--accent-dark);
+}
+
+.game-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 14px;
+}
+
+.game-card {
+  background: var(--surface);
+  border: 2.5px solid var(--border);
+  border-radius: 24px;
+  padding: 18px;
+  box-shadow: var(--shadow);
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  text-align: left;
+  transition: transform 0.12s ease, border-color 0.12s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.game-card:active { transform: scale(0.98); }
+.game-card:hover { border-color: var(--accent); }
+
+.game-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.game-emoji {
+  font-size: 38px;
+  line-height: 1;
+}
+
+.best-badge {
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-weight: 800;
+  font-size: 13px;
+  padding: 5px 10px;
+  border-radius: 999px;
+}
+
+.game-name {
+  font-family: 'Jua', 'Pretendard', sans-serif;
+  font-size: 22px;
+  margin: 0;
+  color: var(--ink);
+}
+
+.game-desc {
+  font-size: 14px;
+  line-height: 1.45;
+  color: var(--ink-sub);
+  margin: 0;
+}
+
+.game-carol {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--accent);
+  margin-top: auto;
+  padding-top: 6px;
+}
+
+.note-box {
+  margin-top: 16px;
+  background: var(--surface-soft);
+  border: 1.5px dashed var(--border);
+  border-radius: 18px;
+  padding: 12px 16px;
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: var(--ink-sub);
+}
+
+/* Stage View */
+.stage-screen { display: none; }
+.stage-screen.active { display: block; }
+.home-screen.hidden { display: none; }
+
+.stage-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 10px;
+  flex-wrap: wrap;
+}
+
+.stage-title-wrap {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.stage-title {
+  font-family: 'Jua', 'Pretendard', sans-serif;
+  font-size: 22px;
+  margin: 0;
+}
+
+.hud-bar {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.hud-box {
+  background: var(--surface);
+  border: 2px solid var(--border);
+  border-radius: 16px;
+  padding: 8px 10px;
+  text-align: center;
+}
+
+.hud-label {
+  font-size: 12px;
+  color: var(--ink-sub);
+  font-weight: 700;
+}
+
+.hud-val {
+  font-family: 'Jua', 'Pretendard', sans-serif;
+  font-size: 22px;
+  color: var(--ink);
+  line-height: 1.15;
+}
+
+.canvas-frame {
+  position: relative;
+  width: 100%;
+  background: #e9f6ff;
+  border: 3px solid var(--border);
+  border-radius: 26px;
+  overflow: hidden;
+  box-shadow: var(--shadow);
+  touch-action: none;
+}
+
+canvas#gameCanvas {
+  display: block;
+  width: 100%;
+  height: min(62vh, 520px);
+  min-height: 360px;
+  touch-action: none;
+}
+
+.stage-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(16, 36, 58, 0.56);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  z-index: 5;
+}
+
+.stage-overlay.hidden { display: none; }
+
+.overlay-card {
+  background: var(--surface);
+  color: var(--ink);
+  border: 2.5px solid var(--border);
+  border-radius: 26px;
+  padding: 22px 20px;
+  max-width: 380px;
+  width: 100%;
+  text-align: center;
+  box-shadow: var(--shadow);
+}
+
+.overlay-emoji { font-size: 46px; line-height: 1.1; margin-bottom: 6px; }
+
+.overlay-title {
+  font-family: 'Jua', 'Pretendard', sans-serif;
+  font-size: 25px;
+  margin: 0 0 8px;
+}
+
+.overlay-text {
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--ink-sub);
+  margin: 0 0 16px;
+}
+
+.mode-switch {
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+  margin-bottom: 14px;
+}
+
+.primary-btn {
+  min-height: 50px;
+  padding: 0 24px;
+  width: 100%;
+  border-radius: 16px;
+  border: none;
+  background: var(--accent);
+  color: #fff;
+  font-family: 'Jua', 'Pretendard', sans-serif;
+  font-size: 20px;
+  cursor: pointer;
+  box-shadow: 0 4px 0 var(--accent-dark);
+}
+
+.primary-btn:active { transform: translateY(2px); box-shadow: 0 2px 0 var(--accent-dark); }
+
+/* Touch Controls below canvas */
+.touch-controls {
+  margin-top: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.dpad-group {
+  display: flex;
+  gap: 8px;
+  flex: 1;
+}
+
+.pad-btn {
+  flex: 1;
+  min-height: 56px;
+  border-radius: 18px;
+  border: 2px solid var(--border);
+  background: var(--surface);
+  color: var(--ink);
+  font-family: 'Jua', 'Pretendard', sans-serif;
+  font-size: 20px;
+  cursor: pointer;
+  box-shadow: 0 4px 0 var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.pad-btn:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--border); background: var(--accent-soft); }
+
+.control-hint {
+  margin-top: 8px;
+  text-align: center;
+  font-size: 13px;
+  color: var(--ink-sub);
+  font-weight: 600;
+}
+
+/* ===== 카메라 모션 (추가) ===== */
+.camera-panel {
+  background: var(--surface);
+  border: 2px solid var(--border);
+  border-radius: 24px;
+  padding: 14px 18px 16px;
+  box-shadow: var(--shadow);
+  margin-bottom: 16px;
+}
+
+.cam-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.cam-title {
+  font-family: 'Jua', 'Pretendard', sans-serif;
+  font-size: 20px;
+  margin: 0 0 2px;
+  color: var(--ink);
+}
+
+.cam-sub {
+  margin: 0;
+  font-size: 13px;
+  color: var(--ink-sub);
+  line-height: 1.45;
+}
+
+.cam-status {
+  margin-top: 10px;
+  padding: 10px 12px;
+  border-radius: 14px;
+  background: var(--surface-soft);
+  border: 1.5px solid var(--border);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.5;
+  color: var(--ink);
+}
+
+.cam-status.ok {
+  background: rgba(16, 185, 129, 0.12);
+  border-color: rgba(16, 185, 129, 0.5);
+  color: #047857;
+}
+
+.cam-status.warn {
+  background: rgba(245, 158, 11, 0.14);
+  border-color: rgba(245, 158, 11, 0.55);
+  color: #92400e;
+}
+
+@media (prefers-color-scheme: dark) {
+  .cam-status.ok { color: #6ee7b7; }
+  .cam-status.warn { color: #fcd34d; }
+}
+
+.cam-options {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.seg-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.seg-label {
+  font-size: 13.5px;
+  font-weight: 800;
+  color: var(--ink-sub);
+  min-width: 88px;
+}
+
+.seg-group {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.seg-btn {
+  min-height: 40px;
+  padding: 0 12px;
+  border-radius: 12px;
+  border: 2px solid var(--border);
+  background: var(--surface-soft);
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 13.5px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.seg-btn.active {
+  background: var(--accent);
+  color: #fff;
+  border-color: var(--accent-dark);
+}
+
+.seg-btn:active { transform: translateY(1px); }
+
+.cam-op-val {
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--accent);
+  min-width: 42px;
+  text-align: right;
+}
+
+input#camOpacityRange {
+  flex: 1;
+  min-width: 120px;
+  height: 32px;
+  accent-color: var(--accent);
+}
+
+input#camOpacityRange:disabled { opacity: 0.45; }
+
+.cam-meter-wrap {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.zone-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 14px);
+  grid-template-rows: repeat(2, 14px);
+  gap: 4px;
+  flex-shrink: 0;
+}
+
+.zone-dot {
+  display: block;
+  border-radius: 50%;
+  background: var(--surface-soft);
+  border: 1.5px solid var(--border);
+  transition: background 0.1s ease, transform 0.1s ease;
+}
+
+.zone-dot.warm { background: #ffe08a; border-color: var(--gold); }
+.zone-dot.hot { background: var(--mint); border-color: #059669; transform: scale(1.15); }
+
+.meter {
+  flex: 1;
+  height: 14px;
+  border-radius: 999px;
+  background: var(--surface-soft);
+  border: 1.5px solid var(--border);
+  overflow: hidden;
+}
+
+.meter-fill {
+  height: 100%;
+  width: 0%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #38bdf8, var(--mint));
+  transition: width 0.08s linear;
+}
+
+.cam-tip {
+  margin: 10px 0 0;
+  font-size: 12.5px;
+  color: var(--ink-sub);
+  line-height: 1.5;
+}
+
+/* 무대 캔버스 안의 카메라 화면 레이어 (좌우 반전) */
+.canvas-frame { isolation: isolate; }
+
+.canvas-frame #camVideo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scaleX(-1);
+  opacity: 0;
+  display: block;
+  pointer-events: none;
+  z-index: 1;
+  background: #dceeff;
+  transition: opacity 0.18s ease;
+}
+
+.canvas-frame.cam-background #camVideo {
+  opacity: var(--cam-op, 0.45);
+}
+
+.canvas-frame.cam-preview #camVideo {
+  inset: 10px 10px auto auto;
+  width: 128px;
+  height: 96px;
+  opacity: 0.95;
+  border-radius: 14px;
+  border: 2.5px solid rgba(255, 255, 255, 0.95);
+  box-shadow: 0 6px 16px rgba(16, 48, 84, 0.28);
+  z-index: 4;
+}
+
+canvas#gameCanvas {
+  position: relative;
+  z-index: 2;
+}
+
+.motion-hint {
+  margin-top: 8px;
+  text-align: center;
+  font-size: 13.5px;
+  font-weight: 700;
+  line-height: 1.5;
+  color: var(--ink-sub);
+  background: var(--surface-soft);
+  border: 1.5px dashed var(--border);
+  border-radius: 14px;
+  padding: 8px 12px;
+}
+
+.motion-hint.ok {
+  color: #047857;
+  border-color: rgba(16, 185, 129, 0.55);
+  border-style: solid;
+  background: rgba(16, 185, 129, 0.10);
+}
+
+.motion-hint.warn {
+  color: #92400e;
+  border-color: rgba(245, 158, 11, 0.6);
+  border-style: solid;
+  background: rgba(245, 158, 11, 0.14);
+}
+
+@media (prefers-color-scheme: dark) {
+  .motion-hint.ok { color: #6ee7b7; }
+  .motion-hint.warn { color: #fcd34d; }
+}
+</style>
+</head>
+<body>
+<div class="app-wrap">
+  <header class="topbar">
+    <div class="brand">
+      <div>
+        <h1 class="brand-title">❄️ 겨울 신체 놀이터</h1>
+        <div class="brand-sub">카메라 모션·터치·키보드로 즐기는 겨울 게임 4종</div>
+      </div>
+    </div>
+    <div class="top-actions">
+      <button type="button" class="pill-btn active" id="soundBtn" aria-pressed="true">🎵 캐롤 켜짐</button>
+    </div>
+  </header>
+
+  <!-- HOME -->
+  <section class="home-screen" id="homeScreen">
+    <div class="hero-banner">
+      <div class="hero-stats">
+        <div class="stat-chip">⭐ 모은 별 <span id="totalStars">0</span>개</div>
+      </div>
+      <div class="diff-row" role="group" aria-label="나이 난이도">
+        <button type="button" class="diff-btn" data-diff="easy">5세 (느림)</button>
+        <button type="button" class="diff-btn active" data-diff="normal">6세 (보통)</button>
+        <button type="button" class="diff-btn" data-diff="hard">7세+ (빠름)</button>
+      </div>
+    </div>
+
+    <!-- 카메라 모션 설정 -->
+    <section class="camera-panel" id="cameraPanel" aria-label="카메라 모션 설정">
+      <div class="cam-head">
+        <div>
+          <h2 class="cam-title">📷 카메라 모션 플레이</h2>
+          <p class="cam-sub">몸과 손을 움직여서 게임을 조작해요. 카메라 영상은 이 기기 안에서만 쓰고 저장하거나 다른 곳으로 보내지 않아요.</p>
+        </div>
+        <button type="button" class="pill-btn" id="camToggleBtn" aria-pressed="false">📷 카메라 켜기</button>
+      </div>
+      <div class="cam-status" id="camStatus">카메라가 꺼져 있어요.</div>
+      <div class="cam-options">
+        <div class="seg-row">
+          <span class="seg-label">움직임 민감도</span>
+          <div class="seg-group" role="group" aria-label="움직임 민감도">
+            <button type="button" class="seg-btn" data-sens="weak">약함</button>
+            <button type="button" class="seg-btn active" data-sens="normal">보통</button>
+            <button type="button" class="seg-btn" data-sens="sensitive">민감</button>
+          </div>
+        </div>
+        <div class="seg-row">
+          <span class="seg-label">카메라 화면</span>
+          <div class="seg-group" role="group" aria-label="카메라 화면 표시">
+            <button type="button" class="seg-btn active" data-display="preview">작은 미리보기</button>
+            <button type="button" class="seg-btn" data-display="background">게임 배경</button>
+            <button type="button" class="seg-btn" data-display="off">화면 숨김</button>
+          </div>
+        </div>
+        <div class="seg-row">
+          <label class="seg-label" for="camOpacityRange">배경 투명도</label>
+          <input type="range" id="camOpacityRange" min="15" max="90" step="5" value="45">
+          <span class="cam-op-val" id="camOpacityVal">45%</span>
+        </div>
+      </div>
+      <div class="cam-meter-wrap">
+        <div class="zone-grid" id="zoneGrid" aria-hidden="true">
+          <span class="zone-dot"></span><span class="zone-dot"></span><span class="zone-dot"></span>
+          <span class="zone-dot"></span><span class="zone-dot"></span><span class="zone-dot"></span>
+        </div>
+        <div class="meter" aria-hidden="true"><div class="meter-fill" id="motionMeterFill"></div></div>
+      </div>
+      <p class="cam-tip">💡 게임 중에는 무대 위쪽 <strong>👁 화면</strong> 버튼으로 미리보기 · 게임 배경 · 화면 숨김을 빠르게 바꿀 수 있어요. 카메라를 못 켜도 터치·버튼·키보드로 그대로 놀 수 있어요.</p>
+    </section>
+
+    <div class="game-grid">
+      <button type="button" class="game-card" data-game="ski">
+        <div class="game-card-top">
+          <span class="game-emoji">⛷️</span>
+          <span class="best-badge">최고 <span id="best-ski">0</span>점</span>
+        </div>
+        <h2 class="game-name">1. 신나는 스키 게임</h2>
+        <p class="game-desc">상하좌우로 움직이며 나무와 눈사람을 피해 눈 덮인 슬로프를 달려요!</p>
+        <div class="game-carol">🎵 배경 캐롤 · 징글벨</div>
+      </button>
+
+      <button type="button" class="game-card" data-game="snowball">
+        <div class="game-card-top">
+          <span class="game-emoji">🎯</span>
+          <span class="best-badge">최고 <span id="best-snowball">0</span>점</span>
+        </div>
+        <h2 class="game-name">2. 눈싸움 과녁 맞히기</h2>
+        <p class="game-desc">눈덩이를 던져 얼음에 갇힌 동물 친구들을 구하고 단계별 과녁을 맞혀요!</p>
+        <div class="game-carol">🎵 배경 캐롤 · 창밖을 보라</div>
+      </button>
+
+      <button type="button" class="game-card" data-game="shovel">
+        <div class="game-card-top">
+          <span class="game-emoji">❄️</span>
+          <span class="best-badge">최고 <span id="best-shovel">0</span>%</span>
+        </div>
+        <h2 class="game-name">3. 제설 대작전</h2>
+        <p class="game-desc">화면에 쌓인 눈을 쓱쓱 치워요! 혼자 도전하거나 친구와 둘이 대결해요.</p>
+        <div class="game-carol">🎵 배경 캐롤 · 루돌프 사슴코</div>
+      </button>
+
+      <button type="button" class="game-card" data-game="bear">
+        <div class="game-card-top">
+          <span class="game-emoji">🐻‍❄️</span>
+          <span class="best-badge">최고 <span id="best-bear">0</span>점</span>
+        </div>
+        <h2 class="game-name">4. 북극곰의 물고기 받기</h2>
+        <p class="game-desc">좌우로 움직이며 얼음 조각은 피하고 맛있는 물고기를 쏙쏙 받아요!</p>
+        <div class="game-carol">🎵 배경 캐롤 · 울면 안 돼</div>
+      </button>
+    </div>
+
+    <div class="note-box">
+      💡 <strong>조작 안내</strong>: 이 파일은 브라우저(크롬·사파리)에서 바로 여는 <strong>카메라 모션 버전</strong>이에요. <strong>📷 카메라 켜기</strong>를 누르고 권한 창에서 <strong>허용</strong>을 누르면 몸과 손을 움직여서 놀 수 있어요. 카메라 없이도 손가락으로 <strong>터치·드래그</strong>, 아래 <strong>큰 방향 버튼</strong>, <strong>방향키</strong>, 스키·북극곰 게임에서는 <strong>폰 기울이기</strong>로 즐길 수 있어요.
+    </div>
+  </section>
+
+  <!-- STAGE -->
+  <section class="stage-screen" id="stageScreen">
+    <div class="stage-header">
+      <div class="stage-title-wrap">
+        <button type="button" class="pill-btn" id="backBtn">← 놀이터</button>
+        <h2 class="stage-title" id="stageTitle">게임</h2>
+      </div>
+      <div class="top-actions">
+        <button type="button" class="pill-btn" id="camQuickBtn" aria-pressed="false">📷 카메라 꺼짐</button>
+        <button type="button" class="pill-btn" id="camViewBtn" style="display:none;">👁 미리보기</button>
+        <button type="button" class="pill-btn" id="tiltBtn" style="display:none;">📱 기울기 꺼짐</button>
+        <button type="button" class="pill-btn" id="restartBtn">↻ 다시</button>
+      </div>
+    </div>
+
+    <div class="hud-bar">
+      <div class="hud-box">
+        <div class="hud-label" id="hud1Label">점수</div>
+        <div class="hud-val" id="hud1Val">0</div>
+      </div>
+      <div class="hud-box">
+        <div class="hud-label" id="hud2Label">남은 시간</div>
+        <div class="hud-val" id="hud2Val">30초</div>
+      </div>
+      <div class="hud-box">
+        <div class="hud-label" id="hud3Label">목표</div>
+        <div class="hud-val" id="hud3Val">1단계</div>
+      </div>
+    </div>
+
+    <div class="canvas-frame" id="canvasFrame">
+      <video id="camVideo" playsinline muted autoplay aria-hidden="true"></video>
+      <canvas id="gameCanvas"></canvas>
+      <div class="stage-overlay" id="stageOverlay">
+        <div class="overlay-card">
+          <div class="overlay-emoji" id="ovEmoji">⛷️</div>
+          <h3 class="overlay-title" id="ovTitle">신나는 스키 게임</h3>
+          <p class="overlay-text" id="ovText">설명</p>
+          <div class="mode-switch" id="shovelModeSwitch" style="display:none;">
+            <button type="button" class="diff-btn active" data-smode="solo">1인 도전</button>
+            <button type="button" class="diff-btn" data-smode="versus">2인 대결</button>
+          </div>
+          <button type="button" class="primary-btn" id="startBtn">게임 시작!</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="touch-controls" id="touchControls">
+      <div class="dpad-group" id="dpadGroup">
+        <button type="button" class="pad-btn" id="btnLeft">◀ 왼쪽</button>
+        <button type="button" class="pad-btn" id="btnUp" style="display:none;">▲ 위</button>
+        <button type="button" class="pad-btn" id="btnDown" style="display:none;">▼ 아래</button>
+        <button type="button" class="pad-btn" id="btnRight">오른쪽 ▶</button>
+      </div>
+    </div>
+    <div class="control-hint" id="controlHint">화면을 손가락으로 직접 드래그하거나 아래 버튼·방향키로 움직여 보세요!</div>
+    <div class="motion-hint" id="motionHint">📷 카메라를 켜면 몸을 움직여 놀 수 있어요.</div>
+  </section>
+</div>
+<canvas id="camAnalysis" width="64" height="48" hidden aria-hidden="true"></canvas>
+
+<script>
+(function() {
+  // ---------- Storage ----------
+  const KEYS = {
+    stars: 'winter_pg_stars',
+    ski: 'winter_pg_best_ski',
+    snowball: 'winter_pg_best_snowball',
+    shovel: 'winter_pg_best_shovel',
+    bear: 'winter_pg_best_bear'
+  };
+
+  function getNum(k) {
+    const v = parseInt(localStorage.getItem(k) || '0', 10);
+    return Number.isFinite(v) ? v : 0;
+  }
+  function setNum(k, v) {
+    localStorage.setItem(k, String(v));
+  }
+
+  function refreshHomeStats() {
+    document.getElementById('totalStars').textContent = getNum(KEYS.stars);
+    document.getElementById('best-ski').textContent = getNum(KEYS.ski);
+    document.getElementById('best-snowball').textContent = getNum(KEYS.snowball);
+    document.getElementById('best-shovel').textContent = getNum(KEYS.shovel);
+    document.getElementById('best-bear').textContent = getNum(KEYS.bear);
+  }
+  refreshHomeStats();
+
+  // ---------- Audio (Web Audio Carols & SFX, safe on iOS) ----------
+  let soundEnabled = true;
+  let audioCtx = null;
+  let bgmTimer = null;
+  let bgmStep = 0;
+
+  const NOTE = {
+    C4: 261.63, D4: 293.66, E4: 329.63, F4: 349.23, G4: 392.00, A4: 440.00, B4: 493.88,
+    C5: 523.25, D5: 587.33, E5: 659.25, F5: 698.46, G5: 783.99, A5: 880.00, R: 0
+  };
+
+  const CAROLS = {
+    ski: [ // Jingle Bells
+      ['E4',1],['E4',1],['E4',2],['E4',1],['E4',1],['E4',2],
+      ['E4',1],['G4',1],['C4',1.5],['D4',0.5],['E4',4],
+      ['F4',1],['F4',1],['F4',1.5],['F4',0.5],['F4',1],['E4',1],['E4',1],['E4',1],
+      ['E4',1],['D4',1],['D4',1],['E4',1],['D4',2],['G4',2]
+    ],
+    snowball: [ // 창밖을 보라
+      ['G4',1],['E4',1],['G4',1],['E4',1],['C5',2],['G4',2],
+      ['A4',1],['G4',1],['F4',1],['E4',1],['D4',4],
+      ['E4',1],['F4',1],['G4',1],['E4',1],['A4',2],['G4',2],
+      ['F4',1],['E4',1],['D4',1],['D4',1],['C4',4]
+    ],
+    shovel: [ // Rudolph
+      ['G4',0.5],['A4',1],['G4',0.5],['E4',1],['C5',1],['A4',1],['G4',2],
+      ['G4',0.5],['A4',0.5],['G4',0.5],['A4',0.5],['G4',1],['C5',1],['B4',3],
+      ['F4',0.5],['G4',1],['F4',0.5],['D4',1],['B4',1],['A4',1],['G4',2]
+    ],
+    bear: [ // Santa Claus Is Comin' to Town
+      ['G4',0.5],['E4',0.5],['F4',0.5],['G4',1],['G4',1],['G4',1],['A4',0.5],['B4',0.5],
+      ['C5',1],['C5',1],['C5',2],
+      ['E4',0.5],['F4',0.5],['G4',1],['G4',1],['G4',1],['A4',0.5],['G4',0.5],
+      ['F4',1],['F4',1],['F4',2]
+    ]
+  };
+
+  function ensureAudio() {
+    if (!soundEnabled) return null;
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return null;
+    if (!audioCtx) audioCtx = new AC();
+    if (audioCtx.state === 'suspended') audioCtx.resume().catch(() => {});
+    return audioCtx;
+  }
+
+  function playTone(freq, dur, type = 'triangle', vol = 0.08) {
+    const ctx = ensureAudio();
+    if (!ctx || !freq) return;
+    const now = ctx.currentTime;
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.type = type;
+    osc.frequency.setValueAtTime(freq, now);
+    gain.gain.setValueAtTime(0.001, now);
+    gain.gain.exponentialRampToValueAtTime(vol, now + 0.02);
+    gain.gain.exponentialRampToValueAtTime(0.001, now + dur);
+    osc.connect(gain);
+    gain.connect(ctx.destination);
+    osc.start(now);
+    osc.stop(now + dur + 0.03);
+  }
+
+  function playSfx(kind) {
+    if (!soundEnabled) return;
+    if (kind === 'good') { playTone(659.25, 0.1, 'sine', 0.12); setTimeout(() => playTone(880, 0.14, 'sine', 0.12), 70); }
+    else if (kind === 'hit') { playTone(180, 0.18, 'sawtooth', 0.1); }
+    else if (kind === 'throw') { playTone(420, 0.08, 'sine', 0.09); }
+    else if (kind === 'win') {
+      [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => setTimeout(() => playTone(f, 0.18, 'triangle', 0.13), i * 100));
+    }
+  }
+
+  function stopBgm() {
+    if (bgmTimer) { clearTimeout(bgmTimer); bgmTimer = null; }
+  }
+
+  function startBgm(gameId) {
+    stopBgm();
+    if (!soundEnabled || !CAROLS[gameId]) return;
+    const seq = CAROLS[gameId];
+    bgmStep = 0;
+    function nextNote() {
+      if (!soundEnabled || currentGame !== gameId || !running) return;
+      const [n, beats] = seq[bgmStep % seq.length];
+      bgmStep++;
+      const ms = beats * 260;
+      if (NOTE[n]) playTone(NOTE[n], (ms / 1000) * 0.85, 'triangle', 0.055);
+      bgmTimer = setTimeout(nextNote, ms);
+    }
+    nextNote();
+  }
+
+  const soundBtn = document.getElementById('soundBtn');
+  soundBtn.addEventListener('click', () => {
+    soundEnabled = !soundEnabled;
+    soundBtn.classList.toggle('active', soundEnabled);
+    soundBtn.setAttribute('aria-pressed', String(soundEnabled));
+    soundBtn.textContent = soundEnabled ? '🎵 캐롤 켜짐' : '🔇 소리 꺼짐';
+    if (!soundEnabled) stopBgm();
+    else if (running && currentGame) startBgm(currentGame);
+  });
+
+  // ---------- Global State ----------
+  let difficulty = 'normal'; // easy | normal | hard
+  let currentGame = null;
+  let shovelMode = 'solo'; // solo | versus
+  let running = false;
+  let rafId = null;
+  let lastTime = 0;
+  let tiltEnabled = false;
+  let tiltX = 0, tiltY = 0;
+
+  const DIFF_MULT = { easy: 0.72, normal: 1.0, hard: 1.35 };
+
+  document.querySelectorAll('.diff-btn[data-diff]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.diff-btn[data-diff]').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      difficulty = btn.dataset.diff;
+    });
+  });
+
+  document.querySelectorAll('.diff-btn[data-smode]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.diff-btn[data-smode]').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      shovelMode = btn.dataset.smode;
+      updateMotionHint();
+    });
+  });
+
+  // ---------- Camera Motion State (getUserMedia + frame difference) ----------
+  const camVideo = document.getElementById('camVideo');
+  const canvasFrame = document.getElementById('canvasFrame');
+  const camAnalysis = document.getElementById('camAnalysis');
+  const aCtx = camAnalysis.getContext('2d', { willReadFrequently: true });
+
+  const AW = 64, AH = 48;          // 숨겨진 분석용 캔버스 해상도 (4:3, 가볍게)
+  const GCOLS = 6, GROWS = 3;      // 모션 격자: 6열 x 3행 (좌우 반전된 화면 기준)
+  const PIXEL_DIFF = 30;           // 픽셀 밝기 차이가 이보다 크면 '움직임'으로 셈
+  const SENS_TRIGGER = { weak: 0.080, normal: 0.046, sensitive: 0.028 };
+  const CAM_FPS = 15;              // 몸 움직임 분석은 초당 15프레임이면 충분
+
+  let camStream = null;
+  let cameraActive = false;
+  let camStarting = false;
+  let camErrorMsg = '';
+  let camDisplay = 'preview';      // off | preview | background
+  let camSensitivity = 'normal';   // weak | normal | sensitive
+  let camOpacity = 0.45;
+  let camRaf = null;
+  let camLastTick = 0;
+  let lastGlobalFire = 0;
+  let lastShovelMotionSfx = 0;
+  const lastZoneFire = [0, 0, 0, 0, 0, 0];
+
+  const prevLuma = new Uint8ClampedArray(AW * AH);
+  let hasPrevLuma = false;
+  const hitScratch = new Float32Array(GCOLS * GROWS);
+  const cellPixels = new Float32Array(GCOLS * GROWS);
+  const cellAct = new Float32Array(GCOLS * GROWS);
+  const zoneAct = new Float32Array(6);  // 눈싸움 과녁용 3열 x 2행 구역
+  const colMap = new Uint8Array(AW);
+  const rowMap = new Uint8Array(AH);
+  (function buildMotionMaps() {
+    for (let x = 0; x < AW; x++) {
+      const rawCol = Math.min(GCOLS - 1, Math.floor(x * GCOLS / AW));
+      colMap[x] = GCOLS - 1 - rawCol;   // 카메라 화면은 scaleX(-1) 좌우 반전이라 열을 뒤집어 맞춘다
+    }
+    for (let y = 0; y < AH; y++) rowMap[y] = Math.min(GROWS - 1, Math.floor(y * GROWS / AH));
+    for (let y = 0; y < AH; y++) {
+      for (let x = 0; x < AW; x++) cellPixels[rowMap[y] * GCOLS + colMap[x]] += 1;
+    }
+  })();
+
+  const motion = { x: 0.5, y: 0.5, strength: 0, vx: 0, vy: 0, raw: 0 };
+  const zoneDotEls = Array.from(document.querySelectorAll('#zoneGrid .zone-dot'));
+  const motionMeterFill = document.getElementById('motionMeterFill');
+
+  // ---------- Camera Motion Engine ----------
+  function camErrorMessage(err) {
+    const name = (err && err.name) ? err.name : '';
+    if (name === 'NotAllowedError' || name === 'PermissionDeniedError' || name === 'SecurityError') {
+      return '카메라 권한이 허용되지 않았어요. 주소창 옆의 카메라 아이콘을 눌러 "허용"을 선택한 뒤 [📷 카메라 켜기]를 다시 눌러 주세요. 지금은 터치·키보드로 계속 놀 수 있어요!';
+    }
+    if (name === 'NotFoundError' || name === 'DevicesNotFoundError') {
+      return '사용할 수 있는 카메라를 찾지 못했어요. 카메라를 연결한 뒤 다시 시도해 주시고, 지금은 터치·키보드로 계속 놀 수 있어요!';
+    }
+    if (name === 'NotReadableError' || name === 'TrackStartError' || name === 'AbortError') {
+      return '다른 프로그램(화상회의 등)이 카메라를 사용 중이에요. 그 프로그램을 닫고 다시 시도해 주세요. 지금은 터치·키보드로 계속 놀 수 있어요!';
+    }
+    if (name === 'OverconstrainedError' || name === 'ConstraintNotSatisfiedError') {
+      return '이 카메라가 요청한 화면 크기를 지원하지 않아요. 다른 카메라를 연결하거나 터치·키보드로 계속 놀아 주세요!';
+    }
+    return '카메라를 시작할 수 없어요. 이 파일을 크롬(Chrome)이나 사파리(Safari)에서 열고, 권한 창이 뜨면 "허용"을 눌러 주세요. 태블릿·휴대폰에서 파일을 바로 열었을 때 카메라가 막히면 노트북(PC)의 크롬에서 열어 보세요. 지금은 터치·키보드로 계속 놀 수 있어요!';
+  }
+
+  function stopStreamTracks() {
+    if (camStream) {
+      camStream.getTracks().forEach(function (t) { try { t.stop(); } catch (_) {} });
+      camStream = null;
+    }
+  }
+
+  function resetMotionState() {
+    motion.x = 0.5; motion.y = 0.5; motion.strength = 0; motion.vx = 0; motion.vy = 0; motion.raw = 0;
+    cellAct.fill(0); zoneAct.fill(0);
+    hasPrevLuma = false;
+    lastGlobalFire = 0;
+    for (let i = 0; i < lastZoneFire.length; i++) lastZoneFire[i] = 0;
+    zoneDotEls.forEach(function (d) { d.classList.remove('warm', 'hot'); });
+    if (motionMeterFill) motionMeterFill.style.width = '0%';
+  }
+
+  async function startCamera() {
+    if (cameraActive || camStarting) return;
+    camErrorMsg = '';
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+      camErrorMsg = '이 브라우저 또는 주소에서는 카메라를 열 수 없어요. 크롬(Chrome)이나 사파리(Safari)에서 이 파일을 열어 보세요. (태블릿·휴대폰에서 파일을 바로 열면 카메라가 막힐 수 있어요. 노트북의 크롬에서 열면 잘 돼요.) 지금은 터치·키보드로 계속 놀 수 있어요!';
+      syncCameraUI();
+      return;
+    }
+    camStarting = true;
+    syncCameraUI();
+    try {
+      const stream = await navigator.mediaDevices.getUserMedia({
+        video: { facingMode: 'user', width: { ideal: 320 }, height: { ideal: 240 } },
+        audio: false
+      });
+      camStream = stream;
+      camVideo.srcObject = stream;
+      camVideo.muted = true;
+      camVideo.playsInline = true;
+      try { await camVideo.play(); } catch (_) {}
+      cameraActive = true;
+      camStarting = false;
+      resetMotionState();
+      syncCameraUI();
+      if (camRaf) cancelAnimationFrame(camRaf);
+      camLastTick = 0;
+      camRaf = requestAnimationFrame(camLoop);
+    } catch (err) {
+      camStarting = false;
+      cameraActive = false;
+      camErrorMsg = camErrorMessage(err);
+      stopStreamTracks();
+      try { camVideo.srcObject = null; } catch (_) {}
+      syncCameraUI();
+    }
+  }
+
+  function stopCamera() {
+    cameraActive = false;
+    camStarting = false;
+    stopStreamTracks();
+    try { camVideo.srcObject = null; } catch (_) {}
+    if (camRaf) { cancelAnimationFrame(camRaf); camRaf = null; }
+    resetMotionState();
+    syncCameraUI();
+  }
+
+  function toggleCamera() {
+    if (cameraActive || camStarting) stopCamera();
+    else startCamera();
+  }
+
+  function setCamDisplay(mode) {
+    if (mode !== 'off' && mode !== 'preview' && mode !== 'background') mode = 'preview';
+    camDisplay = mode;
+    syncCameraUI();
+  }
+
+  function cycleCamDisplay() {
+    camDisplay = camDisplay === 'preview' ? 'background' : (camDisplay === 'background' ? 'off' : 'preview');
+    syncCameraUI();
+  }
+
+  function setCamSensitivity(s) {
+    if (!SENS_TRIGGER[s]) s = 'normal';
+    camSensitivity = s;
+    syncCameraUI();
+  }
+
+  function camStatusText() {
+    if (cameraActive) return '🟢 카메라가 켜져 있어요! 몸을 움직이면 아래 점(왼쪽·가운데·오른쪽)과 막대가 반응해요. 영상은 이 기기 안에서만 쓰고 저장하거나 보내지 않아요.';
+    if (camStarting) return '⏳ 카메라를 켜는 중… 브라우저 위쪽에 뜨는 권한 창에서 "허용"을 눌러 주세요.';
+    if (camErrorMsg) return '⚠️ ' + camErrorMsg;
+    return '카메라가 꺼져 있어요. [📷 카메라 켜기]를 누르면 몸을 움직여서 게임을 조작할 수 있어요. 카메라 없이 터치·키보드로도 바로 놀 수 있어요.';
+  }
+
+  function motionHintForGame() {
+    if (currentGame === 'ski') return '몸과 손을 왼쪽·오른쪽·위·아래로 움직이면 스키어가 따라 움직여요!';
+    if (currentGame === 'bear') return '몸과 손을 왼쪽·오른쪽으로 움직이면 북극곰이 따라 움직여요!';
+    if (currentGame === 'snowball') return '과녁 쪽(왼쪽/가운데/오른쪽 · 위/아래)에서 손을 흔들면 눈덩이가 날아가요!';
+    if (currentGame === 'shovel') {
+      return shovelMode === 'versus'
+        ? '왼쪽 절반(파랑팀 1P)과 오른쪽 절반(빨강팀 2P)에서 각자 손을 흔들어 눈을 치워요!'
+        : '손을 흔드는 곳의 눈이 치워져요! 많이 움직일수록 더 빨리 치워져요!';
+    }
+    return '';
+  }
+
+  function updateMotionHint() {
+    const el = document.getElementById('motionHint');
+    if (!el) return;
+    if (cameraActive) {
+      el.textContent = '📷 카메라 모션 켜짐 — ' + motionHintForGame();
+      el.classList.add('ok');
+      el.classList.remove('warn');
+    } else if (camStarting) {
+      el.textContent = '⏳ 카메라를 켜는 중… 권한 창에서 "허용"을 눌러 주세요.';
+      el.classList.remove('ok', 'warn');
+    } else if (camErrorMsg) {
+      el.textContent = '⚠️ ' + camErrorMsg;
+      el.classList.add('warn');
+      el.classList.remove('ok');
+    } else {
+      el.textContent = '📷 카메라를 켜면 몸을 움직여 놀 수 있어요. (위쪽 [📷 카메라] 버튼) 지금은 터치·키보드로 놀아요!';
+      el.classList.remove('ok', 'warn');
+    }
+  }
+
+  function refreshPausedStage() {
+    if (!running && currentGame && gState && typeof gState.time === 'number') {
+      try { renderFrame(0); } catch (_) {}
+    }
+  }
+
+  function syncCameraUI() {
+    const camToggleBtn = document.getElementById('camToggleBtn');
+    const camQuickBtn = document.getElementById('camQuickBtn');
+    const camViewBtn = document.getElementById('camViewBtn');
+    const camStatusEl = document.getElementById('camStatus');
+
+    if (camToggleBtn) {
+      camToggleBtn.textContent = (cameraActive || camStarting) ? '📷 카메라 끄기' : '📷 카메라 켜기';
+      camToggleBtn.classList.toggle('active', cameraActive || camStarting);
+      camToggleBtn.setAttribute('aria-pressed', String(cameraActive || camStarting));
+    }
+    if (camQuickBtn) {
+      camQuickBtn.textContent = cameraActive ? '📷 카메라 켜짐' : (camStarting ? '⏳ 카메라…' : '📷 카메라 꺼짐');
+      camQuickBtn.classList.toggle('active', cameraActive);
+      camQuickBtn.setAttribute('aria-pressed', String(cameraActive));
+    }
+    if (camViewBtn) {
+      camViewBtn.style.display = cameraActive ? 'inline-flex' : 'none';
+      camViewBtn.textContent = camDisplay === 'background' ? '👁 배경 화면' : (camDisplay === 'off' ? '👁 화면 숨김' : '👁 미리보기');
+      camViewBtn.classList.toggle('active', camDisplay !== 'off');
+    }
+    if (camStatusEl) {
+      camStatusEl.textContent = camStatusText();
+      camStatusEl.classList.toggle('ok', cameraActive && !camErrorMsg);
+      camStatusEl.classList.toggle('warn', !cameraActive && !!camErrorMsg);
+    }
+    document.querySelectorAll('.seg-btn[data-display]').forEach(function (b) {
+      b.classList.toggle('active', b.dataset.display === camDisplay);
+    });
+    document.querySelectorAll('.seg-btn[data-sens]').forEach(function (b) {
+      b.classList.toggle('active', b.dataset.sens === camSensitivity);
+    });
+    canvasFrame.classList.toggle('cam-background', cameraActive && camDisplay === 'background');
+    canvasFrame.classList.toggle('cam-preview', cameraActive && camDisplay === 'preview');
+    canvasFrame.style.setProperty('--cam-op', String(camOpacity));
+    const opacityRange = document.getElementById('camOpacityRange');
+    const opacityVal = document.getElementById('camOpacityVal');
+    if (opacityRange) opacityRange.disabled = !(cameraActive && camDisplay === 'background');
+    if (opacityVal) opacityVal.textContent = Math.round(camOpacity * 100) + '%';
+    updateMotionHint();
+    refreshPausedStage();
+  }
+
+  function camLoop(now) {
+    if (!cameraActive) { camRaf = null; return; }
+    camRaf = requestAnimationFrame(camLoop);
+    if (!camLastTick) camLastTick = now;
+    if (now - camLastTick < 1000 / CAM_FPS) return;
+    const dt = Math.min(0.25, (now - camLastTick) / 1000);
+    camLastTick = now;
+    analyzeCameraFrame(dt, now);
+  }
+
+  function analyzeCameraFrame(dt, now) {
+    if (!camVideo || camVideo.readyState < 2 || !camVideo.videoWidth) return;
+    aCtx.drawImage(camVideo, 0, 0, AW, AH);
+    let data;
+    try { data = aCtx.getImageData(0, 0, AW, AH).data; } catch (_) { return; }
+
+    hitScratch.fill(0);
+    let changed = 0, sumW = 0, sumX = 0, sumY = 0;
+
+    for (let y = 0; y < AH; y++) {
+      const rowOff = y * AW;
+      const grow = rowMap[y];
+      for (let x = 0; x < AW; x++) {
+        const i = rowOff + x;
+        const p = i * 4;
+        const luma = (data[p] * 77 + data[p + 1] * 150 + data[p + 2] * 29) >> 8;
+        if (hasPrevLuma) {
+          const d = luma > prevLuma[i] ? luma - prevLuma[i] : prevLuma[i] - luma;
+          if (d > PIXEL_DIFF) {
+            const mcol = colMap[x];
+            hitScratch[grow * GCOLS + mcol] += 1;
+            changed++;
+            sumW += d;
+            sumX += (AW - 0.5 - x) * d;   // 좌우 반전된 x 좌표
+            sumY += (y + 0.5) * d;
+          }
+        }
+        prevLuma[i] = luma;
+      }
+    }
+    hasPrevLuma = true;
+
+    const totalRatio = changed / (AW * AH);
+    const trig = SENS_TRIGGER[camSensitivity];
+    const decay = Math.exp(-dt / 0.30);
+
+    for (let k = 0; k < GCOLS * GROWS; k++) {
+      const ratio = hitScratch[k] / cellPixels[k];
+      const held = cellAct[k] * decay;
+      cellAct[k] = ratio > held ? ratio : held;
+    }
+
+    // 3열 x 2행 구역 (위 = 카메라 위 1/3, 아래 = 아래 2/3)
+    for (let zr = 0; zr < 2; zr++) {
+      const r0 = zr === 0 ? 0 : 1, r1 = zr === 0 ? 0 : 2;
+      for (let zc = 0; zc < 3; zc++) {
+        let s = 0, n = 0;
+        for (let r = r0; r <= r1; r++) {
+          s += cellAct[r * GCOLS + zc * 2] + cellAct[r * GCOLS + zc * 2 + 1];
+          n += 2;
+        }
+        zoneAct[zr * 3 + zc] = s / n;
+      }
+    }
+
+    // 움직임 무게중심(좌우 반전 좌표) -> 좌/중/우·위/아래 조종
+    if (changed >= 8 && sumW > 0) {
+      motion.x += ((sumX / sumW) / AW - motion.x) * 0.4;
+      motion.y += ((sumY / sumW) / AH - motion.y) * 0.4;
+    }
+    const floor = Math.max(0.006, trig * 0.30);
+    const targetStrength = totalRatio > floor ? Math.min(1.25, totalRatio / trig) : 0;
+    const smooth = 1 - Math.exp(-dt / 0.16);
+    motion.strength += (targetStrength - motion.strength) * smooth;
+    if (motion.strength < 0.02) motion.strength = 0;
+    motion.raw = totalRatio;
+    const gate = Math.min(1, motion.strength * 1.15);
+    motion.vx = axisValue(motion.x, 0.12, 0.25) * gate;
+    motion.vy = axisValue(motion.y, 0.14, 0.24) * gate;
+
+    updateMotionMeterUI(trig);
+
+    if (running && currentGame === 'snowball') handleSnowballMotion(now);
+  }
+
+  function axisValue(v, dead, span) {
+    const d = v - 0.5;
+    if (Math.abs(d) < dead) return 0;
+    const val = (d - (d > 0 ? dead : -dead)) / span;
+    return val > 1 ? 1 : (val < -1 ? -1 : val);
+  }
+
+  function updateMotionMeterUI(trig) {
+    if (motionMeterFill) {
+      const pct = Math.max(0, Math.min(100, (motion.raw / (trig * 1.5)) * 100));
+      motionMeterFill.style.width = pct.toFixed(0) + '%';
+    }
+    for (let z = 0; z < 6; z++) {
+      const dot = zoneDotEls[z];
+      if (!dot) continue;
+      const a = zoneAct[z];
+      dot.classList.toggle('hot', a >= trig);
+      dot.classList.toggle('warm', a < trig && a >= trig * 0.45);
+    }
+  }
+
+  // ② 눈싸움: 움직임이 감지된 구역(과녁 방향)으로 눈덩이 발사
+  function handleSnowballMotion(now) {
+    if (!gState || !gState.targets || gState.targets.length === 0) return;
+    if (now - lastGlobalFire < 340) return;
+    const trig = SENS_TRIGGER[camSensitivity];
+    let bestZ = -1, bestA = 0;
+    for (let z = 0; z < 6; z++) {
+      const a = zoneAct[z];
+      if (a >= trig && a > bestA && now - lastZoneFire[z] > 520) { bestA = a; bestZ = z; }
+    }
+    if (bestZ < 0) return;
+    const zc = bestZ % 3, zr = Math.floor(bestZ / 3);
+    const zx = ((zc + 0.5) / 3) * W;
+    const zy = zr === 0 ? H * 0.22 : H * 0.58;
+    let best = null, bestD = Infinity;
+    for (let i = 0; i < gState.targets.length; i++) {
+      const t = gState.targets[i];
+      const d = Math.hypot((t.x - zx) / W, ((t.y - zy) / H) * 1.25);
+      if (d < bestD) { bestD = d; best = t; }
+    }
+    if (!best || bestD > 0.55) return;   // 그 방향에 과녁이 없으면 발사하지 않음
+    lastGlobalFire = now;
+    lastZoneFire[bestZ] = now;
+    throwSnowball(best.x + best.vx * 0.12, best.y);
+  }
+
+  // ③ 제설 대작전: 움직임이 감지된 카메라 칸에 대응하는 화면 구역의 눈을 치운다
+  function updateShovelMotion(dt) {
+    if (!gState || !gState.cells) return;
+    const trig = SENS_TRIGGER[camSensitivity];
+    const cw = W / gState.cols, ch = H / gState.rows;
+    const baseR = Math.max(cw, ch);
+    let any = false;
+    for (let k = 0; k < GCOLS * GROWS; k++) {
+      const act = cellAct[k];
+      if (act < trig * 0.35) continue;
+      const zc = k % GCOLS, zr = Math.floor(k / GCOLS);
+      const nx = (zc + 0.5) / GCOLS;
+      const ny = (zr + 0.5) / GROWS;
+      const power = Math.min(1.6, act / trig);
+      const radius = baseR * (0.95 + 0.45 * power);
+      const amount = 0.6 * power * dt;
+      if (shovelMode === 'versus') {
+        // 1P(파랑) = 좌우 반전된 카메라 왼쪽 절반, 2P(빨강) = 오른쪽 절반
+        const side = nx < 0.5 ? 1 : 2;
+        const px = side === 1 ? Math.min(W / 2 - 2, nx * W) : Math.max(W / 2 + 2, nx * W);
+        if (clearSnowArea(px, ny * H, radius, amount, side)) any = true;
+      } else {
+        if (clearSnowArea(nx * W, ny * H, radius, amount, 0)) any = true;
+      }
+    }
+    if (any) {
+      const t = performance.now();
+      if (t - lastShovelMotionSfx > 110) {
+        lastShovelMotionSfx = t;
+        playTone(520 + Math.random() * 140, 0.04, 'sine', 0.04);
+      }
+    }
+  }
+
+  // ---------- Canvas Setup ----------
+  const canvas = document.getElementById('gameCanvas');
+  const ctx = canvas.getContext('2d');
+  let W = 600, H = 450;
+
+  function resizeCanvas() {
+    const rect = canvas.getBoundingClientRect();
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    W = Math.max(300, Math.round(rect.width));
+    H = Math.max(320, Math.round(rect.height));
+    canvas.width = W * dpr;
+    canvas.height = H * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+  window.addEventListener('resize', resizeCanvas);
+
+  // ---------- Input ----------
+  const keys = {};
+  window.addEventListener('keydown', e => {
+    if (['ArrowLeft','ArrowRight','ArrowUp','ArrowDown'].includes(e.key)) {
+      keys[e.key] = true;
+      if (running) e.preventDefault();
+    }
+  });
+  window.addEventListener('keyup', e => { keys[e.key] = false; });
+
+  const holdState = { left: false, right: false, up: false, down: false };
+  function bindHold(id, dir) {
+    const el = document.getElementById(id);
+    const on = (e) => { e.preventDefault(); holdState[dir] = true; };
+    const off = () => { holdState[dir] = false; };
+    el.addEventListener('pointerdown', on);
+    el.addEventListener('pointerup', off);
+    el.addEventListener('pointercancel', off);
+    el.addEventListener('pointerleave', off);
+  }
+  bindHold('btnLeft', 'left');
+  bindHold('btnRight', 'right');
+  bindHold('btnUp', 'up');
+  bindHold('btnDown', 'down');
+
+  // Tilt
+  const tiltBtn = document.getElementById('tiltBtn');
+  function onDeviceOrient(e) {
+    if (!tiltEnabled) return;
+    const g = e.gamma || 0; // left-right -90..90
+    const b = (e.beta || 45) - 45; // front-back
+    tiltX = Math.max(-1, Math.min(1, g / 25));
+    tiltY = Math.max(-1, Math.min(1, b / 25));
+  }
+  tiltBtn.addEventListener('click', async () => {
+    if (!tiltEnabled) {
+      if (typeof DeviceOrientationEvent !== 'undefined' && typeof DeviceOrientationEvent.requestPermission === 'function') {
+        try {
+          const res = await DeviceOrientationEvent.requestPermission();
+          if (res !== 'granted') return;
+        } catch (_) { return; }
+      }
+      window.addEventListener('deviceorientation', onDeviceOrient);
+      tiltEnabled = true;
+      tiltBtn.classList.add('active');
+      tiltBtn.textContent = '📱 기울기 켜짐';
+    } else {
+      tiltEnabled = false;
+      tiltX = 0; tiltY = 0;
+      tiltBtn.classList.remove('active');
+      tiltBtn.textContent = '📱 기울기 꺼짐';
+    }
+  });
+
+  // ---------- Game State Objects ----------
+  let gState = {};
+
+  const GAME_META = {
+    ski: {
+      emoji: '⛷️', title: '1. 신나는 스키 게임',
+      desc: '상하좌우로 움직여 나무·눈사람·바위를 피하고 반짝이는 별을 모아 보세요!',
+      hud: ['점수', '남은 시간', '모은 별'],
+      controls: 'dpad4', tilt: true,
+      hint: '화면을 드래그하거나 방향 버튼·방향키·폰 기울기로 스키어를 움직여요!'
+    },
+    snowball: {
+      emoji: '🎯', title: '2. 눈싸움 과녁 맞히기',
+      desc: '과녁이나 얼음 속 동물 친구를 터치해 눈덩이를 던져 맞히고 구출해 주세요!',
+      hud: ['점수', '남은 시간', '구출·단계'],
+      controls: 'none', tilt: false,
+      hint: '화면의 과녁과 얼음 상자를 직접 터치(클릭)하면 눈덩이가 날아가요!'
+    },
+    shovel: {
+      emoji: '❄️', title: '3. 제설 대작전',
+      desc: '화면에 소복이 쌓인 눈을 손가락으로 쓱쓱 문질러 치워요! 2인 대결도 가능해요.',
+      hud: ['치운 눈', '남은 시간', '모드'],
+      controls: 'none', tilt: false,
+      hint: '화면 위 눈덩이를 손가락(마우스)으로 쓱쓱 문지르거나 톡톡 눌러 치워 보세요!'
+    },
+    bear: {
+      emoji: '🐻‍❄️', title: '4. 북극곰의 물고기 받기',
+      desc: '좌우로 움직여 맛있는 물고기를 받고 떨어지는 얼음 조각은 피해요!',
+      hud: ['점수', '남은 시간', '콤보'],
+      controls: 'dpad2', tilt: true,
+      hint: '화면을 좌우로 드래그하거나 버튼·방향키·폰 기울기로 북극곰을 움직여요!'
+    }
+  };
+
+  function setHud(v1, v2, v3) {
+    document.getElementById('hud1Val').textContent = v1;
+    document.getElementById('hud2Val').textContent = v2;
+    document.getElementById('hud3Val').textContent = v3;
+  }
+
+  function showGame(gameId) {
+    currentGame = gameId;
+    running = false;
+    stopBgm();
+    if (rafId) cancelAnimationFrame(rafId);
+
+    const m = GAME_META[gameId];
+    document.getElementById('homeScreen').classList.add('hidden');
+    document.getElementById('stageScreen').classList.add('active');
+    document.getElementById('stageTitle').textContent = m.title;
+    document.getElementById('hud1Label').textContent = m.hud[0];
+    document.getElementById('hud2Label').textContent = m.hud[1];
+    document.getElementById('hud3Label').textContent = m.hud[2];
+    document.getElementById('controlHint').textContent = m.hint;
+    updateMotionHint();
+    tiltBtn.style.display = m.tilt ? 'inline-flex' : 'none';
+
+    const tc = document.getElementById('touchControls');
+    const up = document.getElementById('btnUp');
+    const dn = document.getElementById('btnDown');
+    if (m.controls === 'none') {
+      tc.style.display = 'none';
+    } else if (m.controls === 'dpad2') {
+      tc.style.display = 'flex';
+      up.style.display = 'none';
+      dn.style.display = 'none';
+    } else {
+      tc.style.display = 'flex';
+      up.style.display = 'flex';
+      dn.style.display = 'flex';
+    }
+
+    document.getElementById('ovEmoji').textContent = m.emoji;
+    document.getElementById('ovTitle').textContent = m.title;
+    document.getElementById('ovText').textContent = m.desc;
+    document.getElementById('shovelModeSwitch').style.display = (gameId === 'shovel') ? 'flex' : 'none';
+    document.getElementById('startBtn').textContent = '게임 시작!';
+    document.getElementById('stageOverlay').classList.remove('hidden');
+
+    resizeCanvas();
+    initGameState(gameId);
+    renderFrame(0);
+  }
+
+  function initGameState(id) {
+    const mult = DIFF_MULT[difficulty];
+    if (id === 'ski') {
+      gState = {
+        time: 35, score: 0, stars: 0,
+        px: W / 2, py: H * 0.72, invuln: 0,
+        items: [], spawnT: 0, speed: 190 * mult,
+        snowflakes: Array.from({ length: 28 }, () => ({ x: Math.random() * W, y: Math.random() * H, r: 2 + Math.random() * 3, s: 30 + Math.random() * 50 }))
+      };
+      setHud('0', '35초', '0개');
+    } else if (id === 'snowball') {
+      gState = {
+        time: 35, score: 0, rescued: 0, stage: 1,
+        targets: [], balls: [], pops: [],
+        animals: ['🐰', '🐧', '🦊', '🐻‍❄️']
+      };
+      spawnSnowballWave(1);
+      setHud('0', '35초', '1단계');
+    } else if (id === 'shovel') {
+      const cols = 10, rows = 8;
+      const cells = [];
+      for (let r = 0; r < rows; r++) {
+        for (let c = 0; c < cols; c++) {
+          cells.push({ r, c, snow: 1 }); // 1 = full snow, 0 = cleared
+        }
+      }
+      gState = {
+        time: 25, cols, rows, cells,
+        clearedP1: 0, clearedP2: 0,
+        hiddenIcons: ['⛄', '🎄', '🎁', '🦌', '⭐', '🧣']
+      };
+      setHud('0%', '25초', shovelMode === 'versus' ? '2인 대결' : '1인 도전');
+    } else if (id === 'bear') {
+      gState = {
+        time: 35, score: 0, combo: 0,
+        bx: W / 2, bw: 76, items: [], spawnT: 0,
+        speed: 170 * mult,
+        pops: []
+      };
+      setHud('0', '35초', '0콤보');
+    }
+  }
+
+  function spawnSnowballWave(stage) {
+    const mult = DIFF_MULT[difficulty];
+    gState.targets = [];
+    const count = stage === 1 ? 3 : stage === 2 ? 4 : 5;
+    for (let i = 0; i < count; i++) {
+      const isIce = (i % 2 === 0);
+      const animal = gState.animals[(stage + i) % gState.animals.length];
+      gState.targets.push({
+        x: 65 + (W - 130) * ((i + 0.5) / count),
+        y: 85 + (i % 2) * 85,
+        r: stage === 3 ? 30 : 34,
+        vx: stage === 1 ? 0 : (i % 2 === 0 ? 1 : -1) * (55 + stage * 30) * mult,
+        hp: isIce ? 2 : 1,
+        maxHp: isIce ? 2 : 1,
+        isIce,
+        animal
+      });
+    }
+  }
+
+  function startGame() {
+    ensureAudio();
+    initGameState(currentGame);
+    document.getElementById('stageOverlay').classList.add('hidden');
+    running = true;
+    lastTime = performance.now();
+    startBgm(currentGame);
+    if (rafId) cancelAnimationFrame(rafId);
+    rafId = requestAnimationFrame(loop);
+  }
+
+  function finishGame(title, text, earnedStars, bestKey, newVal) {
+    running = false;
+    stopBgm();
+    playSfx('win');
+    if (bestKey) {
+      const prev = getNum(bestKey);
+      if (newVal > prev) setNum(bestKey, newVal);
+    }
+    if (earnedStars > 0) {
+      setNum(KEYS.stars, getNum(KEYS.stars) + earnedStars);
+    }
+    refreshHomeStats();
+
+    document.getElementById('ovEmoji').textContent = '🎉';
+    document.getElementById('ovTitle').textContent = title;
+    document.getElementById('ovText').textContent = `${text} (별 ⭐ +${earnedStars}개!)`;
+    document.getElementById('shovelModeSwitch').style.display = (currentGame === 'shovel') ? 'flex' : 'none';
+    document.getElementById('startBtn').textContent = '한 번 더 하기!';
+    document.getElementById('stageOverlay').classList.remove('hidden');
+  }
+
+  // ---------- Pointer Interaction on Canvas ----------
+  let dragging = false;
+  function canvasPos(e) {
+    const rect = canvas.getBoundingClientRect();
+    return {
+      x: (e.clientX - rect.left) * (W / rect.width),
+      y: (e.clientY - rect.top) * (H / rect.height)
+    };
+  }
+
+  canvas.addEventListener('pointerdown', (e) => {
+    if (!running) return;
+    ensureAudio();
+    dragging = true;
+    const p = canvasPos(e);
+    if (currentGame === 'ski') {
+      gState.px += (p.x - gState.px) * 0.45;
+      gState.py += (p.y - gState.py) * 0.45;
+    } else if (currentGame === 'bear') {
+      gState.bx = Math.max(40, Math.min(W - 40, p.x));
+    } else if (currentGame === 'snowball') {
+      throwSnowball(p.x, p.y);
+    } else if (currentGame === 'shovel') {
+      clearSnowAt(p.x, p.y);
+    }
+  });
+
+  canvas.addEventListener('pointermove', (e) => {
+    if (!running || !dragging) return;
+    const p = canvasPos(e);
+    if (currentGame === 'ski') {
+      gState.px = Math.max(28, Math.min(W - 28, p.x));
+      gState.py = Math.max(50, Math.min(H - 36, p.y));
+    } else if (currentGame === 'bear') {
+      gState.bx = Math.max(40, Math.min(W - 40, p.x));
+    } else if (currentGame === 'shovel') {
+      clearSnowAt(p.x, p.y);
+    }
+  });
+
+  window.addEventListener('pointerup', () => { dragging = false; });
+  window.addEventListener('pointercancel', () => { dragging = false; });
+
+  function throwSnowball(tx, ty) {
+    playSfx('throw');
+    gState.balls.push({
+      x: W / 2, y: H - 24,
+      tx, ty,
+      t: 0
+    });
+  }
+
+  // side: 0 = 전체, 1 = 파랑팀(왼쪽 절반), 2 = 빨강팀(오른쪽 절반)
+  function clearSnowArea(px, py, radius, amount, side) {
+    const cw = W / gState.cols;
+    const ch = H / gState.rows;
+    const mid = gState.cols / 2;
+    let changed = false;
+    for (const cell of gState.cells) {
+      if (cell.snow <= 0) continue;
+      if (side === 1 && cell.c >= mid) continue;
+      if (side === 2 && cell.c < mid) continue;
+      const cx = (cell.c + 0.5) * cw;
+      const cy = (cell.r + 0.5) * ch;
+      if (Math.hypot(px - cx, py - cy) < radius) {
+        cell.snow = Math.max(0, cell.snow - amount);
+        changed = true;
+      }
+    }
+    return changed;
+  }
+
+  function clearSnowAt(px, py) {
+    const cw = W / gState.cols;
+    const ch = H / gState.rows;
+    const changed = clearSnowArea(px, py, Math.max(cw, ch) * 0.95, 0.55, 0);
+    if (changed) playTone(520 + Math.random() * 140, 0.04, 'sine', 0.04);
+  }
+
+  // ---------- Main Loop ----------
+  function loop(now) {
+    const dt = Math.min(0.05, (now - lastTime) / 1000);
+    lastTime = now;
+    if (running) {
+      updateGame(dt);
+      renderFrame(dt);
+      if (running) rafId = requestAnimationFrame(loop);
+    }
+  }
+
+  function updateGame(dt) {
+    const mult = DIFF_MULT[difficulty];
+    gState.time = Math.max(0, gState.time - dt);
+
+    if (currentGame === 'ski') {
+      let vx = 0, vy = 0;
+      if (keys.ArrowLeft || holdState.left) vx -= 1;
+      if (keys.ArrowRight || holdState.right) vx += 1;
+      if (keys.ArrowUp || holdState.up) vy -= 1;
+      if (keys.ArrowDown || holdState.down) vy += 1;
+      if (tiltEnabled) { vx += tiltX * 1.2; vy += tiltY * 1.1; }
+      if (cameraActive) { vx += motion.vx * 1.15; vy += motion.vy * 0.95; }
+      gState.px = Math.max(28, Math.min(W - 28, gState.px + vx * 290 * dt));
+      gState.py = Math.max(50, Math.min(H - 36, gState.py + vy * 240 * dt));
+      if (gState.invuln > 0) gState.invuln -= dt;
+
+      gState.score += dt * 10;
+      gState.spawnT -= dt;
+      if (gState.spawnT <= 0) {
+        gState.spawnT = (0.68 / mult);
+        const r = Math.random();
+        const kind = r < 0.34 ? 'star' : (r < 0.68 ? 'tree' : 'snowman');
+        gState.items.push({
+          x: 34 + Math.random() * (W - 68),
+          y: -30,
+          kind,
+          r: kind === 'star' ? 20 : 24
+        });
+      }
+
+      for (let i = gState.items.length - 1; i >= 0; i--) {
+        const it = gState.items[i];
+        it.y += gState.speed * dt;
+        if (Math.hypot(it.x - gState.px, it.y - gState.py) < it.r + 18) {
+          if (it.kind === 'star') {
+            gState.stars++;
+            gState.score += 30;
+            playSfx('good');
+            gState.items.splice(i, 1);
+            continue;
+          } else if (gState.invuln <= 0) {
+            gState.invuln = 1.1;
+            gState.score = Math.max(0, gState.score - 20);
+            playSfx('hit');
+            gState.items.splice(i, 1);
+            continue;
+          }
+        }
+        if (it.y > H + 40) gState.items.splice(i, 1);
+      }
+
+      for (const sf of gState.snowflakes) {
+        sf.y += sf.s * dt;
+        if (sf.y > H) { sf.y = -5; sf.x = Math.random() * W; }
+      }
+
+      const sc = Math.round(gState.score);
+      setHud(sc, `${Math.ceil(gState.time)}초`, `${gState.stars}개`);
+      if (gState.time <= 0) {
+        const earned = Math.max(1, Math.min(5, 1 + Math.floor(gState.stars / 3)));
+        finishGame('스키 완주 성공!', `${sc}점을 기록하고 별 ${gState.stars}개를 모았어요.`, earned, KEYS.ski, sc);
+      }
+    }
+
+    else if (currentGame === 'snowball') {
+      for (const t of gState.targets) {
+        t.x += t.vx * dt;
+        if (t.x < t.r + 16) { t.x = t.r + 16; t.vx = Math.abs(t.vx); }
+        if (t.x > W - t.r - 16) { t.x = W - t.r - 16; t.vx = -Math.abs(t.vx); }
+      }
+
+      for (let i = gState.balls.length - 1; i >= 0; i--) {
+        const b = gState.balls[i];
+        b.t += dt * 4.2;
+        if (b.t >= 1) {
+          // check hit
+          for (let j = gState.targets.length - 1; j >= 0; j--) {
+            const t = gState.targets[j];
+            if (Math.hypot(b.tx - t.x, b.ty - t.y) <= t.r + 18) {
+              t.hp--;
+              gState.score += 20;
+              playSfx('good');
+              gState.pops.push({ x: t.x, y: t.y, txt: t.hp <= 0 ? (t.isIce ? `${t.animal} 구출!` : '명중!') : '쩍!', life: 0.75 });
+              if (t.hp <= 0) {
+                if (t.isIce) gState.rescued++;
+                gState.score += 30;
+                gState.targets.splice(j, 1);
+              }
+              break;
+            }
+          }
+          gState.balls.splice(i, 1);
+        }
+      }
+
+      for (let i = gState.pops.length - 1; i >= 0; i--) {
+        gState.pops[i].life -= dt;
+        gState.pops[i].y -= 28 * dt;
+        if (gState.pops[i].life <= 0) gState.pops.splice(i, 1);
+      }
+
+      if (gState.targets.length === 0) {
+        gState.stage++;
+        spawnSnowballWave(gState.stage);
+      }
+
+      setHud(gState.score, `${Math.ceil(gState.time)}초`, `${gState.rescued}마리 · ${gState.stage}단계`);
+      if (gState.time <= 0) {
+        const earned = Math.max(1, Math.min(5, 1 + Math.floor(gState.rescued / 2)));
+        finishGame('눈싸움 대성공!', `동물 친구 ${gState.rescued}마리를 구하고 ${gState.score}점을 얻었어요!`, earned, KEYS.snowball, gState.score);
+      }
+    }
+
+    else if (currentGame === 'shovel') {
+      if (cameraActive) updateShovelMotion(dt);
+      const total = gState.cells.length;
+      let cleared = 0, p1 = 0, p2 = 0;
+      const mid = gState.cols / 2;
+      for (const cell of gState.cells) {
+        const clean = cell.snow <= 0.1 ? 1 : 0;
+        cleared += clean;
+        if (cell.c < mid) p1 += clean; else p2 += clean;
+      }
+      const pct = Math.round((cleared / total) * 100);
+      const p1Pct = Math.round((p1 / (total / 2)) * 100);
+      const p2Pct = Math.round((p2 / (total / 2)) * 100);
+
+      if (shovelMode === 'versus') {
+        setHud(`${p1Pct}% vs ${p2Pct}%`, `${Math.ceil(gState.time)}초`, '2인 대결');
+      } else {
+        setHud(`${pct}%`, `${Math.ceil(gState.time)}초`, '1인 도전');
+      }
+
+      if (pct >= 96 || gState.time <= 0) {
+        if (shovelMode === 'versus') {
+          const msg = p1Pct === p2Pct ? `무승부! (${p1Pct}% : ${p2Pct}%)` : (p1Pct > p2Pct ? `파랑팀 승리! (${p1Pct}% : ${p2Pct}%)` : `빨강팀 승리! (${p1Pct}% : ${p2Pct}%)`);
+          finishGame('제설 대결 끝!', msg, 3, KEYS.shovel, pct);
+        } else {
+          const earned = pct >= 90 ? 5 : pct >= 70 ? 3 : 2;
+          finishGame('눈 치우기 완료!', `눈을 ${pct}%나 깨끗하게 치웠어요!`, earned, KEYS.shovel, pct);
+        }
+      }
+    }
+
+    else if (currentGame === 'bear') {
+      let vx = 0;
+      if (keys.ArrowLeft || holdState.left) vx -= 1;
+      if (keys.ArrowRight || holdState.right) vx += 1;
+      if (tiltEnabled) vx += tiltX * 1.25;
+      if (cameraActive) vx += motion.vx * 1.1;
+      gState.bx = Math.max(40, Math.min(W - 40, gState.bx + vx * 320 * dt));
+
+      gState.spawnT -= dt;
+      if (gState.spawnT <= 0) {
+        gState.spawnT = 0.72 / mult;
+        const r = Math.random();
+        const kind = r < 0.55 ? 'fish' : (r < 0.7 ? 'goldfish' : 'ice');
+        gState.items.push({
+          x: 32 + Math.random() * (W - 64),
+          y: -25,
+          kind,
+          vy: (155 + Math.random() * 65) * mult
+        });
+      }
+
+      const catchY = H - 56;
+      for (let i = gState.items.length - 1; i >= 0; i--) {
+        const it = gState.items[i];
+        it.y += it.vy * dt;
+        if (Math.abs(it.y - catchY) < 26 && Math.abs(it.x - gState.bx) < 42) {
+          if (it.kind === 'ice') {
+            gState.combo = 0;
+            gState.score = Math.max(0, gState.score - 15);
+            playSfx('hit');
+            gState.pops.push({ x: it.x, y: catchY - 20, txt: '앗 차가워!', life: 0.7 });
+          } else {
+            gState.combo++;
+            const pts = it.kind === 'goldfish' ? 30 : 10;
+            gState.score += pts + Math.min(20, gState.combo * 2);
+            playSfx('good');
+            gState.pops.push({ x: it.x, y: catchY - 20, txt: `+${pts}`, life: 0.6 });
+          }
+          gState.items.splice(i, 1);
+          continue;
+        }
+        if (it.y > H + 30) gState.items.splice(i, 1);
+      }
+
+      for (let i = gState.pops.length - 1; i >= 0; i--) {
+        gState.pops[i].life -= dt;
+        gState.pops[i].y -= 28 * dt;
+        if (gState.pops[i].life <= 0) gState.pops.splice(i, 1);
+      }
+
+      setHud(gState.score, `${Math.ceil(gState.time)}초`, `${gState.combo}콤보`);
+      if (gState.time <= 0) {
+        const earned = Math.max(1, Math.min(5, 1 + Math.floor(gState.score / 80)));
+        finishGame('북극곰 배부른 날!', `물고기를 잡아 ${gState.score}점을 얻었어요!`, earned, KEYS.bear, gState.score);
+      }
+    }
+  }
+
+  // ---------- Rendering ----------
+  function renderFrame() {
+    ctx.clearRect(0, 0, W, H);
+
+    // Common winter sky + snow ground
+    // (게임 배경 모드에서는 하늘이 반투명해져 뒤에 깔린 카메라 화면이 비쳐 보인다)
+    const camBgOn = cameraActive && camDisplay === 'background';
+    const grad = ctx.createLinearGradient(0, 0, 0, H);
+    if (camBgOn) {
+      grad.addColorStop(0, 'rgba(203, 233, 255, 0.30)');
+      grad.addColorStop(1, 'rgba(255, 255, 255, 0.38)');
+    } else {
+      grad.addColorStop(0, '#cce9ff');
+      grad.addColorStop(1, '#ffffff');
+    }
+    ctx.fillStyle = grad;
+    ctx.fillRect(0, 0, W, H);
+
+    if (currentGame === 'ski') {
+      // Slope lines
+      ctx.strokeStyle = 'rgba(130, 185, 230, 0.35)';
+      ctx.lineWidth = 3;
+      for (let i = 1; i < 4; i++) {
+        ctx.beginPath();
+        ctx.moveTo((W / 4) * i, 0);
+        ctx.lineTo((W / 4) * i, H);
+        ctx.stroke();
+      }
+      // Snowflakes
+      ctx.fillStyle = 'rgba(255,255,255,0.85)';
+      for (const sf of gState.snowflakes) {
+        ctx.beginPath(); ctx.arc(sf.x, sf.y, sf.r, 0, Math.PI * 2); ctx.fill();
+      }
+      // Items
+      ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      for (const it of gState.items) {
+        ctx.font = it.kind === 'star' ? '32px sans-serif' : '38px sans-serif';
+        ctx.fillText(it.kind === 'star' ? '⭐' : (it.kind === 'tree' ? '🌲' : '⛄'), it.x, it.y);
+      }
+      // Player skier
+      if (gState.invuln <= 0 || Math.floor(gState.invuln * 10) % 2 === 0) {
+        ctx.font = '44px sans-serif';
+        ctx.fillText('⛷️', gState.px, gState.py);
+      }
+    }
+
+    else if (currentGame === 'snowball') {
+      // Snow hills
+      ctx.fillStyle = '#e2f2ff';
+      ctx.beginPath();
+      ctx.ellipse(W * 0.3, H, W * 0.5, 95, 0, Math.PI, 0);
+      ctx.fill();
+      ctx.fillStyle = '#f8fcff';
+      ctx.beginPath();
+      ctx.ellipse(W * 0.75, H, W * 0.5, 80, 0, Math.PI, 0);
+      ctx.fill();
+
+      ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      for (const t of gState.targets) {
+        if (t.isIce) {
+          ctx.fillStyle = t.hp === 2 ? 'rgba(120, 205, 255, 0.85)' : 'rgba(180, 230, 255, 0.7)';
+          ctx.strokeStyle = '#38bdf8';
+          ctx.lineWidth = 3;
+          ctx.beginPath();
+          ctx.roundRect(t.x - t.r, t.y - t.r, t.r * 2, t.r * 2, 14);
+          ctx.fill(); ctx.stroke();
+          ctx.font = '32px sans-serif';
+          ctx.fillText(t.animal, t.x, t.y);
+          if (t.hp === 1) {
+            ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 2.5;
+            ctx.beginPath(); ctx.moveTo(t.x - 16, t.y - 18); ctx.lineTo(t.x + 8, t.y + 12); ctx.stroke();
+          }
+        } else {
+          ctx.fillStyle = '#ffffff';
+          ctx.beginPath(); ctx.arc(t.x, t.y, t.r, 0, Math.PI * 2); ctx.fill();
+          ctx.strokeStyle = '#ef4444'; ctx.lineWidth = 6;
+          ctx.beginPath(); ctx.arc(t.x, t.y, t.r - 5, 0, Math.PI * 2); ctx.stroke();
+          ctx.fillStyle = '#ef4444';
+          ctx.beginPath(); ctx.arc(t.x, t.y, 11, 0, Math.PI * 2); ctx.fill();
+        }
+      }
+
+      // Flying snowballs
+      for (const b of gState.balls) {
+        const bx = b.x + (b.tx - b.x) * b.t;
+        const by = b.y + (b.ty - b.y) * b.t - Math.sin(b.t * Math.PI) * 55;
+        const r = 16 - b.t * 6;
+        ctx.fillStyle = '#ffffff';
+        ctx.strokeStyle = '#93c5fd';
+        ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.arc(bx, by, r, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+      }
+
+      // Pops
+      ctx.font = 'bold 18px Pretendard, sans-serif';
+      for (const p of gState.pops) {
+        ctx.fillStyle = '#0b74de';
+        ctx.fillText(p.txt, p.x, p.y);
+      }
+
+      // Snowball launcher at bottom
+      ctx.fillStyle = '#ffffff';
+      ctx.beginPath(); ctx.arc(W / 2, H - 18, 22, 0, Math.PI * 2); ctx.fill();
+      ctx.font = '26px sans-serif';
+      ctx.fillText('❄️', W / 2, H - 18);
+    }
+
+    else if (currentGame === 'shovel') {
+      const cw = W / gState.cols;
+      const ch = H / gState.rows;
+
+      // Revealed winter scene underneath
+      ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      ctx.font = '34px sans-serif';
+      for (let r = 0; r < gState.rows; r++) {
+        for (let c = 0; c < gState.cols; c++) {
+          if ((r + c) % 3 === 0) {
+            const icon = gState.hiddenIcons[(r * 3 + c) % gState.hiddenIcons.length];
+            ctx.fillText(icon, (c + 0.5) * cw, (r + 0.5) * ch);
+          }
+        }
+      }
+
+      // Snow layer
+      for (const cell of gState.cells) {
+        if (cell.snow <= 0.05) continue;
+        ctx.fillStyle = `rgba(255, 255, 255, ${0.4 + cell.snow * 0.56})`;
+        ctx.beginPath();
+        ctx.roundRect(cell.c * cw + 2, cell.r * ch + 2, cw - 4, ch - 4, 10);
+        ctx.fill();
+        ctx.strokeStyle = 'rgba(170, 215, 250, 0.7)';
+        ctx.lineWidth = 1.5;
+        ctx.stroke();
+      }
+
+      if (shovelMode === 'versus') {
+        ctx.strokeStyle = '#0b74de';
+        ctx.lineWidth = 3;
+        ctx.setLineDash([8, 6]);
+        ctx.beginPath(); ctx.moveTo(W / 2, 0); ctx.lineTo(W / 2, H); ctx.stroke();
+        ctx.setLineDash([]);
+        ctx.font = 'bold 14px Pretendard, sans-serif';
+        ctx.fillStyle = '#0b74de'; ctx.fillText('파랑팀 구역', W * 0.25, 20);
+        ctx.fillStyle = '#e11d48'; ctx.fillText('빨강팀 구역', W * 0.75, 20);
+      }
+    }
+
+    else if (currentGame === 'bear') {
+      // Ice floor
+      ctx.fillStyle = '#dff1ff';
+      ctx.fillRect(0, H - 42, W, 42);
+      ctx.strokeStyle = '#93c5fd';
+      ctx.lineWidth = 3;
+      ctx.beginPath(); ctx.moveTo(0, H - 42); ctx.lineTo(W, H - 42); ctx.stroke();
+
+      ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      for (const it of gState.items) {
+        ctx.font = '32px sans-serif';
+        const ch = it.kind === 'fish' ? '🐟' : (it.kind === 'goldfish' ? '🐠' : '🧊');
+        ctx.fillText(ch, it.x, it.y);
+      }
+
+      // Polar bear
+      ctx.font = '48px sans-serif';
+      ctx.fillText('🐻‍❄️', gState.bx, H - 54);
+
+      ctx.font = 'bold 18px Pretendard, sans-serif';
+      for (const p of gState.pops) {
+        ctx.fillStyle = p.txt.startsWith('+') ? '#0b74de' : '#e11d48';
+        ctx.fillText(p.txt, p.x, p.y);
+      }
+    }
+  }
+
+  // ---------- Navigation ----------
+  document.querySelectorAll('.game-card').forEach(card => {
+    card.addEventListener('click', () => showGame(card.dataset.game));
+  });
+
+  document.getElementById('backBtn').addEventListener('click', () => {
+    running = false;
+    stopBgm();
+    if (rafId) cancelAnimationFrame(rafId);
+    document.getElementById('stageScreen').classList.remove('active');
+    document.getElementById('homeScreen').classList.remove('hidden');
+    refreshHomeStats();
+  });
+
+  document.getElementById('restartBtn').addEventListener('click', startGame);
+  document.getElementById('startBtn').addEventListener('click', startGame);
+
+  // ---------- Camera UI Wiring ----------
+  document.getElementById('camToggleBtn').addEventListener('click', toggleCamera);
+  document.getElementById('camQuickBtn').addEventListener('click', toggleCamera);
+  document.getElementById('camViewBtn').addEventListener('click', cycleCamDisplay);
+  document.querySelectorAll('.seg-btn[data-display]').forEach(function (b) {
+    b.addEventListener('click', function () { setCamDisplay(b.dataset.display); });
+  });
+  document.querySelectorAll('.seg-btn[data-sens]').forEach(function (b) {
+    b.addEventListener('click', function () { setCamSensitivity(b.dataset.sens); });
+  });
+  document.getElementById('camOpacityRange').addEventListener('input', function (e) {
+    const v = parseInt(e.target.value, 10);
+    camOpacity = Math.max(0.15, Math.min(0.9, (Number.isFinite(v) ? v : 45) / 100));
+    syncCameraUI();
+  });
+  window.addEventListener('pagehide', function () { stopStreamTracks(); });
+  syncCameraUI();
+})();
+</script>
+</body>
+</html>

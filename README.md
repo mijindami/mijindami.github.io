@@ -1,0 +1,12 @@
+# 수업 게임·교구 모음 (GitHub Pages)
+
+수업에서 바로 열어 쓰는 웹 게임·교구 5종을 모아 둔 공개 사이트입니다.
+
+- `index.html` — 포털(저장소 루트: https://mijindami.github.io/)
+- `winter-motion/` — ⛄ 겨울 신체 놀이터 4종 모션게임
+- `orange-game/` — 🍊 오렌지 게임 모션게임
+- `articulation/` — 🗣️ 조음점 교실
+- `boundary/` — ☁️ 요만큼 조만큼 · 경계와 거리 교실
+- `kingkong/` — 🦍 한글 자음 킹콩게임
+
+공개 저장소이므로 아동 이름·센터 내부 자료·개인 기록은 올리지 않습니다.

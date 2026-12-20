@@ -1,0 +1,1433 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>요만큼 조만큼 · 경계와 거리 교실</title>
+<style>
+/*
+ * Look ideas:
+ * 1. Felt storyboard classroom mat (olive green felt with stitched Velcro distance strip)
+ * 2. Wooden Montessori ruler board (warm birch grain with sliding brass pegs)
+ * 3. Sunlit picture-book stage (warm apricot-cream ground #FFF6EB, illustrated scene frame, terracotta/sage/amber distance markers)
+ *
+ * Chosen: Sunlit picture-book stage — warm apricot-cream ground (#FFF6EB) with a crisp storybook frame (#FFFDF9),
+ * Jua display headings + Pretendard body text, and an interactive floor slider where characters walk and react in real time.
+ */
+:root {
+  --bg: #FFF6EB;
+  --surface: #FFFDF9;
+  --surface-soft: #FDF0E0;
+  --ink: #2D241E;
+  --ink-muted: #6E5E52;
+  --border: #EAD8C3;
+  --far: #E07A5F;
+  --two-arms: #E9A838;
+  --one-arm: #5E9E7A;
+  --close: #5B8EC9;
+  --accent: #E07A5F;
+  --accent-dark: #C85D42;
+  --ok-bg: #E7F5EC;
+  --ok-ink: #256843;
+  --warn-bg: #FCEBE6;
+  --warn-ink: #A63C24;
+  --shadow: 0 8px 24px rgba(84, 53, 28, 0.08);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #1E1915;
+    --surface: #29221D;
+    --surface-soft: #352C25;
+    --ink: #F7EFE6;
+    --ink-muted: #B8A89A;
+    --border: #463A31;
+    --ok-bg: #1E3829;
+    --ok-ink: #8CE0AE;
+    --warn-bg: #3D221B;
+    --warn-ink: #F6A692;
+    --shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+  }
+}
+
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif;
+  line-height: 1.45;
+  overflow-x: hidden;
+}
+
+.app {
+  max-width: 820px;
+  margin: 0 auto;
+  padding: 12px 14px calc(28px + env(safe-area-inset-bottom));
+}
+
+/* Top bar */
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.brand-title {
+  font-family: 'Jua', sans-serif;
+  font-size: 22px;
+  letter-spacing: -0.3px;
+  white-space: nowrap;
+}
+
+.controls-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.pill-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 40px;
+  padding: 0 12px;
+  border-radius: 999px;
+  border: 1.5px solid var(--border);
+  background: var(--surface);
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.12s ease, background 0.15s ease, border-color 0.15s ease;
+}
+
+.pill-btn:active {
+  transform: scale(0.95);
+}
+
+.pill-btn.active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+
+/* Mode tabs */
+.mode-tabs {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+  margin-bottom: 12px;
+}
+
+.mode-tab {
+  min-height: 44px;
+  padding: 6px 8px;
+  border-radius: 14px;
+  border: 1.5px solid var(--border);
+  background: var(--surface);
+  color: var(--ink-muted);
+  font-family: 'Jua', sans-serif;
+  font-size: 15px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.mode-tab.active {
+  background: var(--surface-soft);
+  border-color: var(--accent);
+  color: var(--ink);
+  box-shadow: 0 2px 8px rgba(224, 122, 95, 0.15);
+}
+
+/* Place selector strip */
+.place-strip {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding-bottom: 6px;
+  margin-bottom: 10px;
+  scrollbar-width: none;
+}
+
+.place-strip::-webkit-scrollbar {
+  display: none;
+}
+
+.place-chip {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 0 14px;
+  border-radius: 14px;
+  border: 1.5px solid var(--border);
+  background: var(--surface);
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.place-chip.active {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--surface);
+}
+
+.place-chip .done-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--one-arm);
+}
+
+/* Prompt Card */
+.stage-card {
+  background: var(--surface);
+  border: 2px solid var(--border);
+  border-radius: 24px;
+  padding: 14px;
+  box-shadow: var(--shadow);
+}
+
+.scenario-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.scenario-pills {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.scen-btn {
+  min-height: 36px;
+  padding: 0 12px;
+  border-radius: 10px;
+  border: 1.5px solid var(--border);
+  background: var(--surface-soft);
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.scen-btn.active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+
+.star-counter {
+  font-family: 'Jua', sans-serif;
+  font-size: 15px;
+  color: var(--two-arms);
+  white-space: nowrap;
+}
+
+.prompt-box {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  background: var(--surface-soft);
+  border-radius: 16px;
+  padding: 12px 14px;
+  margin-bottom: 12px;
+}
+
+.prompt-text {
+  font-family: 'Jua', sans-serif;
+  font-size: 20px;
+  line-height: 1.3;
+}
+
+.speak-btn {
+  flex: 0 0 auto;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: none;
+  background: var(--surface);
+  color: var(--ink);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+}
+
+.speak-btn:active {
+  transform: scale(0.92);
+}
+
+/* Interactive Scene */
+.scene-wrap {
+  position: relative;
+  width: 100%;
+  border-radius: 18px;
+  overflow: hidden;
+  border: 1.5px solid var(--border);
+  background: #F6EFE4;
+  user-select: none;
+  touch-action: pan-y;
+}
+
+.scene-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* Character walking bounce */
+@keyframes idleBob {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-2.5px); }
+}
+
+@keyframes walkStep {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  25% { transform: translateY(-5px) rotate(-2deg); }
+  75% { transform: translateY(-3px) rotate(2deg); }
+}
+
+.char-bob {
+  animation: idleBob 2.4s ease-in-out infinite;
+  transform-box: fill-box;
+  transform-origin: bottom center;
+}
+
+.char-walking {
+  animation: walkStep 0.32s ease-in-out infinite;
+  transform-box: fill-box;
+  transform-origin: bottom center;
+}
+
+/* Distance Buttons inside / under stage */
+.distance-bar {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+  margin-top: 12px;
+}
+
+.dist-btn {
+  min-height: 46px;
+  border-radius: 14px;
+  border: 2px solid transparent;
+  font-family: 'Jua', sans-serif;
+  font-size: 16px;
+  color: #fff;
+  cursor: pointer;
+  transition: transform 0.12s ease, box-shadow 0.15s ease, opacity 0.15s ease;
+  opacity: 0.72;
+}
+
+.dist-btn:active {
+  transform: scale(0.95);
+}
+
+.dist-btn.active {
+  opacity: 1;
+  border-color: var(--ink);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.16);
+  transform: translateY(-1px);
+}
+
+.dist-far { background: var(--far); }
+.dist-two { background: var(--two-arms); }
+.dist-one { background: var(--one-arm); }
+.dist-close { background: var(--close); }
+
+/* Slider control */
+.slider-wrap {
+  margin-top: 14px;
+  padding: 6px 4px 2px;
+}
+
+.slider-hint {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--ink-muted);
+  margin-bottom: 6px;
+}
+
+input[type="range"].dist-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 14px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--far) 0%, var(--two-arms) 33%, var(--one-arm) 66%, var(--close) 100%);
+  outline: none;
+}
+
+input[type="range"].dist-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: #FFFFFF;
+  border: 3px solid var(--ink);
+  box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+  cursor: grab;
+}
+
+input[type="range"].dist-slider::-moz-range-thumb {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: #FFFFFF;
+  border: 3px solid var(--ink);
+  box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+  cursor: grab;
+}
+
+/* Feedback & Action */
+.feedback-row {
+  margin-top: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.feedback-banner {
+  border-radius: 16px;
+  padding: 12px 14px;
+  font-size: 15px;
+  font-weight: 600;
+  background: var(--surface-soft);
+  border: 1.5px solid var(--border);
+  transition: background 0.2s ease;
+}
+
+.feedback-banner.is-ok {
+  background: var(--ok-bg);
+  color: var(--ok-ink);
+  border-color: var(--one-arm);
+}
+
+.feedback-banner.is-warn {
+  background: var(--warn-bg);
+  color: var(--warn-ink);
+  border-color: var(--far);
+}
+
+.action-row {
+  display: flex;
+  gap: 8px;
+}
+
+.primary-btn {
+  flex: 1;
+  min-height: 48px;
+  border-radius: 16px;
+  border: none;
+  background: var(--accent);
+  color: #fff;
+  font-family: 'Jua', sans-serif;
+  font-size: 18px;
+  cursor: pointer;
+  transition: transform 0.12s ease, background 0.15s ease;
+}
+
+.primary-btn:active {
+  transform: scale(0.97);
+}
+
+.secondary-btn {
+  min-height: 48px;
+  padding: 0 16px;
+  border-radius: 16px;
+  border: 1.5px solid var(--border);
+  background: var(--surface);
+  color: var(--ink);
+  font-family: 'Jua', sans-serif;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+/* Circles Mode */
+.circles-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+}
+
+@media (min-width: 680px) {
+  .circles-grid {
+    grid-template-columns: 1.1fr 0.9fr;
+    align-items: center;
+  }
+}
+
+.ring-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.ring-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 52px;
+  padding: 10px 12px;
+  border-radius: 14px;
+  border: 2px solid var(--border);
+  background: var(--surface-soft);
+  text-align: left;
+  cursor: pointer;
+  color: var(--ink);
+  font-family: inherit;
+}
+
+.ring-item.active {
+  border-color: var(--ink);
+  background: var(--surface);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+}
+
+.ring-dot {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  flex: 0 0 auto;
+}
+
+/* Safety Mode */
+.safety-cards {
+  display: grid;
+  gap: 12px;
+}
+
+.safety-step {
+  background: var(--surface-soft);
+  border: 1.5px solid var(--border);
+  border-radius: 18px;
+  padding: 14px;
+  cursor: pointer;
+  transition: transform 0.12s ease;
+}
+
+.safety-step:active {
+  transform: scale(0.98);
+}
+
+.safety-step h3 {
+  margin: 0 0 6px;
+  font-family: 'Jua', sans-serif;
+  font-size: 19px;
+}
+
+.safety-step p {
+  margin: 0;
+  font-size: 14px;
+  color: var(--ink-muted);
+}
+
+.speech-pill {
+  display: inline-block;
+  margin-top: 8px;
+  padding: 6px 12px;
+  border-radius: 12px;
+  background: var(--surface);
+  border: 1.5px solid var(--border);
+  font-weight: 700;
+  font-size: 14px;
+  color: var(--ink);
+}
+
+.hidden {
+  display: none !important;
+}
+
+.glyph {
+  width: 20px;
+  height: 20px;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+</style>
+</head>
+<body>
+<svg style="display:none" aria-hidden="true">
+  <symbol id="glyph-megaphone" viewBox="0 0 24 24">
+    <path d="M3 11v2a1 1 0 0 0 1 1h2l5 4V6L6 10H4a1 1 0 0 0-1 1z"/>
+    <path d="M15.5 8.5a5 5 0 0 1 0 7"/>
+    <path d="M18.5 6a8.5 8.5 0 0 1 0 12"/>
+  </symbol>
+</svg>
+
+<div class="app">
+  <header class="topbar">
+    <div class="brand">
+      <span style="font-size:24px">☁️</span>
+      <span class="brand-title">요만큼 조만큼</span>
+    </div>
+    <div class="controls-row">
+      <button class="pill-btn active" id="btnAutoTts" type="button">🔊 읽어주기</button>
+      <button class="pill-btn active" id="btnSfx" type="button">🎵 효과음</button>
+    </div>
+  </header>
+
+  <nav class="mode-tabs" aria-label="활동 선택">
+    <button class="mode-tab active" data-mode="places" type="button">🗺️ 장소별 거리</button>
+    <button class="mode-tab" data-mode="circles" type="button">⭕ 관계의 원</button>
+    <button class="mode-tab" data-mode="safety" type="button">🛡️ 경계·지키기</button>
+  </nav>
+
+  <!-- MODE 1: PLACES -->
+  <section id="viewPlaces">
+    <div class="place-strip" id="placeStrip"></div>
+
+    <div class="stage-card">
+      <div class="scenario-bar">
+        <div class="scenario-pills" id="scenarioPills"></div>
+        <div class="star-counter" id="starCounter">⭐ 0 / 12</div>
+      </div>
+
+      <div class="prompt-box">
+        <div class="prompt-text" id="promptText">이제 친구와 한 팔만큼 떨어져요.</div>
+        <button class="speak-btn" id="btnSpeakPrompt" type="button" aria-label="문장 읽어주기">
+          <svg class="glyph"><use href="#glyph-megaphone"></use></svg>
+        </button>
+      </div>
+
+      <div class="scene-wrap">
+        <svg class="scene-svg" id="sceneSvg" viewBox="0 0 600 330" xmlns="http://www.w3.org/2000/svg">
+          <!-- Background drawn dynamically -->
+          <g id="bgLayer"></g>
+          <!-- Distance floor ruler -->
+          <g id="rulerLayer"></g>
+          <!-- Partner character (right side) -->
+          <g id="partnerLayer"></g>
+          <!-- Child character (left side, moves horizontally!) -->
+          <g id="meLayer"></g>
+          <!-- Speech bubbles -->
+          <g id="bubbleLayer"></g>
+        </svg>
+      </div>
+
+      <div class="distance-bar">
+        <button class="dist-btn dist-far" data-step="0" type="button">멀리</button>
+        <button class="dist-btn dist-two" data-step="1" type="button">두 팔</button>
+        <button class="dist-btn dist-one" data-step="2" type="button">한 팔</button>
+        <button class="dist-btn dist-close" data-step="3" type="button">붙어요</button>
+      </div>
+
+      <div class="slider-wrap">
+        <div class="slider-hint">
+          <span>⬅️ 멀리 떨어져요</span>
+          <span>동그라미를 움직여 보세요</span>
+          <span>가까이 붙어요 ➡️</span>
+        </div>
+        <input class="dist-slider" id="distSlider" type="range" min="0" max="100" value="66" aria-label="거리 조절 슬라이더">
+      </div>
+
+      <div class="feedback-row">
+        <div class="feedback-banner" id="feedbackBanner">동그라미를 밀거나 위 버튼을 눌러 알맞은 거리로 걸어가 보세요!</div>
+        <div class="action-row">
+          <button class="primary-btn" id="btnCheck" type="button">이 거리로 맞을까요? 확인!</button>
+          <button class="secondary-btn" id="btnNext" type="button">다음 상황 ➜</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MODE 2: CIRCLES -->
+  <section id="viewCircles" class="hidden">
+    <div class="stage-card">
+      <div class="prompt-box" style="margin-bottom:14px">
+        <div class="prompt-text" id="circleTitle">나를 중심으로 누구와 얼마나 가까울까?</div>
+        <button class="speak-btn" id="btnSpeakCircle" type="button" aria-label="관계의 원 읽어주기">
+          <svg class="glyph"><use href="#glyph-megaphone"></use></svg>
+        </button>
+      </div>
+
+      <div class="circles-grid">
+        <svg viewBox="0 0 320 320" style="width:100%;max-width:320px;margin:0 auto;display:block" id="circleSvg">
+          <circle cx="160" cy="160" r="150" fill="#E07A5F" opacity="0.24" stroke="#E07A5F" stroke-width="2" class="ring-svg" data-ring="4" style="cursor:pointer"/>
+          <circle cx="160" cy="160" r="118" fill="#E9A838" opacity="0.28" stroke="#E9A838" stroke-width="2" class="ring-svg" data-ring="3" style="cursor:pointer"/>
+          <circle cx="160" cy="160" r="86" fill="#5E9E7A" opacity="0.32" stroke="#5E9E7A" stroke-width="2" class="ring-svg" data-ring="2" style="cursor:pointer"/>
+          <circle cx="160" cy="160" r="54" fill="#5B8EC9" opacity="0.38" stroke="#5B8EC9" stroke-width="2" class="ring-svg" data-ring="1" style="cursor:pointer"/>
+          <circle cx="160" cy="160" r="26" fill="#FFFDF9" stroke="#2D241E" stroke-width="2.5" class="ring-svg" data-ring="0" style="cursor:pointer"/>
+          <text x="160" y="165" text-anchor="middle" font-family="Jua" font-size="16" fill="#2D241E">나</text>
+          <text x="160" y="121" text-anchor="middle" font-family="Pretendard" font-size="11" font-weight="700" fill="#1F3E63">가족</text>
+          <text x="160" y="89" text-anchor="middle" font-family="Pretendard" font-size="11" font-weight="700" fill="#1E4D34">친구·선생님</text>
+          <text x="160" y="57" text-anchor="middle" font-family="Pretendard" font-size="11" font-weight="700" fill="#6D4806">아는 사람</text>
+          <text x="160" y="26" text-anchor="middle" font-family="Pretendard" font-size="11" font-weight="700" fill="#7D2B17">처음 보는 사람</text>
+        </svg>
+
+        <div class="ring-list" id="ringList"></div>
+      </div>
+
+      <div class="feedback-banner" id="circleDetail" style="margin-top:14px">
+        원이나 오른쪽 카드를 눌러 보면 알맞은 거리와 인사를 알려 줘요.
+      </div>
+    </div>
+  </section>
+
+  <!-- MODE 3: SAFETY -->
+  <section id="viewSafety" class="hidden">
+    <div class="stage-card">
+      <div class="prompt-box">
+        <div class="prompt-text">내 몸과 마음을 지키는 3가지 약속</div>
+      </div>
+      <div class="safety-cards" id="safetyCards"></div>
+    </div>
+  </section>
+</div>
+
+<script>
+const PLACES = [
+  {
+    id: 'academy',
+    name: '학원',
+    icon: '🏫',
+    roomLabel: '학원 · 교실',
+    bgType: 'classroom',
+    scenarios: [
+      {
+        id: 'academy_friend',
+        label: '교실 친구',
+        partnerRole: 'friend',
+        partnerName: '친구',
+        prompt: '교실에서 친구와 이야기할 때, 얼마나 떨어질까요?',
+        targetStep: 2, // 한 팔
+        responses: {
+          0: { ok: false, bubble: '너무 멀어서 안 들려!', emoji: '😮', msg: '친구가 조금 멀어요. 한 걸음만 더 가까이 가 볼까요?' },
+          1: { ok: false, bubble: '조금만 더 와도 돼!', emoji: '🙂', msg: '두 팔도 좋지만 교실에서는 한 팔 거리가 더 편해요.' },
+          2: { ok: true,  bubble: '응, 괜찮아!', emoji: '😊', msg: '맞아요! 친구와는 서로 팔을 뻗어 닿을 듯한 "한 팔 거리"가 딱 좋아요.' },
+          3: { ok: false, bubble: '앗, 너무 가까워!', emoji: '😣', msg: '너무 바짝 붙으면 친구가 답답할 수 있어요. 한 팔만큼 떨어져요!' }
+        }
+      },
+      {
+        id: 'academy_teacher',
+        label: '선생님',
+        partnerRole: 'teacher',
+        partnerName: '선생님',
+        prompt: '선생님께 질문하러 갔을 때는 얼마나 떨어질까요?',
+        targetStep: 2,
+        responses: {
+          0: { ok: false, bubble: '가까이 와서 물어볼래?', emoji: '🙂', msg: '선생님께 질문할 땐 조금 더 가까이 와도 괜찮아요.' },
+          1: { ok: true,  bubble: '예의 바르네!', emoji: '😊', msg: '두 팔 거리도 아주 예의 바르고 안전해요!' },
+          2: { ok: true,  bubble: '응, 무엇이 궁금하니?', emoji: '😊', msg: '좋아요! 한 팔~두 팔 거리에서 또박또박 질문하면 최고예요.' },
+          3: { ok: false, bubble: '조금만 물러서자!', emoji: '😅', msg: '선생님 얼굴 바로 앞은 너무 가까워요. 한 팔만큼 뒤로 가 볼까요?' }
+        }
+      }
+    ]
+  },
+  {
+    id: 'home',
+    name: '집',
+    icon: '🏠',
+    roomLabel: '우리 집 · 거실',
+    bgType: 'home',
+    scenarios: [
+      {
+        id: 'home_mom',
+        label: '엄마·아빠',
+        partnerRole: 'mom',
+        partnerName: '엄마',
+        prompt: '집에서 엄마가 안아 주려고 두 팔을 벌렸어요!',
+        targetStep: 3, // 붙어요
+        responses: {
+          0: { ok: false, bubble: '어? 왜 저기 있어?', emoji: '😮', msg: '엄마가 안아 주려고 기다려요. 더 가까이 가 볼까요?' },
+          1: { ok: false, bubble: '이리 와~', emoji: '🙂', msg: '사랑하는 가족이 안아 줄 땐 가까이 붙어도 좋아요!' },
+          2: { ok: false, bubble: '안아 줄까?', emoji: '😊', msg: '조금만 더 가까이 가서 꼭 안아 볼까요?' },
+          3: { ok: true,  bubble: '우리 아기, 따뜻해!', emoji: '🥰', msg: '맞아요! 내가 좋고 허락했을 때 가족과는 가까이 붙을 수 있어요.' }
+        }
+      },
+      {
+        id: 'home_delivery',
+        label: '택배 아저씨',
+        partnerRole: 'stranger',
+        partnerName: '처음 보는 어른',
+        prompt: '현관문 앞에서 처음 보는 택배 어른을 만났어요.',
+        targetStep: 0, // 멀리
+        responses: {
+          0: { ok: true,  bubble: '여기 놓고 갈게요~', emoji: '📦', msg: '완벽해요! 처음 보는 어른과는 멀리 떨어져서 인사하고 부모님을 불러요.' },
+          1: { ok: false, bubble: '조금 더 뒤로 가자', emoji: '😐', msg: '현관에서는 두 팔보다 더 멀리 안전거리를 두는 게 좋아요!' },
+          2: { ok: false, bubble: '어, 너무 가까워요', emoji: '😟', msg: '처음 보는 어른 옆에 한 팔만큼 가까이 가면 위험할 수 있어요.' },
+          3: { ok: false, bubble: '안 돼요! 멀리!', emoji: '🚨', msg: '처음 보는 어른과는 절대 바짝 붙지 않아요. 얼른 뒤로 물러서요!' }
+        }
+      }
+    ]
+  },
+  {
+    id: 'playground',
+    name: '놀이터',
+    icon: '🛝',
+    roomLabel: '동네 놀이터',
+    bgType: 'playground',
+    scenarios: [
+      {
+        id: 'play_friend',
+        label: '줄 서는 친구',
+        partnerRole: 'friend',
+        partnerName: '친구',
+        prompt: '미끄럼틀 줄을 설 때 앞 친구와 얼마나 떨어질까요?',
+        targetStep: 2,
+        responses: {
+          0: { ok: false, bubble: '줄이 너무 길어져!', emoji: '😮', msg: '너무 멀면 다른 사람이 새치기인 줄 알 수 있어요.' },
+          1: { ok: true,  bubble: '안전거리 좋다!', emoji: '😊', msg: '두 팔이나 한 팔 거리를 지키면 부딪히지 않고 안전해요!' },
+          2: { ok: true,  bubble: '차례차례 타자!', emoji: '😊', msg: '딱 좋아요! 한 팔 거리로 줄을 서면 밀치지 않아요.' },
+          3: { ok: false, bubble: '아야, 밀지 마!', emoji: '😣', msg: '줄 설 때 바짝 붙으면 넘어질 수 있어요. 한 팔 떨어져요!' }
+        }
+      },
+      {
+        id: 'play_stranger',
+        label: '모르는 어른',
+        partnerRole: 'stranger',
+        partnerName: '처음 보는 어른',
+        prompt: '놀이터에서 모르는 어른이 간식을 주며 가까이 오라고 해요.',
+        targetStep: 0,
+        responses: {
+          0: { ok: true,  bubble: '싫어요! 안 가요!', emoji: '🛡️', msg: '최고예요! 모르는 사람이 부르면 멀리 떨어져서 "싫어요!" 하고 보호자에게 가요.' },
+          1: { ok: false, bubble: '더 멀리 가야 해!', emoji: '😟', msg: '모르는 어른이 다가올 땐 두 팔보다 더 멀리 물러나요.' },
+          2: { ok: false, bubble: '너무 가까워, 조심!', emoji: '😨', msg: '간식을 주더라도 가까이 가면 안 돼요! 멀리 떨어져요.' },
+          3: { ok: false, bubble: '위험해요! 멈춰요!', emoji: '🚨', msg: '모르는 어른 옆에 붙으면 안 돼요. 바로 멀리 도망가요!' }
+        }
+      }
+    ]
+  },
+  {
+    id: 'mart',
+    name: '마트',
+    icon: '🛒',
+    roomLabel: '우리 동네 마트',
+    bgType: 'mart',
+    scenarios: [
+      {
+        id: 'mart_stranger',
+        label: '장 보는 손님',
+        partnerRole: 'stranger',
+        partnerName: '손님',
+        prompt: '마트 계산대 줄에서 앞 사람과 얼마나 떨어질까요?',
+        targetStep: 1,
+        responses: {
+          0: { ok: false, bubble: '계산대 줄이에요~', emoji: '🙂', msg: '조금 더 앞으로 와서 두 팔 거리를 맞추면 딱 좋아요.' },
+          1: { ok: true,  bubble: '질서를 잘 지키네!', emoji: '😊', msg: '정답! 모르는 손님 뒤에서는 두 팔 거리가 서로 편안해요.' },
+          2: { ok: false, bubble: '조금만 더 띄워 주세요', emoji: '😐', msg: '처음 보는 손님과는 한 팔보다 두 팔 떨어지면 더 좋아요.' },
+          3: { ok: false, bubble: '앗, 카트에 부딪혀요!', emoji: '😣', msg: '바짝 붙으면 카트에 발이 낄 수 있어요. 뒤로 물러나요!' }
+        }
+      },
+      {
+        id: 'mart_mom',
+        label: '장 보는 엄마',
+        partnerRole: 'mom',
+        partnerName: '엄마',
+        prompt: '사람이 많은 마트에서는 엄마와 어떻게 걸을까요?',
+        targetStep: 2,
+        responses: {
+          0: { ok: false, bubble: '어? 엄마 잃어버릴라!', emoji: '😟', msg: '사람 많은 곳에서 너무 멀어지면 길을 잃을 수 있어요!' },
+          1: { ok: false, bubble: '조금만 더 가까이 와', emoji: '🙂', msg: '엄마가 보이는 한 팔 이내로 걸으면 더 안전해요.' },
+          2: { ok: true,  bubble: '손잡고 같이 가자!', emoji: '😊', msg: '좋아요! 마트에서는 엄마 옆 한 팔 거리(또는 손잡기)로 함께 다녀요.' },
+          3: { ok: true,  bubble: '엄마 손 꼭 잡았네!', emoji: '🥰', msg: '사람 많은 마트에서 엄마 손 꼭 잡고 붙어 있는 것도 좋아요!' }
+        }
+      }
+    ]
+  },
+  {
+    id: 'hospital',
+    name: '병원',
+    icon: '🏥',
+    roomLabel: '소아과 진료실',
+    bgType: 'hospital',
+    scenarios: [
+      {
+        id: 'hosp_doctor',
+        label: '의사 선생님',
+        partnerRole: 'doctor',
+        partnerName: '의사 선생님',
+        prompt: '진찰을 받을 때 의사 선생님이 청진기를 대려고 해요.',
+        targetStep: 2,
+        responses: {
+          0: { ok: false, bubble: '어디가 아픈지 봐야지~', emoji: '🩺', msg: '진찰할 때는 의사 선생님 의자 쪽으로 가까이 와야 해요.' },
+          1: { ok: false, bubble: '조금만 더 가까이 올래?', emoji: '🙂', msg: '청진기가 닿으려면 한 팔 거리까지 와 주세요.' },
+          2: { ok: true,  bubble: '진찰 시작할게요!', emoji: '😊', msg: '맞아요! 병원에서는 보호자가 함께 있을 때 한 팔 거리에서 진찰받아요.' },
+          3: { ok: false, bubble: '의자에 편히 앉자~', emoji: '😅', msg: '진찰 의자에 바르게 앉아 한 팔 거리를 유지하면 좋아요.' }
+        }
+      },
+      {
+        id: 'hosp_wait',
+        label: '대기실 다른 친구',
+        partnerRole: 'friend',
+        partnerName: '다른 친구',
+        prompt: '병원 대기실에서 감기 걸린 친구 옆을 지날 때는요?',
+        targetStep: 1,
+        responses: {
+          0: { ok: true,  bubble: '조심조심, 훌륭해!', emoji: '😷', msg: '병균이 옮지 않게 멀리~두 팔 떨어져 앉는 건 아주 현명해요!' },
+          1: { ok: true,  bubble: '두 팔 거리 안전!', emoji: '😊', msg: '정답! 아픈 친구와는 두 팔 정도 거리를 두면 서로 건강해요.' },
+          2: { ok: false, bubble: '기침이 나올 것 같아!', emoji: '🤧', msg: '기침하는 친구 옆에는 두 팔 이상 떨어져 앉는 게 안전해요.' },
+          3: { ok: false, bubble: '감기 옮을 수 있어!', emoji: '😷', msg: '너무 가까이 붙으면 감기가 옮을 수 있어요. 뒤로 물러나요!' }
+        }
+      }
+    ]
+  },
+  {
+    id: 'grandma',
+    name: '할머니 댁',
+    icon: '👵',
+    roomLabel: '할머니 · 할아버지 댁',
+    bgType: 'grandma',
+    scenarios: [
+      {
+        id: 'grandma_hug',
+        label: '할머니',
+        partnerRole: 'grandma',
+        partnerName: '할머니',
+        prompt: '오랜만에 만난 할머니가 반갑게 반겨 주세요!',
+        targetStep: 3,
+        responses: {
+          0: { ok: false, bubble: '아이고 우리 강아지, 이리 와~', emoji: '🥰', msg: '할머니가 반가워서 기다리셔요. 가까이 가서 인사해 볼까요?' },
+          1: { ok: false, bubble: '조금 더 가까이 오너라~', emoji: '😊', msg: '할머니께 한 걸음 더 가까이 다가가 볼까요?' },
+          2: { ok: true,  bubble: '아이고 반가워라!', emoji: '😊', msg: '한 팔 거리에서 예쁘게 인사해도 좋고, 내가 좋다면 안아 드려도 좋아요!' },
+          3: { ok: true,  bubble: '할머니가 정말 행복해!', emoji: '💖', msg: '반가운 할머니와 꼭 안아 인사해요! (물론 내가 싫을 땐 말해도 돼요.)' }
+        }
+      }
+    ]
+  }
+];
+
+const RINGS = [
+  { id: 0, name: '나 (내 몸·마음)', color: '#2D241E', desc: '내 몸의 주인은 나! 내가 기분 좋고 안전한지 먼저 느껴요.', greet: '내 마음을 살펴요' },
+  { id: 1, name: '가족 (엄마·아빠·형제·할머니)', color: '#5B8EC9', desc: '서로 허락했을 때 안아 주거나 손을 잡을 수 있는 가장 가까운 사이예요.', greet: '가까이 붙어요 / 포옹' },
+  { id: 2, name: '친구 · 선생님', color: '#5E9E7A', desc: '서로 부딪히지 않게 한 팔 정도 거리를 두고 이야기하고 하이파이브를 해요.', greet: '한 팔 거리 / 하이파이브' },
+  { id: 3, name: '아는 사람 (이웃·마트 직원)', color: '#E9A838', desc: '얼굴은 알지만 두 팔 정도 거리를 두고 고개 숙여 인사해요.', greet: '두 팔 거리 / 눈인사' },
+  { id: 4, name: '처음 보는 사람 (모르는 어른)', color: '#E07A5F', desc: '안전한 거리를 멀리 유지해요. 부르거나 만지려 하면 "싫어요!" 하고 보호자에게 가요.', greet: '멀리 떨어져요!' }
+];
+
+const SAFETY_STEPS = [
+  {
+    title: '1. 먼저 물어보기 🙋',
+    desc: '친구나 동생이 좋아할 것 같아도, 만지거나 안기 전에 꼭 먼저 물어봐요.',
+    speech: '"손 잡아도 돼?" · "같이 앉아도 될까?"'
+  },
+  {
+    title: '2. 싫다고 하면 바로 멈추기 ✋',
+    desc: '상대방이 "싫어", "그만", "가까워"라고 말하거나 표정이 불편해 보이면 그 자리에서 멈춰요.',
+    speech: '"알겠어, 미안해! 한 팔 떨어질게."'
+  },
+  {
+    title: '3. 내 경계가 불편할 땐 말하고 도움 청하기 📣',
+    desc: '누군가 너무 가까이 오거나 싫은 행동을 하면 크게 말하고, 선생님이나 부모님께 바로 알려요.',
+    speech: '"싫어요! 가까이 오지 마세요!"'
+  }
+];
+
+// State
+let state = {
+  mode: 'places',
+  placeIdx: 0,
+  scenIdx: 0,
+  sliderVal: 66,
+  step: 2,
+  autoTts: true,
+  sfx: true,
+  completed: {}
+};
+
+try {
+  const saved = JSON.parse(localStorage.getItem('yomankeum_v1') || '{}');
+  if (saved.completed) state.completed = saved.completed;
+  if (typeof saved.autoTts === 'boolean') state.autoTts = saved.autoTts;
+  if (typeof saved.sfx === 'boolean') state.sfx = saved.sfx;
+} catch (e) {}
+
+function saveState() {
+  try {
+    localStorage.setItem('yomankeum_v1', JSON.stringify({
+      completed: state.completed,
+      autoTts: state.autoTts,
+      sfx: state.sfx
+    }));
+  } catch (e) {}
+}
+
+// Sound effects (safe AudioContext check)
+let audioCtx = null;
+function playTone(freq, dur = 0.12, type = 'sine') {
+  if (!state.sfx) return;
+  if (typeof AudioContext === 'undefined' && typeof webkitAudioContext === 'undefined') return;
+  try {
+    if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    if (audioCtx.state === 'suspended') audioCtx.resume();
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.type = type;
+    osc.frequency.value = freq;
+    gain.gain.setValueAtTime(0.08, audioCtx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + dur);
+    osc.connect(gain);
+    gain.connect(audioCtx.destination);
+    osc.start();
+    osc.stop(audioCtx.currentTime + dur);
+  } catch (e) {}
+}
+
+function speakText(text) {
+  if (!('speechSynthesis' in window)) return;
+  try {
+    window.speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(text);
+    u.lang = 'ko-KR';
+    u.rate = 0.95;
+    window.speechSynthesis.speak(u);
+  } catch (e) {}
+}
+
+// Helpers
+function sliderToStep(val) {
+  if (val < 18) return 0; // 멀리
+  if (val < 50) return 1; // 두 팔
+  if (val < 82) return 2; // 한 팔
+  return 3; // 붙어요
+}
+
+function stepToSlider(step) {
+  return [8, 34, 66, 94][step];
+}
+
+// SVG Scene Builders
+function drawBg(bgType, roomLabel) {
+  let inner = '';
+  if (bgType === 'classroom') {
+    inner = `
+      <rect width="600" height="240" fill="#FDF2E3"/>
+      <rect y="240" width="600" height="90" fill="#E8CFA8"/>
+      <line x1="0" y1="240" x2="600" y2="240" stroke="#C9A87C" stroke-width="3"/>
+      <!-- Whiteboard -->
+      <rect x="170" y="34" width="260" height="115" rx="8" fill="#FFFFFF" stroke="#C9A87C" stroke-width="6"/>
+      <rect x="180" y="44" width="240" height="95" rx="4" fill="#F8FBFF"/>
+      <rect x="260" y="143" width="60" height="6" rx="2" fill="#E07A5F"/>
+      <!-- Bookshelf -->
+      <rect x="24" y="95" width="90" height="145" rx="6" fill="#D4A373" stroke="#A67C52" stroke-width="2"/>
+      <line x1="24" y1="145" x2="114" y2="145" stroke="#A67C52" stroke-width="3"/>
+      <line x1="24" y1="192" x2="114" y2="192" stroke="#A67C52" stroke-width="3"/>
+      <rect x="34" y="110" width="12" height="35" rx="2" fill="#E07A5F"/>
+      <rect x="49" y="114" width="12" height="31" rx="2" fill="#5E9E7A"/>
+      <rect x="64" y="108" width="12" height="37" rx="2" fill="#5B8EC9"/>
+      <!-- Desk right -->
+      <rect x="485" y="185" width="90" height="12" rx="4" fill="#D4A373"/>
+      <rect x="495" y="197" width="8" height="43" fill="#A67C52"/>
+      <rect x="557" y="197" width="8" height="43" fill="#A67C52"/>
+    `;
+  } else if (bgType === 'home') {
+    inner = `
+      <rect width="600" height="240" fill="#FFF4E6"/>
+      <rect y="240" width="600" height="90" fill="#E5C39B"/>
+      <rect x="40" y="40" width="110" height="90" rx="8" fill="#CBE7F8" stroke="#D4A373" stroke-width="6"/>
+      <line x1="95" y1="40" x2="95" y2="130" stroke="#D4A373" stroke-width="4"/>
+      <line x1="40" y1="85" x2="150" y2="85" stroke="#D4A373" stroke-width="4"/>
+      <rect x="220" y="150" width="210" height="65" rx="18" fill="#E9A838"/>
+      <rect x="210" y="175" width="230" height="65" rx="12" fill="#E07A5F"/>
+      <rect x="490" y="55" width="65" height="185" rx="6" fill="#D4A373" stroke="#A67C52" stroke-width="3"/>
+      <circle cx="502" cy="150" r="5" fill="#F6D365"/>
+    `;
+  } else if (bgType === 'playground') {
+    inner = `
+      <rect width="600" height="240" fill="#DDF0FC"/>
+      <circle cx="510" cy="56" r="28" fill="#FFD166"/>
+      <ellipse cx="140" cy="65" rx="45" ry="20" fill="#FFFFFF" opacity="0.9"/>
+      <ellipse cx="170" cy="58" rx="35" ry="18" fill="#FFFFFF" opacity="0.9"/>
+      <rect y="240" width="600" height="90" fill="#F2D399"/>
+      <path d="M40 240 Q40 130 130 130 L170 240 Z" fill="#5E9E7A" opacity="0.35"/>
+      <!-- Slide -->
+      <rect x="440" y="130" width="16" height="110" fill="#E07A5F"/>
+      <path d="M456 136 Q510 180 560 240 L535 240 Q495 190 456 155 Z" fill="#F4A261"/>
+    `;
+  } else if (bgType === 'mart') {
+    inner = `
+      <rect width="600" height="240" fill="#F5F7FA"/>
+      <rect y="240" width="600" height="90" fill="#DDE3EA"/>
+      <rect x="35" y="70" width="160" height="170" rx="6" fill="#FFFFFF" stroke="#B8C4D0" stroke-width="3"/>
+      <line x1="35" y1="125" x2="195" y2="125" stroke="#B8C4D0" stroke-width="3"/>
+      <line x1="35" y1="180" x2="195" y2="180" stroke="#B8C4D0" stroke-width="3"/>
+      <rect x="50" y="90" width="24" height="35" rx="4" fill="#E07A5F"/>
+      <rect x="85" y="95" width="24" height="30" rx="4" fill="#5E9E7A"/>
+      <rect x="120" y="88" width="28" height="37" rx="4" fill="#E9A838"/>
+      <rect x="440" y="165" width="130" height="75" rx="8" fill="#5B8EC9"/>
+      <rect x="455" y="135" width="40" height="30" rx="4" fill="#2D241E"/>
+    `;
+  } else if (bgType === 'hospital') {
+    inner = `
+      <rect width="600" height="240" fill="#EEF8F6"/>
+      <rect y="240" width="600" height="90" fill="#D2E8E3"/>
+      <rect x="255" y="42" width="90" height="50" rx="10" fill="#FFFFFF" stroke="#5E9E7A" stroke-width="3"/>
+      <rect x="294" y="52" width="12" height="30" rx="2" fill="#E07A5F"/>
+      <rect x="285" y="61" width="30" height="12" rx="2" fill="#E07A5F"/>
+      <rect x="420" y="150" width="140" height="90" rx="10" fill="#FFFFFF" stroke="#A6CFC6" stroke-width="3"/>
+    `;
+  } else {
+    inner = `
+      <rect width="600" height="240" fill="#FDF0E4"/>
+      <rect y="240" width="600" height="90" fill="#DFC09A"/>
+      <rect x="55" y="65" width="130" height="120" rx="8" fill="#FFFDF9" stroke="#B08968" stroke-width="5"/>
+      <line x1="120" y1="65" x2="120" y2="185" stroke="#B08968" stroke-width="3"/>
+      <circle cx="480" cy="110" r="35" fill="#E07A5F" opacity="0.22"/>
+    `;
+  }
+
+  return inner + `
+    <g transform="translate(14, 14)">
+      <rect width="148" height="30" rx="15" fill="#FFFFFF" opacity="0.92" stroke="#EAD8C3" stroke-width="1.5"/>
+      <text x="74" y="20" text-anchor="middle" font-family="Pretendard" font-size="13" font-weight="700" fill="#2D241E">${roomLabel}</text>
+    </g>
+  `;
+}
+
+function drawCharacter(role, mood = 'neutral') {
+  const palettes = {
+    me:       { shirt: '#E07A5F', hair: '#4A3428', skin: '#FFD9BD', pants: '#3D5A80', acc: 'me' },
+    friend:   { shirt: '#A882DD', hair: '#3B2B22', skin: '#FFE0C8', pants: '#4A6FA5', acc: 'ribbon' },
+    teacher:  { shirt: '#5E9E7A', hair: '#2D241E', skin: '#FFD9BD', pants: '#3A4A58', acc: 'glasses' },
+    mom:      { shirt: '#E9A838', hair: '#3A261B', skin: '#FFE0C8', pants: '#5C677D', acc: 'earring' },
+    stranger: { shirt: '#6C757D', hair: '#212529', skin: '#F5CBA7', pants: '#343A40', acc: 'cap' },
+    doctor:   { shirt: '#FFFFFF', hair: '#2D241E', skin: '#FFD9BD', pants: '#457B9D', acc: 'stethoscope' },
+    grandma:  { shirt: '#D88C9A', hair: '#D9D9D9', skin: '#FFE0C8', pants: '#6D597A', acc: 'bun' }
+  };
+  const p = palettes[role] || palettes.friend;
+  const mouth = mood === 'happy'
+    ? `<path d="M-6 6 Q0 13 6 6" stroke="#2D241E" stroke-width="2.4" fill="none" stroke-linecap="round"/>`
+    : mood === 'warn'
+    ? `<circle cx="0" cy="8" r="3.2" fill="#2D241E"/>`
+    : `<path d="M-5 7 Q0 10 5 7" stroke="#2D241E" stroke-width="2.2" fill="none" stroke-linecap="round"/>`;
+
+  const accSvg = p.acc === 'glasses'
+    ? `<circle cx="-7" cy="0" r="5" fill="none" stroke="#2D241E" stroke-width="1.6"/><circle cx="7" cy="0" r="5" fill="none" stroke="#2D241E" stroke-width="1.6"/><line x1="-2" y1="0" x2="2" y2="0" stroke="#2D241E" stroke-width="1.6"/>`
+    : p.acc === 'stethoscope'
+    ? `<path d="M-12 24 Q0 42 12 24" stroke="#5B8EC9" stroke-width="3" fill="none"/><circle cx="0" cy="36" r="4" fill="#E07A5F"/>`
+    : p.acc === 'cap'
+    ? `<path d="M-21 -10 Q0 -30 21 -10 Z" fill="#495057"/><rect x="-24" y="-12" width="32" height="6" rx="3" fill="#343A40"/>`
+    : p.acc === 'bun'
+    ? `<circle cx="0" cy="-27" r="9" fill="#D9D9D9"/>`
+    : p.acc === 'ribbon'
+    ? `<circle cx="14" cy="-16" r="5" fill="#FF758F"/>`
+    : '';
+
+  return `
+    <!-- Shadow -->
+    <ellipse cx="0" cy="76" rx="22" ry="6" fill="#000000" opacity="0.12"/>
+    <!-- Legs -->
+    <rect x="-12" y="48" width="9" height="26" rx="4" fill="${p.pants}"/>
+    <rect x="3" y="48" width="9" height="26" rx="4" fill="${p.pants}"/>
+    <!-- Shoes -->
+    <ellipse cx="-8" cy="74" rx="7" ry="4" fill="#2D241E"/>
+    <ellipse cx="8" cy="74" rx="7" ry="4" fill="#2D241E"/>
+    <!-- Body -->
+    <rect x="-18" y="18" width="36" height="36" rx="12" fill="${p.shirt}" stroke="#2D241E" stroke-width="2"/>
+    <!-- Arms -->
+    <rect x="-25" y="21" width="9" height="24" rx="4.5" fill="${p.shirt}" stroke="#2D241E" stroke-width="1.8"/>
+    <rect x="16" y="21" width="9" height="24" rx="4.5" fill="${p.shirt}" stroke="#2D241E" stroke-width="1.8"/>
+    <!-- Head -->
+    <circle cx="0" cy="-2" r="21" fill="${p.skin}" stroke="#2D241E" stroke-width="2"/>
+    <!-- Hair -->
+    <path d="M-21 -4 Q-20 -26 0 -26 Q20 -26 21 -4 Q12 -13 0 -11 Q-12 -13 -21 -4 Z" fill="${p.hair}"/>
+    <!-- Eyes & Cheeks -->
+    <circle cx="-7" cy="0" r="2.6" fill="#2D241E"/>
+    <circle cx="7" cy="0" r="2.6" fill="#2D241E"/>
+    <circle cx="-12" cy="5" r="3.5" fill="#FF9E9E" opacity="0.55"/>
+    <circle cx="12" cy="5" r="3.5" fill="#FF9E9E" opacity="0.55"/>
+    ${mouth}
+    ${accSvg}
+  `;
+}
+
+let walkTimeout = null;
+
+function renderPlaceScene(isDragging = false) {
+  const place = PLACES[state.placeIdx];
+  const scen = place.scenarios[state.scenIdx];
+  const step = state.step;
+  const resp = scen.responses[step];
+
+  document.getElementById('promptText').textContent = scen.prompt;
+
+  // Star counter
+  const totalScen = PLACES.reduce((sum, p) => sum + p.scenarios.length, 0);
+  const doneCount = Object.keys(state.completed).length;
+  document.getElementById('starCounter').textContent = `⭐ ${doneCount} / ${totalScen}`;
+
+  // Background
+  document.getElementById('bgLayer').innerHTML = drawBg(place.bgType, place.roomLabel);
+
+  // Character X positions: partner fixed at 455, me moves from 115 (val=0) to 392 (val=100)
+  const meX = 115 + (state.sliderVal / 100) * 277;
+  const partnerX = 455 + (step === 3 && !resp.ok ? 16 : 0); // Partner steps back if too close & unwanted!
+
+  // Floor distance guide line
+  const lineColor = resp.ok ? '#5E9E7A' : (step === 3 ? '#E07A5F' : '#8D7B6C');
+  const distLabels = ['멀리 떨어져요', '두 팔 거리', '한 팔 거리', '가까이 붙어요'];
+  document.getElementById('rulerLayer').innerHTML = `
+    <line x1="${meX + 26}" y1="268" x2="${partnerX - 26}" y2="268" stroke="${lineColor}" stroke-width="3.5" stroke-dasharray="6 5"/>
+    <rect x="${(meX + partnerX) / 2 - 52}" y="274" width="104" height="24" rx="12" fill="#FFFFFF" stroke="${lineColor}" stroke-width="2"/>
+    <text x="${(meX + partnerX) / 2}" y="290" text-anchor="middle" font-family="Jua" font-size="13" fill="#2D241E">${distLabels[step]}</text>
+  `;
+
+  // Characters
+  const mood = resp.ok ? 'happy' : (step === 3 ? 'warn' : 'neutral');
+  const meGroup = document.getElementById('meLayer');
+  meGroup.setAttribute('transform', `translate(${meX}, 198)`);
+  meGroup.innerHTML = `<g class="${isDragging ? 'char-walking' : 'char-bob'}">${drawCharacter('me', resp.ok ? 'happy' : 'neutral')}</g>`;
+
+  const pGroup = document.getElementById('partnerLayer');
+  pGroup.setAttribute('transform', `translate(${partnerX}, 198)`);
+  pGroup.innerHTML = `<g class="char-bob">${drawCharacter(scen.partnerRole, mood)}</g>`;
+
+  // Speech bubble above partner
+  const bx = Math.min(partnerX - 65, 420);
+  document.getElementById('bubbleLayer').innerHTML = `
+    <g transform="translate(${bx}, 86)">
+      <rect width="166" height="46" rx="16" fill="#FFFFFF" stroke="${resp.ok ? '#5E9E7A' : '#E07A5F'}" stroke-width="2.5"/>
+      <polygon points="82,46 94,46 88,56" fill="#FFFFFF" stroke="${resp.ok ? '#5E9E7A' : '#E07A5F'}" stroke-width="2"/>
+      <text x="83" y="29" text-anchor="middle" font-family="Jua" font-size="15" fill="#2D241E">${resp.emoji} ${resp.bubble}</text>
+    </g>
+  `;
+
+  // Update distance buttons
+  document.querySelectorAll('.dist-btn').forEach((btn) => {
+    btn.classList.toggle('active', Number(btn.dataset.step) === step);
+  });
+}
+
+function renderNav() {
+  // Places
+  const strip = document.getElementById('placeStrip');
+  strip.innerHTML = PLACES.map((p, idx) => {
+    const allDone = p.scenarios.every((s) => state.completed[s.id]);
+    return `<button class="place-chip ${idx === state.placeIdx ? 'active' : ''}" data-pidx="${idx}" type="button">
+      <span>${p.icon}</span><span>${p.name}</span>${allDone ? '<span class="done-dot"></span>' : ''}
+    </button>`;
+  }).join('');
+
+  // Scenarios
+  const place = PLACES[state.placeIdx];
+  const pills = document.getElementById('scenarioPills');
+  pills.innerHTML = place.scenarios.map((s, idx) => {
+    const star = state.completed[s.id] ? '⭐ ' : '';
+    return `<button class="scen-btn ${idx === state.scenIdx ? 'active' : ''}" data-sidx="${idx}" type="button">${star}${s.label}</button>`;
+  }).join('');
+}
+
+function showFeedback(text, type = 'neutral') {
+  const el = document.getElementById('feedbackBanner');
+  el.textContent = text;
+  el.className = 'feedback-banner' + (type === 'ok' ? ' is-ok' : type === 'warn' ? ' is-warn' : '');
+}
+
+// Event Wiring
+document.getElementById('placeStrip').addEventListener('click', (e) => {
+  const btn = e.target.closest('.place-chip');
+  if (!btn) return;
+  state.placeIdx = Number(btn.dataset.pidx);
+  state.scenIdx = 0;
+  state.step = 2;
+  state.sliderVal = stepToSlider(2);
+  document.getElementById('distSlider').value = state.sliderVal;
+  playTone(440, 0.08);
+  renderNav();
+  renderPlaceScene();
+  showFeedback('동그라미를 밀거나 위 버튼을 눌러 알맞은 거리로 걸어가 보세요!');
+  if (state.autoTts) speakText(PLACES[state.placeIdx].scenarios[0].prompt);
+});
+
+document.getElementById('scenarioPills').addEventListener('click', (e) => {
+  const btn = e.target.closest('.scen-btn');
+  if (!btn) return;
+  state.scenIdx = Number(btn.dataset.sidx);
+  state.step = 2;
+  state.sliderVal = stepToSlider(2);
+  document.getElementById('distSlider').value = state.sliderVal;
+  playTone(480, 0.08);
+  renderNav();
+  renderPlaceScene();
+  showFeedback('이 상황에서는 얼마나 떨어지면 좋을까요?');
+  if (state.autoTts) speakText(PLACES[state.placeIdx].scenarios[state.scenIdx].prompt);
+});
+
+document.querySelectorAll('.dist-btn').forEach((btn) => {
+  btn.addEventListener('click', () => {
+    const step = Number(btn.dataset.step);
+    state.step = step;
+    state.sliderVal = stepToSlider(step);
+    document.getElementById('distSlider').value = state.sliderVal;
+    playTone(360 + step * 70, 0.09);
+    renderPlaceScene(true);
+    clearTimeout(walkTimeout);
+    walkTimeout = setTimeout(() => renderPlaceScene(false), 360);
+    const resp = PLACES[state.placeIdx].scenarios[state.scenIdx].responses[step];
+    showFeedback(resp.msg, resp.ok ? 'ok' : (step === 3 ? 'warn' : 'neutral'));
+  });
+});
+
+document.getElementById('distSlider').addEventListener('input', (e) => {
+  const val = Number(e.target.value);
+  state.sliderVal = val;
+  state.step = sliderToStep(val);
+  renderPlaceScene(true);
+  clearTimeout(walkTimeout);
+  walkTimeout = setTimeout(() => renderPlaceScene(false), 260);
+});
+
+document.getElementById('btnCheck').addEventListener('click', () => {
+  const scen = PLACES[state.placeIdx].scenarios[state.scenIdx];
+  const resp = scen.responses[state.step];
+  if (resp.ok) {
+    state.completed[scen.id] = true;
+    saveState();
+    playTone(523, 0.1);
+    setTimeout(() => playTone(659, 0.14), 100);
+    showFeedback('🎉 ' + resp.msg, 'ok');
+    renderNav();
+    renderPlaceScene();
+    if (state.autoTts) speakText(resp.msg);
+  } else {
+    playTone(240, 0.14, 'triangle');
+    showFeedback('💡 ' + resp.msg, 'warn');
+    if (state.autoTts) speakText(resp.msg);
+  }
+});
+
+document.getElementById('btnNext').addEventListener('click', () => {
+  const place = PLACES[state.placeIdx];
+  if (state.scenIdx + 1 < place.scenarios.length) {
+    state.scenIdx++;
+  } else {
+    state.placeIdx = (state.placeIdx + 1) % PLACES.length;
+    state.scenIdx = 0;
+  }
+  state.step = 2;
+  state.sliderVal = stepToSlider(2);
+  document.getElementById('distSlider').value = state.sliderVal;
+  playTone(500, 0.08);
+  renderNav();
+  renderPlaceScene();
+  showFeedback('새로운 상황이에요! 알맞은 거리로 움직여 보세요.');
+  if (state.autoTts) speakText(PLACES[state.placeIdx].scenarios[state.scenIdx].prompt);
+});
+
+document.getElementById('btnSpeakPrompt').addEventListener('click', () => {
+  speakText(PLACES[state.placeIdx].scenarios[state.scenIdx].prompt);
+});
+
+// Toggles
+document.getElementById('btnAutoTts').addEventListener('click', (e) => {
+  state.autoTts = !state.autoTts;
+  e.currentTarget.classList.toggle('active', state.autoTts);
+  saveState();
+});
+
+document.getElementById('btnSfx').addEventListener('click', (e) => {
+  state.sfx = !state.sfx;
+  e.currentTarget.classList.toggle('active', state.sfx);
+  saveState();
+});
+
+// Mode tabs
+document.querySelectorAll('.mode-tab').forEach((tab) => {
+  tab.addEventListener('click', () => {
+    const m = tab.dataset.mode;
+    state.mode = m;
+    document.querySelectorAll('.mode-tab').forEach((t) => t.classList.toggle('active', t === tab));
+    document.getElementById('viewPlaces').classList.toggle('hidden', m !== 'places');
+    document.getElementById('viewCircles').classList.toggle('hidden', m !== 'circles');
+    document.getElementById('viewSafety').classList.toggle('hidden', m !== 'safety');
+    playTone(440, 0.07);
+  });
+});
+
+// Circles Mode
+function renderCircles(activeId = 1) {
+  const list = document.getElementById('ringList');
+  list.innerHTML = RINGS.map((r) => `
+    <button class="ring-item ${r.id === activeId ? 'active' : ''}" data-ring="${r.id}" type="button">
+      <span class="ring-dot" style="background:${r.color}"></span>
+      <div>
+        <div style="font-weight:700;font-size:14px">${r.name}</div>
+        <div style="font-size:12px;color:var(--ink-muted)">${r.greet}</div>
+      </div>
+    </button>
+  `).join('');
+  const cur = RINGS[activeId];
+  document.getElementById('circleDetail').innerHTML = `<strong>${cur.name}</strong><br>${cur.desc}`;
+}
+
+document.getElementById('ringList').addEventListener('click', (e) => {
+  const btn = e.target.closest('.ring-item');
+  if (!btn) return;
+  const id = Number(btn.dataset.ring);
+  playTone(380 + id * 45, 0.08);
+  renderCircles(id);
+  if (state.autoTts) speakText(RINGS[id].name + '. ' + RINGS[id].desc);
+});
+
+document.getElementById('circleSvg').addEventListener('click', (e) => {
+  const ring = e.target.closest('.ring-svg');
+  if (!ring) return;
+  const id = Number(ring.dataset.ring);
+  playTone(380 + id * 45, 0.08);
+  renderCircles(id);
+  if (state.autoTts) speakText(RINGS[id].name + '. ' + RINGS[id].desc);
+});
+
+document.getElementById('btnSpeakCircle').addEventListener('click', () => {
+  speakText(document.getElementById('circleDetail').textContent);
+});
+
+// Safety Mode
+document.getElementById('safetyCards').innerHTML = SAFETY_STEPS.map((s, idx) => `
+  <div class="safety-step" data-s="${idx}">
+    <h3>${s.title}</h3>
+    <p>${s.desc}</p>
+    <div class="speech-pill">🗣️ ${s.speech}</div>
+  </div>
+`).join('');
+
+document.getElementById('safetyCards').addEventListener('click', (e) => {
+  const card = e.target.closest('.safety-step');
+  if (!card) return;
+  const s = SAFETY_STEPS[Number(card.dataset.s)];
+  playTone(500, 0.08);
+  speakText(s.title + ' ' + s.desc);
+});
+
+// Init
+document.getElementById('btnAutoTts').classList.toggle('active', state.autoTts);
+document.getElementById('btnSfx').classList.toggle('active', state.sfx);
+renderNav();
+renderPlaceScene();
+renderCircles(1);
+</script>
+</body>
+</html>

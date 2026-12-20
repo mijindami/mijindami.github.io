@@ -1,0 +1,1506 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>조음점 교실</title>
+<style>
+/*
+  Three things this page could be:
+  1. A wooden speech-clinic mirror & chalkboard easel with warm apricot felt backing
+  2. A laminated ring of Montessori phoneme flashcards on a desk
+  3. A colorful wooden sound-block sorting tray
+
+  Chosen look: Warm speech-therapy classroom board (#FFF7EE light / #1A1613 dark),
+  like an interactive wooden articulation poster & animated mouth-model board you hold up
+  next to a child in a therapy room. Each articulation place has its own vivid
+  zone color (coral lips, emerald alveolar, sky palatal, violet velar, amber glottal).
+*/
+:root {
+  --bg: #FFF7EE;
+  --surface: #FFFFFF;
+  --surface-soft: #FDF0E1;
+  --text: #221C16;
+  --text-sub: #66584A;
+  --border: #EAD8C3;
+  --shadow: 0 6px 18px rgba(74, 48, 22, 0.08);
+
+  --c-bilabial: #E05252;
+  --c-alveolar: #138A63;
+  --c-palatal: #2563EB;
+  --c-velar: #7C3AED;
+  --c-glottal: #C26D0A;
+  --accent: #E05252;
+  --accent-bg: #FDECEC;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #1A1613;
+    --surface: #25201B;
+    --surface-soft: #2F2822;
+    --text: #F7EFE6;
+    --text-sub: #BCAE9E;
+    --border: #3D342C;
+    --shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
+
+    --c-bilabial: #F87171;
+    --c-alveolar: #34D399;
+    --c-palatal: #60A5FA;
+    --c-velar: #A78BFA;
+    --c-glottal: #FBBF24;
+    --accent-bg: rgba(248, 113, 113, 0.16);
+  }
+}
+
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif;
+  line-height: 1.5;
+  overflow-x: hidden;
+}
+
+.app {
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: 16px 16px calc(32px + env(safe-area-inset-bottom));
+}
+
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.brand-pic {
+  width: 38px;
+  height: 38px;
+  object-fit: contain;
+}
+
+.brand h1 {
+  margin: 0;
+  font-family: 'Jua', 'Pretendard', sans-serif;
+  font-size: 24px;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+}
+
+.brand p {
+  margin: 0;
+  font-size: 13px;
+  color: var(--text-sub);
+}
+
+.topbar-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.pill-btn {
+  min-height: 44px;
+  padding: 0 14px;
+  border-radius: 999px;
+  border: 1.5px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  transition: transform 0.12s ease, background 0.15s ease;
+}
+
+.pill-btn:active { transform: scale(0.96); }
+.pill-btn.active {
+  background: var(--text);
+  color: var(--bg);
+  border-color: var(--text);
+}
+
+.glyph {
+  width: 18px;
+  height: 18px;
+  display: inline-block;
+  flex-shrink: 0;
+}
+
+/* Zone Selector Strip */
+.zone-strip {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding-bottom: 6px;
+  margin-bottom: 10px;
+  scrollbar-width: none;
+}
+.zone-strip::-webkit-scrollbar { display: none; }
+
+.zone-chip {
+  flex: 0 0 auto;
+  min-height: 44px;
+  padding: 0 14px;
+  border-radius: 14px;
+  border: 1.5px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  transition: all 0.15s ease;
+}
+
+.zone-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+}
+
+.zone-chip.active {
+  color: #FFFFFF;
+  border-color: transparent;
+}
+
+/* Phoneme Grid */
+.phoneme-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.p-btn {
+  min-width: 48px;
+  min-height: 48px;
+  padding: 0 12px;
+  border-radius: 14px;
+  border: 2px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  font-family: 'Jua', 'Pretendard', sans-serif;
+  font-size: 22px;
+  cursor: pointer;
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.12s ease, border-color 0.15s ease, background 0.15s ease;
+}
+
+.p-btn:active { transform: scale(0.94); }
+
+.p-btn.active {
+  background: var(--accent);
+  color: #FFFFFF;
+  border-color: var(--accent);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.p-btn .star-dot {
+  position: absolute;
+  top: 4px;
+  right: 5px;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #F59E0B;
+  display: none;
+}
+.p-btn.starred .star-dot { display: block; }
+.p-btn.active.starred .star-dot { background: #FEF08A; }
+
+/* Main Stage */
+.stage-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+}
+
+@media (min-width: 820px) {
+  .stage-grid {
+    grid-template-columns: 1.05fr 0.95fr;
+    align-items: start;
+  }
+}
+
+.card {
+  background: var(--surface);
+  border: 1.5px solid var(--border);
+  border-radius: 22px;
+  padding: 18px;
+  box-shadow: var(--shadow);
+  min-width: 0;
+}
+
+/* Mouth Diagram Card */
+.stage-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.phoneme-hero {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+}
+
+.hero-char {
+  font-family: 'Jua', 'Pretendard', sans-serif;
+  font-size: 52px;
+  line-height: 1;
+  color: var(--accent);
+  transition: filter 0.2s ease;
+}
+
+.hero-char.blind {
+  filter: blur(12px);
+  user-select: none;
+}
+
+.hero-meta h2 {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.hero-meta span {
+  font-size: 13px;
+  color: var(--text-sub);
+  font-weight: 500;
+}
+
+.star-toggle {
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 12px;
+  border-radius: 14px;
+  border: 1.5px solid var(--border);
+  background: var(--surface-soft);
+  color: var(--text);
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.star-toggle.on {
+  background: #FEF3C7;
+  border-color: #F59E0B;
+  color: #92400E;
+}
+
+.diagram-wrap {
+  background: var(--surface-soft);
+  border-radius: 18px;
+  padding: 12px;
+  margin-bottom: 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.diagram-toolbar {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.anim-btn {
+  min-height: 40px;
+  padding: 0 12px;
+  border-radius: 999px;
+  border: 1.5px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.anim-btn.playing {
+  background: var(--accent);
+  color: #FFFFFF;
+  border-color: var(--accent);
+}
+
+.speed-seg {
+  display: inline-flex;
+  background: var(--surface);
+  border: 1.5px solid var(--border);
+  border-radius: 999px;
+  padding: 2px;
+}
+
+.speed-opt {
+  min-height: 34px;
+  padding: 0 10px;
+  border: none;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--text-sub);
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.speed-opt.active {
+  background: var(--text);
+  color: var(--bg);
+}
+
+.mouth-svg {
+  width: 100%;
+  max-width: 340px;
+  height: auto;
+  display: block;
+}
+
+.phase-bar {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+  margin-top: 8px;
+}
+
+.phase-step {
+  padding: 6px 4px;
+  border-radius: 10px;
+  background: var(--surface);
+  border: 1.5px solid var(--border);
+  text-align: center;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-sub);
+  transition: all 0.18s ease;
+}
+
+.phase-step.on {
+  background: var(--accent);
+  color: #FFFFFF;
+  border-color: var(--accent);
+}
+
+.diagram-caption {
+  margin-top: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-sub);
+  text-align: center;
+}
+
+/* Audio Controls */
+.audio-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.speak-btn {
+  min-height: 48px;
+  border-radius: 14px;
+  border: none;
+  background: var(--accent);
+  color: #FFFFFF;
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: transform 0.12s ease, opacity 0.15s ease;
+}
+
+.speak-btn.secondary {
+  background: var(--surface-soft);
+  color: var(--text);
+  border: 1.5px solid var(--border);
+}
+
+.speak-btn:active { transform: scale(0.97); }
+
+.tts-note {
+  margin: 8px 0 0;
+  font-size: 12px;
+  color: var(--text-sub);
+  text-align: center;
+}
+
+/* Right Column: Cues & Practice */
+.cue-box {
+  border-radius: 16px;
+  padding: 14px 16px;
+  background: var(--accent-bg);
+  margin-bottom: 14px;
+}
+
+.cue-title {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--accent);
+  margin: 0 0 4px;
+}
+
+.cue-text {
+  margin: 0;
+  font-family: 'Jua', 'Pretendard', sans-serif;
+  font-size: 20px;
+  line-height: 1.35;
+}
+
+.tip-box {
+  border-radius: 16px;
+  padding: 14px 16px;
+  background: var(--surface-soft);
+  margin-bottom: 16px;
+}
+
+.tip-box h3 {
+  margin: 0 0 6px;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.tip-box p {
+  margin: 0;
+  font-size: 14px;
+  color: var(--text-sub);
+}
+
+.section-label {
+  margin: 0 0 8px;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--text);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.syllable-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.syl-btn {
+  min-width: 52px;
+  min-height: 48px;
+  padding: 0 12px;
+  border-radius: 14px;
+  border: 1.5px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  font-family: 'Jua', 'Pretendard', sans-serif;
+  font-size: 21px;
+  cursor: pointer;
+  transition: transform 0.1s ease, background 0.15s ease;
+}
+
+.syl-btn:active { transform: scale(0.93); background: var(--accent-bg); }
+
+.word-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(132px, 1fr));
+  gap: 10px;
+}
+
+.word-card {
+  min-height: 68px;
+  padding: 10px 12px;
+  border-radius: 16px;
+  border: 1.5px solid var(--border);
+  background: var(--surface-soft);
+  color: var(--text);
+  font-family: inherit;
+  text-align: left;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 2px;
+  transition: transform 0.1s ease, border-color 0.15s ease;
+}
+
+.word-card:active { transform: scale(0.96); }
+.word-card.done {
+  border-color: var(--accent);
+  background: var(--surface);
+}
+
+.word-pos {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--accent);
+}
+
+.word-main {
+  font-family: 'Jua', 'Pretendard', sans-serif;
+  font-size: 19px;
+}
+
+.word-main .hl {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.word-card.blind .word-main {
+  filter: blur(8px);
+}
+
+/* Comparison Table Strip */
+.compare-strip {
+  margin-top: 16px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+
+.cmp-cell {
+  border-radius: 14px;
+  padding: 10px;
+  background: var(--surface-soft);
+  text-align: center;
+  cursor: pointer;
+  border: 1.5px solid transparent;
+  min-height: 44px;
+}
+
+.cmp-cell.current {
+  border-color: var(--accent);
+  background: var(--surface);
+}
+
+.cmp-type {
+  font-size: 11px;
+  color: var(--text-sub);
+  display: block;
+}
+
+.cmp-char {
+  font-family: 'Jua', 'Pretendard', sans-serif;
+  font-size: 22px;
+}
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-pic" aria-hidden="true" style="display:inline-flex;align-items:center;justify-content:center;font-size:28px;line-height:1;">📣</span>
+      <div>
+        <h1>조음점 교실</h1>
+        <p>움직임을 보고 소리를 따라 해요</p>
+      </div>
+    </div>
+    <div class="topbar-actions">
+      <button type="button" class="pill-btn" id="blindBtn" aria-pressed="false">
+        <svg class="glyph" aria-hidden="true"><use href="#glyph-eye"></use></svg>
+        <span id="blindLabel">글자 가리기</span>
+      </button>
+    </div>
+  </header>
+
+  <nav class="zone-strip" id="zoneStrip" aria-label="조음 위치"></nav>
+  <div class="phoneme-bar" id="phonemeBar" role="tablist" aria-label="자음 선택"></div>
+
+  <main class="stage-grid">
+    <section class="card">
+      <div class="stage-head">
+        <div class="phoneme-hero">
+          <div class="hero-char" id="heroChar">ㅅ</div>
+          <div class="hero-meta">
+            <h2 id="heroTitle">잇몸소리 · 마찰음</h2>
+            <span id="heroSub">혀끝과 윗잇몸 사이로 바람을 보내요</span>
+          </div>
+        </div>
+        <button type="button" class="star-toggle" id="starBtn">
+          <svg class="glyph" aria-hidden="true"><use href="#glyph-star"></use></svg>
+          <span id="starLabel">연습 체크</span>
+        </button>
+      </div>
+
+      <div class="diagram-wrap">
+        <div class="diagram-toolbar">
+          <button type="button" class="anim-btn playing" id="animToggleBtn">
+            <svg class="glyph" id="animIcon" aria-hidden="true"><use href="#glyph-pause"></use></svg>
+            <span id="animToggleLabel">움직임 멈춤</span>
+          </button>
+          <div class="speed-seg" role="group" aria-label="움직임 속도">
+            <button type="button" class="speed-opt active" data-speed="1">보통</button>
+            <button type="button" class="speed-opt" data-speed="0.55">천천히</button>
+          </div>
+        </div>
+
+        <svg class="mouth-svg" viewBox="0 0 320 230" aria-label="움직이는 구강 조음 위치 단면도" id="mouthSvg">
+          <!-- Soft Head / Oral Cavity Background -->
+          <path d="M 55 30 C 145 12, 245 30, 278 95 C 292 125, 290 175, 265 215 L 185 215 L 185 182 C 165 180, 140 178, 118 175 L 95 175 C 82 175, 76 165, 82 155 L 92 146 L 62 138 C 52 136, 48 128, 52 120 L 66 105 L 48 96 C 40 92, 42 82, 50 76 L 64 56 Z" fill="#F6DEC9" stroke="#C79F7D" stroke-width="2.5"/>
+          <!-- Nasal Cavity -->
+          <path d="M 74 78 C 110 56, 175 56, 212 80 C 228 92, 234 112, 232 140 L 210 140 C 208 112, 198 98, 178 92 C 148 84, 108 88, 74 96 Z" fill="#FBECE1" stroke="#D9B496" stroke-width="1.8"/>
+          <!-- Oral Cavity Interior -->
+          <path d="M 78 122 C 102 106, 152 102, 194 114 C 218 122, 228 145, 224 212 L 188 212 L 188 172 C 156 172, 118 170, 82 156 Z" fill="#8C3B3B"/>
+
+          <!-- Hard Palate & Soft Palate (Velum) -->
+          <path id="partPalate" d="M 96 116 C 122 103, 152 102, 174 108" fill="none" stroke="#F4A896" stroke-width="7" stroke-linecap="round"/>
+          <path id="partVelum" d="M 174 108 C 192 112, 206 122, 210 135" fill="none" stroke="#E57A7A" stroke-width="7" stroke-linecap="round"/>
+
+          <!-- Upper & Lower Teeth -->
+          <rect x="86" y="114" width="10" height="14" rx="3" fill="#FFFFFF" stroke="#D1D5DB" stroke-width="1.2"/>
+          <rect x="88" y="144" width="9" height="12" rx="3" fill="#FFFFFF" stroke="#D1D5DB" stroke-width="1.2"/>
+
+          <!-- Upper & Lower Lips (Animated transforms) -->
+          <g id="upperLipGroup">
+            <path id="partUpperLip" d="M 65 112 Q 77 108 85 117 Q 76 123 67 120 Z" fill="#E06D6D"/>
+          </g>
+          <g id="lowerLipGroup">
+            <path id="partLowerLip" d="M 67 148 Q 78 144 86 151 Q 77 159 68 156 Z" fill="#E06D6D"/>
+          </g>
+
+          <!-- Dynamic Animated Tongue -->
+          <path id="tonguePath" d="M 104 156 C 130 150, 168 152, 194 166 C 204 174, 208 188, 206 212 L 122 212 C 110 192, 100 172, 104 156 Z" fill="#EA7B86" stroke="#C6515E" stroke-width="2"/>
+
+          <!-- Airflow Paths (Animated dashoffset) -->
+          <path id="airOral" d="M 205 155 C 185 134, 145 128, 100 132 L 42 132" fill="none" stroke="#38BDF8" stroke-width="4" stroke-dasharray="7 6" stroke-linecap="round" opacity="0"/>
+          <path id="airNasal" d="M 218 140 C 218 105, 190 80, 145 78 L 52 84" fill="none" stroke="#34D399" stroke-width="4" stroke-dasharray="7 6" stroke-linecap="round" opacity="0"/>
+
+          <!-- Vocal Cord Vibration Indicator -->
+          <g id="vocalWaves" opacity="0">
+            <path d="M 200 186 Q 208 182 216 186" fill="none" stroke="#FBBF24" stroke-width="2.8" stroke-linecap="round"/>
+            <path d="M 200 194 Q 208 190 216 194" fill="none" stroke="#FBBF24" stroke-width="2.8" stroke-linecap="round"/>
+          </g>
+
+          <!-- Highlight Articulation Point Pin -->
+          <circle id="pinRing" cx="100" cy="118" r="11" fill="#FDE047" opacity="0.5"/>
+          <circle id="pinCore" cx="100" cy="118" r="5.5" fill="#EF4444" stroke="#FFFFFF" stroke-width="2"/>
+
+          <!-- Anatomical Labels -->
+          <text x="18" y="122" font-size="11" fill="#66584A" font-weight="600">입술</text>
+          <text x="92" y="96" font-size="11" fill="#66584A" font-weight="600">윗잇몸</text>
+          <text x="142" y="94" font-size="11" fill="#66584A" font-weight="600">센입천장</text>
+          <text x="198" y="102" font-size="11" fill="#66584A" font-weight="600">여린입천장</text>
+          <text x="148" y="182" font-size="12" fill="#FFFFFF" font-weight="700">혀</text>
+          <text x="234" y="194" font-size="11" fill="#66584A" font-weight="600">목청</text>
+        </svg>
+
+        <div class="phase-bar" aria-live="polite">
+          <div class="phase-step on" id="phase0">① 준비</div>
+          <div class="phase-step" id="phase1">② 조음점 닿기</div>
+          <div class="phase-step" id="phase2">③ 소리·바람</div>
+        </div>
+        <div class="diagram-caption" id="diagramCaption">혀끝을 윗잇몸 가까이에 대고 바람을 내보내요</div>
+      </div>
+
+      <div class="audio-row">
+        <button type="button" class="speak-btn" id="speakBtn">
+          <svg class="glyph" aria-hidden="true"><use href="#glyph-play"></use></svg>
+          <span>소리 듣기</span>
+        </button>
+        <button type="button" class="speak-btn secondary" id="slowBtn">
+          <svg class="glyph" aria-hidden="true"><use href="#glyph-clock"></use></svg>
+          <span>천천히 듣기</span>
+        </button>
+      </div>
+      <p class="tts-note" id="ttsNote">음절이나 낱말 카드를 누르면 바로 소리를 들려줘요</p>
+    </section>
+
+    <section class="card">
+      <div class="cue-box">
+        <p class="cue-title">아이에게는 이렇게 말해 주세요</p>
+        <p class="cue-text" id="kidCue">"뱀이 쉬~ 바람 부는 소리예요!"</p>
+      </div>
+
+      <div class="tip-box">
+        <h3>치료사 · 부모 유도 팁</h3>
+        <p id="therapyTip">거울을 함께 보며 치아 사이로 공기가 새어 나가는 느낌을 손등에 대어 느끼게 해 주세요.</p>
+      </div>
+
+      <div class="section-label">
+        <span>음절 따라 말하기</span>
+        <span style="font-size:12px;color:var(--text-sub);font-weight:500;">누르면 소리가 나요</span>
+      </div>
+      <div class="syllable-row" id="syllableRow"></div>
+
+      <div class="section-label">
+        <span>단어 연습 카드</span>
+        <span id="wordCount" style="font-size:12px;color:var(--text-sub);font-weight:500;"></span>
+      </div>
+      <div class="word-list" id="wordList"></div>
+
+      <div id="compareWrap" style="display:none;">
+        <div class="section-label" style="margin-top:16px;">
+          <span>예사 · 된 · 거센소리 비교</span>
+        </div>
+        <div class="compare-strip" id="compareStrip"></div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<script>
+const ZONES = [
+  { id: 'all', name: '전체', color: '#221C16' },
+  { id: 'bilabial', name: '입술소리', color: 'var(--c-bilabial)' },
+  { id: 'alveolar', name: '잇몸소리', color: 'var(--c-alveolar)' },
+  { id: 'palatal', name: '센입천장', color: 'var(--c-palatal)' },
+  { id: 'velar', name: '여린입천장', color: 'var(--c-velar)' },
+  { id: 'glottal', name: '목청소리', color: 'var(--c-glottal)' }
+];
+
+// Neutral resting tongue coordinates: [p0x,p0y, c1x,c1y, c2x,c2y, p1x,p1y, c3x,c3y, c4x,c4y, p2x,p2y, p3x,p3y, c5x,c5y, c6x,c6y]
+const TONGUE_REST = [104,158, 130,154, 168,156, 194,168, 204,176, 208,190, 206,212, 122,212, 110,192, 100,172];
+
+const PHONEMES = [
+  {
+    ch: 'ㅁ', zone: 'bilabial', manner: '입술소리 · 콧소리(비음)',
+    sub: '두 입술을 다물고 코로 울려요',
+    pin: [76, 134], lipMode: 'close',
+    tonguePts: [104,156, 130,152, 168,154, 194,166, 204,174, 208,188, 206,212, 122,212, 110,192, 100,170],
+    air: 'nasal', vocal: true,
+    steps: ['입술 준비', '두 입술 꼭 닫기', '코로 "음~" 울림'],
+    caption: '두 입술을 꼭 닫고 코로 "음~" 울림을 보내요',
+    kidCue: '"맛있는 거 먹을 때 내는 음~ 소리예요!"',
+    tip: '아랫입술과 윗입술을 가볍게 붙인 채 콧방울 옆에 손가락을 대어 떨림을 느끼게 해 주세요.',
+    speakText: '음, 마, 머, 모, 무',
+    syllables: ['마', '머', '모', '무', '미'],
+    words: [
+      { pos: '첫소리', text: '모자', hl: '모' },
+      { pos: '첫소리', text: '마음', hl: '마' },
+      { pos: '어중', text: '엄마', hl: '엄' },
+      { pos: '받침', text: '곰', hl: '곰' }
+    ],
+    group: null
+  },
+  {
+    ch: 'ㅂ', zone: 'bilabial', manner: '입술소리 · 예사소리',
+    sub: '두 입술을 붙였다가 톡 터뜨려요',
+    pin: [76, 134], lipMode: 'pop',
+    tonguePts: [104,156, 130,152, 168,154, 194,166, 204,174, 208,188, 206,212, 122,212, 110,192, 100,170],
+    air: 'oral', vocal: false,
+    steps: ['입술 준비', '두 입술 붙이기', '톡! 터뜨리기'],
+    caption: '두 입술을 살짝 붙였다가 부드럽게 터뜨려요',
+    kidCue: '"비눗방울이 톡! 터지는 소리예요!"',
+    tip: '입술에 힘을 너무 주지 않고 가볍게 다물었다 떼며 모음 "아"로 연결해 보세요.',
+    speakText: '브, 바, 버, 보, 부',
+    syllables: ['바', '버', '보', '부', '비'],
+    words: [
+      { pos: '첫소리', text: '바나나', hl: '바' },
+      { pos: '첫소리', text: '버스', hl: '버' },
+      { pos: '어중', text: '나비', hl: '비' },
+      { pos: '받침', text: '밥', hl: '밥' }
+    ],
+    group: ['ㅂ', 'ㅃ', 'ㅍ']
+  },
+  {
+    ch: 'ㅃ', zone: 'bilabial', manner: '입술소리 · 된소리',
+    sub: '두 입술에 힘을 꼭 주었다가 강하게 터뜨려요',
+    pin: [76, 134], lipMode: 'pop',
+    tonguePts: [104,156, 130,152, 168,154, 194,166, 204,174, 208,188, 206,212, 122,212, 110,192, 100,170],
+    air: 'oral', vocal: false,
+    steps: ['입술 힘 모으기', '꽉 다물기', '강하게 "빠!"'],
+    caption: '입술에 힘을 꽉 모았다가 짧고 세게 "빠!" 내요',
+    kidCue: '"자동차 경적 빵빵! 힘껏 누르는 소리예요!"',
+    tip: '바람이 많이 나오지 않게 하면서 입술 긴장감을 높여 단단하게 발음하도록 돕습니다.',
+    speakText: '쁘, 빠, 뻐, 뽀, 뿌',
+    syllables: ['빠', '뻐', '뽀', '뿌', '삐'],
+    words: [
+      { pos: '첫소리', text: '빵', hl: '빵' },
+      { pos: '첫소리', text: '뽀뽀', hl: '뽀' },
+      { pos: '어중', text: '아빠', hl: '빠' },
+      { pos: '어중', text: '오빠', hl: '빠' }
+    ],
+    group: ['ㅂ', 'ㅃ', 'ㅍ']
+  },
+  {
+    ch: 'ㅍ', zone: 'bilabial', manner: '입술소리 · 거센소리',
+    sub: '입술 사이로 바람을 거세게 내보내요',
+    pin: [76, 134], lipMode: 'pop',
+    tonguePts: [104,156, 130,152, 168,154, 194,166, 204,174, 208,188, 206,212, 122,212, 110,192, 100,170],
+    air: 'oral', vocal: false,
+    steps: ['입술 붙이기', '공기 모으기', '바람 "푸!" 뿜기'],
+    caption: '두 입술을 붙였다가 바람을 "푸!" 세게 불어요',
+    kidCue: '"촛불을 후~ 끄듯이 입술에서 바람이 팡!"',
+    tip: '입 앞에 휴지나 손바닥을 대고 휴지가 크게 흔들리도록 바람 세기를 보여 주세요.',
+    speakText: '프, 파, 퍼, 포, 푸',
+    syllables: ['파', '퍼', '포', '푸', '피'],
+    words: [
+      { pos: '첫소리', text: '포도', hl: '포' },
+      { pos: '첫소리', text: '피자', hl: '피' },
+      { pos: '어중', text: '아프다', hl: '프' },
+      { pos: '받침', text: '잎', hl: '잎' }
+    ],
+    group: ['ㅂ', 'ㅃ', 'ㅍ']
+  },
+  {
+    ch: 'ㄴ', zone: 'alveolar', manner: '잇몸소리 · 콧소리(비음)',
+    sub: '혀끝을 윗잇몸에 대고 코로 울려요',
+    pin: [100, 118], lipMode: 'neutral',
+    tonguePts: [98,122, 116,126, 152,138, 190,156, 204,164, 208,182, 206,212, 120,212, 106,188, 94,142],
+    air: 'nasal', vocal: true,
+    steps: ['혀 준비', '혀끝 윗잇몸 닿기', '코로 "은~" 울림'],
+    caption: '혀끝을 윗니 뒤 볼록한 잇몸에 붙이고 코로 울려요',
+    kidCue: '"혀끝이 윗잇몸 의자에 앉아서 은~ 노래해요!"',
+    tip: '치아 사이로 혀가 나오지 않게 하고, 콧등에 손가락을 대어 코 울림을 확인해 보세요.',
+    speakText: '은, 나, 너, 노, 누',
+    syllables: ['나', '너', '노', '누', '니'],
+    words: [
+      { pos: '첫소리', text: '나비', hl: '나' },
+      { pos: '첫소리', text: '노래', hl: '노' },
+      { pos: '어중', text: '언니', hl: '니' },
+      { pos: '받침', text: '산', hl: '산' }
+    ],
+    group: null
+  },
+  {
+    ch: 'ㄷ', zone: 'alveolar', manner: '잇몸소리 · 예사소리',
+    sub: '혀끝을 윗잇몸에 붙였다가 떼어요',
+    pin: [100, 118], lipMode: 'neutral',
+    tonguePts: [98,121, 116,125, 152,138, 190,156, 204,164, 208,182, 206,212, 120,212, 106,188, 94,140],
+    air: 'oral', vocal: false,
+    steps: ['혀 준비', '윗잇몸 딱 붙이기', '톡! 떼며 소리'],
+    caption: '혀끝을 윗잇몸에 딱 붙였다가 가볍게 떼어요',
+    kidCue: '"혀끝으로 윗잇몸 문을 똑똑 두드리는 소리!"',
+    tip: 'ㄱ과 ㄷ을 헷갈릴 때는 거울을 보고 혀끝이 보이는지 함께 확인하면 좋아요.',
+    speakText: '드, 다, 더, 도, 두',
+    syllables: ['다', '더', '도', '두', '디'],
+    words: [
+      { pos: '첫소리', text: '다리', hl: '다' },
+      { pos: '첫소리', text: '도장', hl: '도' },
+      { pos: '어중', text: '바다', hl: '다' },
+      { pos: '어중', text: '포도', hl: '도' }
+    ],
+    group: ['ㄷ', 'ㄸ', 'ㅌ']
+  },
+  {
+    ch: 'ㄸ', zone: 'alveolar', manner: '잇몸소리 · 된소리',
+    sub: '혀끝에 힘을 주어 윗잇몸에서 강하게 떼어요',
+    pin: [100, 118], lipMode: 'neutral',
+    tonguePts: [98,121, 116,125, 152,138, 190,156, 204,164, 208,182, 206,212, 120,212, 106,188, 94,140],
+    air: 'oral', vocal: false,
+    steps: ['혀끝 힘 모으기', '윗잇몸 꽉 누르기', '힘차게 "따!"'],
+    caption: '혀끝을 윗잇몸에 꽉 눌렀다가 세게 튕겨요',
+    kidCue: '"작은 북을 딱! 딱! 치는 단단한 소리!"',
+    tip: '바람이 새지 않도록 혀끝에 힘을 모아 짧고 강하게 "따!" 하고 떼게 유도하세요.',
+    speakText: '뜨, 따, 떠, 또, 뚜',
+    syllables: ['따', '떠', '또', '뚜', '띠'],
+    words: [
+      { pos: '첫소리', text: '딸기', hl: '딸' },
+      { pos: '첫소리', text: '땅', hl: '땅' },
+      { pos: '어중', text: '메뚜기', hl: '뚜' },
+      { pos: '어중', text: '허리띠', hl: '띠' }
+    ],
+    group: ['ㄷ', 'ㄸ', 'ㅌ']
+  },
+  {
+    ch: 'ㅌ', zone: 'alveolar', manner: '잇몸소리 · 거센소리',
+    sub: '혀끝을 떼면서 바람을 세게 내보내요',
+    pin: [100, 118], lipMode: 'neutral',
+    tonguePts: [98,121, 116,125, 152,138, 190,156, 204,164, 208,182, 206,212, 120,212, 106,188, 94,140],
+    air: 'oral', vocal: false,
+    steps: ['혀 준비', '윗잇몸 막기', '거센 바람 "타!"'],
+    caption: '혀끝을 윗잇몸에서 떼며 입 밖으로 바람을 세게 뿜어요',
+    kidCue: '"기차 바퀴가 칙칙폭폭! 타~ 하고 바람이 나가요!"',
+    tip: '손등이나 휴지를 입 앞에 대고 ㄷ보다 바람이 훨씬 세게 나오는 차이를 보여 주세요.',
+    speakText: '트, 타, 터, 토, 투',
+    syllables: ['타', '터', '토', '투', '티'],
+    words: [
+      { pos: '첫소리', text: '토끼', hl: '토' },
+      { pos: '첫소리', text: '타조', hl: '타' },
+      { pos: '어중', text: '도토리', hl: '토' },
+      { pos: '받침', text: '밭', hl: '밭' }
+    ],
+    group: ['ㄷ', 'ㄸ', 'ㅌ']
+  },
+  {
+    ch: 'ㅅ', zone: 'alveolar', manner: '잇몸소리 · 마찰음',
+    sub: '혀끝과 윗잇몸 사이 좁은 틈으로 바람을 보내요',
+    pin: [96, 122], lipMode: 'neutral',
+    tonguePts: [98,130, 122,130, 156,140, 192,158, 204,166, 208,182, 206,212, 122,212, 110,188, 96,150],
+    air: 'oral', vocal: false,
+    steps: ['치아 살짝 모으기', '좁은 틈 만들기', '길게 "스~" 바람'],
+    caption: '윗니와 아랫니를 살짝 모으고 혀 가운데로 바람을 길게 보내요',
+    kidCue: '"아기 뱀이 스~ 하고 쉬지 않고 부는 소리예요!"',
+    tip: '빨대를 앞니 사이에 살짝 대고 바람이 가운데로 모이게 연습하면 측음화·치간음화를 줄일 수 있어요.',
+    speakText: '스, 사, 서, 소, 수',
+    syllables: ['사', '서', '소', '수', '시'],
+    words: [
+      { pos: '첫소리', text: '사과', hl: '사' },
+      { pos: '첫소리', text: '수박', hl: '수' },
+      { pos: '어중', text: '우산', hl: '산' },
+      { pos: '어중', text: '아이스크림', hl: '스' }
+    ],
+    group: ['ㅅ', 'ㅆ', 'ㅅ']
+  },
+  {
+    ch: 'ㅆ', zone: 'alveolar', manner: '잇몸소리 · 된마찰음',
+    sub: '잇몸 틈에 힘을 주어 날카롭게 바람을 보내요',
+    pin: [96, 122], lipMode: 'neutral',
+    tonguePts: [98,128, 122,128, 156,140, 192,158, 204,166, 208,182, 206,212, 122,212, 110,188, 96,148],
+    air: 'oral', vocal: false,
+    steps: ['입꼬리 당기기', '좁은 틈 힘주기', '날카롭게 "쓰!"'],
+    caption: '입꼬리를 옆으로 당기고 좁은 틈으로 힘있게 "쓰!" 내요',
+    kidCue: '"바람이 씽! 하고 아주 빠르게 지나가는 소리!"',
+    tip: 'ㅅ 소리를 먼저 길게 낸 다음 배에 힘을 주면서 짧고 강하게 "싸!"로 이어 보세요.',
+    speakText: '쓰, 싸, 써, 쏘, 쑤',
+    syllables: ['싸', '써', '쏘', '쑤', '씨'],
+    words: [
+      { pos: '첫소리', text: '쌀', hl: '쌀' },
+      { pos: '첫소리', text: '쓰레기통', hl: '쓰' },
+      { pos: '어중', text: '아저씨', hl: '씨' },
+      { pos: '받침', text: '있다', hl: '있' }
+    ],
+    group: ['ㅅ', 'ㅆ', 'ㅅ']
+  },
+  {
+    ch: 'ㄹ', zone: 'alveolar', manner: '잇몸소리 · 유음',
+    sub: '혀끝을 윗잇몸에 가볍게 톡 튕기거나 대어요',
+    pin: [104, 117], lipMode: 'neutral',
+    tonguePts: [104,121, 120,128, 156,142, 192,158, 204,166, 208,182, 206,212, 122,212, 110,188, 100,144],
+    air: 'oral', vocal: true,
+    steps: ['혀끝 들기', '윗잇몸 가볍게 톡!', '내려오며 소리'],
+    caption: '어중에서는 혀끝이 윗잇몸을 한 번 톡! 치고 내려와요',
+    kidCue: '"혀끝이 윗잇몸에 톡! 춤추고 내려오는 소리!"',
+    tip: '모음 사이 "아라, 오로"처럼 어중 위치부터 시작해 혀끝 탄설 움직임을 연습하는 것이 쉬워요.',
+    speakText: '을, 라, 러, 로, 루',
+    syllables: ['라', '러', '로', '루', '리'],
+    words: [
+      { pos: '어중', text: '오리', hl: '리' },
+      { pos: '어중', text: '다람쥐', hl: '람' },
+      { pos: '첫소리', text: '라면', hl: '라' },
+      { pos: '받침', text: '별', hl: '별' }
+    ],
+    group: null
+  },
+  {
+    ch: 'ㅈ', zone: 'palatal', manner: '센입천장소리 · 예사소리',
+    sub: '혓바닥 앞쪽을 딱딱한 입천장에 대었다 떼어요',
+    pin: [130, 110], lipMode: 'pucker',
+    tonguePts: [108,136, 126,112, 158,118, 190,152, 204,164, 208,182, 206,212, 122,212, 112,188, 104,156],
+    air: 'oral', vocal: false,
+    steps: ['입술 살짝 오므리기', '센입천장 닿기', '미끄러지며 "즈"'],
+    caption: '입을 살짝 오므리고 혓바닥 앞쪽을 센입천장에 붙였다 떼어요',
+    kidCue: '"입술을 살짝 내밀고 즈~ 하고 미끄러지는 소리!"',
+    tip: 'ㅅ(잇몸)보다 혀가 조금 더 뒤로, 입술은 살짝 내미는 모양을 거울로 같이 확인해 주세요.',
+    speakText: '즈, 자, 저, 조, 주',
+    syllables: ['자', '저', '조', '주', '지'],
+    words: [
+      { pos: '첫소리', text: '자동차', hl: '자' },
+      { pos: '첫소리', text: '주스', hl: '주' },
+      { pos: '어중', text: '모자', hl: '자' },
+      { pos: '어중', text: '사자', hl: '자' }
+    ],
+    group: ['ㅈ', 'ㅉ', 'ㅊ']
+  },
+  {
+    ch: 'ㅉ', zone: 'palatal', manner: '센입천장소리 · 된소리',
+    sub: '혓바닥을 입천장에 꽉 붙였다가 강하게 떼어요',
+    pin: [130, 110], lipMode: 'pucker',
+    tonguePts: [108,134, 126,110, 158,116, 190,152, 204,164, 208,182, 206,212, 122,212, 112,188, 104,156],
+    air: 'oral', vocal: false,
+    steps: ['혓바닥 힘 모으기', '입천장 꽉 붙이기', '힘차게 "짜!"'],
+    caption: '혓바닥 앞쪽에 힘을 주어 센입천장에서 힘껏 떼어요',
+    kidCue: '"짜잔! 하고 깜짝 등장할 때 내는 힘찬 소리!"',
+    tip: '바람이 흩어지지 않도록 혓바닥 가운데를 모아 짧게 "짜!" 하고 터뜨리게 해 주세요.',
+    speakText: '쯔, 짜, 쩌, 쪼, 쭈',
+    syllables: ['짜', '쩌', '쪼', '쭈', '찌'],
+    words: [
+      { pos: '첫소리', text: '짜장면', hl: '짜' },
+      { pos: '첫소리', text: '쪽지', hl: '쪽' },
+      { pos: '어중', text: '피자집', hl: '피' },
+      { pos: '어중', text: '가짜', hl: '짜' }
+    ],
+    group: ['ㅈ', 'ㅉ', 'ㅊ']
+  },
+  {
+    ch: 'ㅊ', zone: 'palatal', manner: '센입천장소리 · 거센소리',
+    sub: '입천장에서 혀를 떼며 바람을 세게 내보내요',
+    pin: [130, 110], lipMode: 'pucker',
+    tonguePts: [108,136, 126,112, 158,118, 190,152, 204,164, 208,182, 206,212, 122,212, 112,188, 104,156],
+    air: 'oral', vocal: false,
+    steps: ['입술 살짝 내밀기', '센입천장 닿기', '거센 바람 "차!"'],
+    caption: '혓바닥을 센입천장에서 떼면서 입 밖으로 바람을 크게 불어요',
+    kidCue: '"칙칙폭폭! 기차가 출발할 때 내는 ㅊ 소리!"',
+    tip: '휴지를 입 앞에 대고 "차!" 했을 때 휴지가 펄럭이는 것을 보여 주면 금방 이해해요.',
+    speakText: '츠, 차, 처, 초, 추',
+    syllables: ['차', '처', '초', '추', '치'],
+    words: [
+      { pos: '첫소리', text: '치즈', hl: '치' },
+      { pos: '첫소리', text: '초콜릿', hl: '초' },
+      { pos: '어중', text: '기차', hl: '차' },
+      { pos: '받침', text: '꽃', hl: '꽃' }
+    ],
+    group: ['ㅈ', 'ㅉ', 'ㅊ']
+  },
+  {
+    ch: 'ㄱ', zone: 'velar', manner: '여린입천장소리 · 예사소리',
+    sub: '혀 뒤쪽(혀뿌리)을 여린입천장에 붙였다 떼어요',
+    pin: [184, 114], lipMode: 'neutral',
+    tonguePts: [108,158, 132,146, 168,116, 194,120, 206,128, 210,165, 206,212, 122,212, 112,192, 104,172],
+    air: 'oral', vocal: false,
+    steps: ['혀끝 아래 두기', '혀 뒤쪽 올리기', '톡! 떼며 "그"'],
+    caption: '혀끝은 아래에 두고 혀 뒤쪽을 들어 여린입천장에 대었다 떼어요',
+    kidCue: '"목 안쪽에서 물방울이 톡! 하고 올라오는 소리!"',
+    tip: '혀끝이 자꾸 올라가 ㄷ으로 바뀔 때는 고개를 살짝 젖히고 가글하듯 "아~그"부터 유도해 보세요.',
+    speakText: '그, 가, 거, 고, 구',
+    syllables: ['가', '거', '고', '구', '기'],
+    words: [
+      { pos: '첫소리', text: '가방', hl: '가' },
+      { pos: '첫소리', text: '고래', hl: '고' },
+      { pos: '어중', text: '아기', hl: '기' },
+      { pos: '받침', text: '수박', hl: '박' }
+    ],
+    group: ['ㄱ', 'ㄲ', 'ㅋ']
+  },
+  {
+    ch: 'ㄲ', zone: 'velar', manner: '여린입천장소리 · 된소리',
+    sub: '혀 뒤쪽에 힘을 꽉 주었다가 강하게 떼어요',
+    pin: [184, 114], lipMode: 'neutral',
+    tonguePts: [108,158, 132,146, 168,115, 194,119, 206,128, 210,165, 206,212, 122,212, 112,192, 104,172],
+    air: 'oral', vocal: false,
+    steps: ['혀 뒤 힘 모으기', '여린입천장 꽉!', '세게 "까!"'],
+    caption: '혀 뒤쪽을 여린입천장에 힘있게 붙였다가 짧고 세게 떼어요',
+    kidCue: '"까마귀가 까악! 하고 힘차게 우는 소리예요!"',
+    tip: '엄지로 턱 아래 부드러운 부분을 살짝 받쳐 혀 뒤가 올라가는 느낌을 느끼게 도울 수 있어요.',
+    speakText: '끄, 까, 꺼, 꼬, 꾸',
+    syllables: ['까', '꺼', '꼬', '꾸', '끼'],
+    words: [
+      { pos: '첫소리', text: '꼬리', hl: '꼬' },
+      { pos: '첫소리', text: '꿀', hl: '꿀' },
+      { pos: '어중', text: '토끼', hl: '끼' },
+      { pos: '어중', text: '코끼리', hl: '끼' }
+    ],
+    group: ['ㄱ', 'ㄲ', 'ㅋ']
+  },
+  {
+    ch: 'ㅋ', zone: 'velar', manner: '여린입천장소리 · 거센소리',
+    sub: '혀 뒤쪽을 떼면서 입 안 바람을 세게 내보내요',
+    pin: [184, 114], lipMode: 'neutral',
+    tonguePts: [108,158, 132,146, 168,116, 194,120, 206,128, 210,165, 206,212, 122,212, 112,192, 104,172],
+    air: 'oral', vocal: false,
+    steps: ['혀 뒤 올리기', '입 안 공기 모으기', '시원하게 "카!"'],
+    caption: '혀 뒤쪽이 떨어지면서 시원하게 바람이 밖으로 나와요',
+    kidCue: '"시원한 콜라 마시고 크~ 하는 소리예요!"',
+    tip: '혀끝은 아랫니 뒤에 편안히 두고 목 안쪽에서 바람을 크게 내보내는 연습을 해요.',
+    speakText: '크, 카, 커, 코, 쿠',
+    syllables: ['카', '커', '코', '쿠', '키'],
+    words: [
+      { pos: '첫소리', text: '코끼리', hl: '코' },
+      { pos: '첫소리', text: '컵', hl: '컵' },
+      { pos: '어중', text: '포크', hl: '크' },
+      { pos: '어중', text: '아이스크림', hl: '크' }
+    ],
+    group: ['ㄱ', 'ㄲ', 'ㅋ']
+  },
+  {
+    ch: 'ㅇ', zone: 'velar', manner: '여린입천장소리 · 받침 콧소리',
+    sub: '혀 뒤쪽을 여린입천장에 대고 코로 울려요 (받침)',
+    pin: [186, 116], lipMode: 'neutral',
+    tonguePts: [108,158, 132,146, 168,116, 194,120, 206,128, 210,165, 206,212, 122,212, 112,192, 104,172],
+    air: 'nasal', vocal: true,
+    steps: ['입 열기', '혀 뒤쪽 막기', '코로 "응~" 울림'],
+    caption: '받침으로 쓰일 때 혀 뒤쪽을 올려 막고 코로 "응~" 울려요',
+    kidCue: '"고개 끄덕이며 응~ 하고 대답하는 소리!"',
+    tip: '초성 ㅇ은 소리가 없고, 받침 ㅇ(공, 방, 빵)에서만 연구개 비음이 납니다.',
+    speakText: '응, 앙, 엉, 옹, 웅',
+    syllables: ['앙', '엉', '옹', '웅', '잉'],
+    words: [
+      { pos: '받침', text: '공', hl: '공' },
+      { pos: '받침', text: '빵', hl: '빵' },
+      { pos: '받침', text: '가방', hl: '방' },
+      { pos: '받침', text: '사랑', hl: '랑' }
+    ],
+    group: null
+  },
+  {
+    ch: 'ㅎ', zone: 'glottal', manner: '목청소리 · 마찰음',
+    sub: '입과 혀를 편안히 두고 목에서 따뜻한 바람을 내보내요',
+    pin: [212, 178], lipMode: 'neutral',
+    tonguePts: [104,158, 130,154, 168,156, 194,168, 204,176, 208,190, 206,212, 122,212, 110,192, 100,172],
+    air: 'oral', vocal: false,
+    steps: ['입·혀 편안히', '목청 좁히기', '따뜻한 "하~" 입김'],
+    caption: '입을 벌리고 목 안쪽에서 "하~" 따뜻한 입김을 불어요',
+    kidCue: '"추울 때 손에 호호~ 따뜻한 입김 부는 소리!"',
+    tip: '손바닥을 입 앞에 대고 따뜻한 입김이 닿는 느낌을 먼저 경험하게 하면 쉽게 유도돼요.',
+    speakText: '흐, 하, 허, 호, 후',
+    syllables: ['하', '허', '호', '후', '히'],
+    words: [
+      { pos: '첫소리', text: '하마', hl: '하' },
+      { pos: '첫소리', text: '호랑이', hl: '호' },
+      { pos: '어중', text: '하하호호', hl: '하' },
+      { pos: '어중', text: '지하철', hl: '하' }
+    ],
+    group: null
+  }
+];
+
+let activeZone = 'all';
+let activeChar = 'ㅅ';
+let blindMode = false;
+let isPlaying = true;
+let speedMul = 1.0;
+let animStart = performance.now();
+let rafId = null;
+
+const zoneStrip = document.getElementById('zoneStrip');
+const phonemeBar = document.getElementById('phonemeBar');
+const blindBtn = document.getElementById('blindBtn');
+const blindLabel = document.getElementById('blindLabel');
+const animToggleBtn = document.getElementById('animToggleBtn');
+const animToggleLabel = document.getElementById('animToggleLabel');
+const animIconUse = document.querySelector('#animIcon use');
+
+function isStarred(ch) {
+  return localStorage.getItem('art_star_' + ch) === '1';
+}
+function isWordDone(ch, word) {
+  return localStorage.getItem('art_word_' + ch + '_' + word) === '1';
+}
+
+function buildTonguePath(pts) {
+  return `M ${pts[0].toFixed(1)} ${pts[1].toFixed(1)} C ${pts[2].toFixed(1)} ${pts[3].toFixed(1)}, ${pts[4].toFixed(1)} ${pts[5].toFixed(1)}, ${pts[6].toFixed(1)} ${pts[7].toFixed(1)} C ${pts[8].toFixed(1)} ${pts[9].toFixed(1)}, ${pts[10].toFixed(1)} ${pts[11].toFixed(1)}, ${pts[12].toFixed(1)} ${pts[13].toFixed(1)} L ${pts[14].toFixed(1)} ${pts[15].toFixed(1)} C ${pts[16].toFixed(1)} ${pts[17].toFixed(1)}, ${pts[18].toFixed(1)} ${pts[19].toFixed(1)}, ${pts[0].toFixed(1)} ${pts[1].toFixed(1)} Z`;
+}
+
+function lerpPts(a, b, t) {
+  return a.map((v, i) => v + (b[i] - v) * t);
+}
+
+function easeInOut(t) {
+  return t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
+}
+
+function stepAnimation(now) {
+  const p = PHONEMES.find(x => x.ch === activeChar) || PHONEMES[0];
+  const cycleMs = 2600 / speedMul;
+  const raw = isPlaying ? ((now - animStart) % cycleMs) / cycleMs : 0.48;
+
+  // 3 phases: 0..0.28 rest->contact, 0.28..0.62 hold contact, 0.62..0.90 release/airflow, 0.90..1.0 relax
+  let contact = 0;
+  let airPower = 0;
+  let phaseIdx = 0;
+
+  if (raw < 0.28) {
+    phaseIdx = 0;
+    contact = easeInOut(raw / 0.28);
+    airPower = 0;
+  } else if (raw < 0.60) {
+    phaseIdx = 1;
+    contact = 1;
+    airPower = p.air === 'nasal' ? 0.8 : 0.15;
+  } else if (raw < 0.90) {
+    phaseIdx = 2;
+    const rt = (raw - 0.60) / 0.30;
+    contact = p.ch === 'ㅅ' || p.ch === 'ㅆ' || p.air === 'nasal' ? 1 - rt * 0.35 : 1 - easeInOut(rt) * 0.85;
+    airPower = Math.sin(rt * Math.PI);
+  } else {
+    phaseIdx = 0;
+    const rt = (raw - 0.90) / 0.10;
+    contact = (1 - rt) * 0.15;
+    airPower = 0;
+  }
+
+  // Morph tongue
+  const pts = lerpPts(TONGUE_REST, p.tonguePts, contact);
+  document.getElementById('tonguePath').setAttribute('d', buildTonguePath(pts));
+
+  // Animate lips
+  const upperLip = document.getElementById('upperLipGroup');
+  const lowerLip = document.getElementById('lowerLipGroup');
+  if (p.lipMode === 'close' || p.lipMode === 'pop') {
+    const closeAmt = p.lipMode === 'close' ? contact : (raw < 0.60 ? contact : Math.max(0, 1 - (raw - 0.60) * 4));
+    upperLip.setAttribute('transform', `translate(0, ${(closeAmt * 11).toFixed(1)})`);
+    lowerLip.setAttribute('transform', `translate(0, ${(-closeAmt * 12).toFixed(1)})`);
+  } else if (p.lipMode === 'pucker') {
+    const push = contact * -5;
+    upperLip.setAttribute('transform', `translate(${push.toFixed(1)}, 0)`);
+    lowerLip.setAttribute('transform', `translate(${push.toFixed(1)}, 0)`);
+  } else {
+    upperLip.setAttribute('transform', 'translate(0, 0)');
+    lowerLip.setAttribute('transform', 'translate(0, 0)');
+  }
+
+  // Animate airflow
+  const airOral = document.getElementById('airOral');
+  const airNasal = document.getElementById('airNasal');
+  const dashOffset = -((now / 28) * speedMul) % 26;
+  if (p.air === 'oral') {
+    airOral.setAttribute('opacity', (airPower * 0.95).toFixed(2));
+    airOral.setAttribute('stroke-dashoffset', dashOffset.toFixed(1));
+    airNasal.setAttribute('opacity', '0');
+  } else {
+    airNasal.setAttribute('opacity', (airPower * 0.95).toFixed(2));
+    airNasal.setAttribute('stroke-dashoffset', dashOffset.toFixed(1));
+    airOral.setAttribute('opacity', '0');
+  }
+
+  // Vocal waves & Pin pulse
+  document.getElementById('vocalWaves').setAttribute('opacity', p.vocal ? (0.35 + 0.65 * Math.max(contact, airPower)).toFixed(2) : '0');
+  const ringR = 8 + contact * 6 + airPower * 3;
+  document.getElementById('pinRing').setAttribute('r', ringR.toFixed(1));
+  document.getElementById('pinRing').setAttribute('opacity', (0.3 + contact * 0.5).toFixed(2));
+
+  // Phase bar
+  for (let i = 0; i < 3; i++) {
+    const el = document.getElementById('phase' + i);
+    el.classList.toggle('on', i === phaseIdx);
+  }
+
+  rafId = requestAnimationFrame(stepAnimation);
+}
+
+function playChime() {
+  try {
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return;
+    const ctx = new AC();
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.type = 'sine';
+    osc.frequency.setValueAtTime(587.33, ctx.currentTime);
+    osc.frequency.exponentialRampToValueAtTime(880, ctx.currentTime + 0.11);
+    gain.gain.setValueAtTime(0.08, ctx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.18);
+    osc.connect(gain);
+    gain.connect(ctx.destination);
+    osc.start();
+    osc.stop(ctx.currentTime + 0.19);
+  } catch (e) {}
+}
+
+function speakKorean(text, rate = 1.0) {
+  animStart = performance.now();
+  if (!isPlaying) {
+    isPlaying = true;
+    syncAnimBtn();
+  }
+  const note = document.getElementById('ttsNote');
+  if ('speechSynthesis' in window) {
+    try {
+      window.speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(text);
+      u.lang = 'ko-KR';
+      u.rate = rate;
+      u.pitch = 1.05;
+      window.speechSynthesis.speak(u);
+      note.textContent = `"${text}" 소리를 들려드리고 있어요`;
+      return;
+    } catch (e) {}
+  }
+  note.textContent = '이 기기에서는 음성 합성이 꺼져 있어 움직임·단서를 보고 함께 발음해 주세요';
+}
+
+function syncAnimBtn() {
+  animToggleBtn.classList.toggle('playing', isPlaying);
+  animToggleLabel.textContent = isPlaying ? '움직임 멈춤' : '움직임 재생';
+  animIconUse.setAttribute('href', isPlaying ? '#glyph-pause' : '#glyph-play');
+}
+
+animToggleBtn.onclick = () => {
+  isPlaying = !isPlaying;
+  if (isPlaying) animStart = performance.now();
+  syncAnimBtn();
+};
+
+document.querySelectorAll('.speed-opt').forEach(btn => {
+  btn.onclick = () => {
+    speedMul = parseFloat(btn.dataset.speed);
+    document.querySelectorAll('.speed-opt').forEach(b => b.classList.toggle('active', b === btn));
+    animStart = performance.now();
+  };
+});
+
+function renderZones() {
+  zoneStrip.innerHTML = '';
+  ZONES.forEach(z => {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'zone-chip' + (activeZone === z.id ? ' active' : '');
+    if (activeZone === z.id) btn.style.background = z.color;
+    btn.innerHTML = `<span class="zone-dot" style="background:${activeZone === z.id ? '#fff' : z.color}"></span><span>${z.name}</span>`;
+    btn.onclick = () => {
+      activeZone = z.id;
+      const list = activeZone === 'all' ? PHONEMES : PHONEMES.filter(p => p.zone === activeZone);
+      if (!list.some(p => p.ch === activeChar) && list.length) {
+        activeChar = list[0].ch;
+      }
+      animStart = performance.now();
+      renderAll();
+    };
+    zoneStrip.appendChild(btn);
+  });
+}
+
+function renderPhonemeBar() {
+  phonemeBar.innerHTML = '';
+  const list = activeZone === 'all' ? PHONEMES : PHONEMES.filter(p => p.zone === activeZone);
+  list.forEach(p => {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'p-btn' + (p.ch === activeChar ? ' active' : '') + (isStarred(p.ch) ? ' starred' : '');
+    btn.innerHTML = `${p.ch}<span class="star-dot"></span>`;
+    btn.onclick = () => {
+      activeChar = p.ch;
+      animStart = performance.now();
+      renderAll();
+    };
+    phonemeBar.appendChild(btn);
+  });
+}
+
+function renderStage() {
+  const p = PHONEMES.find(x => x.ch === activeChar) || PHONEMES[0];
+  const zoneObj = ZONES.find(z => z.id === p.zone);
+  document.documentElement.style.setProperty('--accent', zoneObj.color);
+
+  const heroChar = document.getElementById('heroChar');
+  heroChar.textContent = p.ch;
+  heroChar.classList.toggle('blind', blindMode);
+
+  document.getElementById('heroTitle').textContent = p.manner;
+  document.getElementById('heroSub').textContent = p.sub;
+  document.getElementById('diagramCaption').textContent = p.caption;
+  document.getElementById('kidCue').textContent = p.kidCue;
+  document.getElementById('therapyTip').textContent = p.tip;
+
+  document.getElementById('pinRing').setAttribute('cx', p.pin[0]);
+  document.getElementById('pinRing').setAttribute('cy', p.pin[1]);
+  document.getElementById('pinCore').setAttribute('cx', p.pin[0]);
+  document.getElementById('pinCore').setAttribute('cy', p.pin[1]);
+
+  // Phase labels
+  p.steps.forEach((txt, i) => {
+    document.getElementById('phase' + i).textContent = ['① ', '② ', '③ '][i] + txt;
+  });
+
+  // Star button
+  const starBtn = document.getElementById('starBtn');
+  const starred = isStarred(p.ch);
+  starBtn.classList.toggle('on', starred);
+  document.getElementById('starLabel').textContent = starred ? '연습 완료 ★' : '연습 체크';
+  starBtn.onclick = () => {
+    const next = !isStarred(p.ch);
+    localStorage.setItem('art_star_' + p.ch, next ? '1' : '0');
+    if (next) playChime();
+    renderAll();
+  };
+
+  // Speak buttons
+  document.getElementById('speakBtn').onclick = () => speakKorean(p.speakText, 1.0);
+  document.getElementById('slowBtn').onclick = () => speakKorean(p.speakText, 0.68);
+
+  // Syllables
+  const sylRow = document.getElementById('syllableRow');
+  sylRow.innerHTML = '';
+  p.syllables.forEach(s => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'syl-btn';
+    b.textContent = blindMode ? '☁️' : s;
+    b.onclick = () => speakKorean(s, 0.9);
+    sylRow.appendChild(b);
+  });
+
+  // Words
+  const wordList = document.getElementById('wordList');
+  wordList.innerHTML = '';
+  let doneCount = 0;
+  p.words.forEach(w => {
+    const done = isWordDone(p.ch, w.text);
+    if (done) doneCount++;
+    const card = document.createElement('button');
+    card.type = 'button';
+    card.className = 'word-card' + (done ? ' done' : '') + (blindMode ? ' blind' : '');
+    const htmlWord = w.text.replace(w.hl, `<span class="hl">${w.hl}</span>`);
+    card.innerHTML = `<span class="word-pos">${w.pos} ${done ? '✓' : ''}</span><span class="word-main">${htmlWord}</span>`;
+    card.onclick = () => {
+      speakKorean(w.text, 0.9);
+      const next = !isWordDone(p.ch, w.text);
+      localStorage.setItem('art_word_' + p.ch + '_' + w.text, next ? '1' : '0');
+      if (next) playChime();
+      renderStage();
+    };
+    wordList.appendChild(card);
+  });
+  document.getElementById('wordCount').textContent = `${doneCount}/${p.words.length} 완료`;
+
+  // Comparison strip
+  const compareWrap = document.getElementById('compareWrap');
+  const compareStrip = document.getElementById('compareStrip');
+  if (p.group && p.group[0] !== p.group[2]) {
+    compareWrap.style.display = 'block';
+    compareStrip.innerHTML = '';
+    const labels = ['예사소리', '된소리', '거센소리'];
+    p.group.forEach((gChar, idx) => {
+      const cell = document.createElement('button');
+      cell.type = 'button';
+      cell.className = 'cmp-cell' + (gChar === p.ch ? ' current' : '');
+      cell.innerHTML = `<span class="cmp-type">${labels[idx]}</span><span class="cmp-char">${gChar}</span>`;
+      cell.onclick = () => {
+        activeChar = gChar;
+        animStart = performance.now();
+        renderAll();
+        const gp = PHONEMES.find(x => x.ch === gChar);
+        if (gp) speakKorean(gp.syllables[0], 0.95);
+      };
+      compareStrip.appendChild(cell);
+    });
+  } else {
+    compareWrap.style.display = 'none';
+  }
+}
+
+blindBtn.onclick = () => {
+  blindMode = !blindMode;
+  blindBtn.classList.toggle('active', blindMode);
+  blindBtn.setAttribute('aria-pressed', String(blindMode));
+  blindLabel.textContent = blindMode ? '글자 보이기' : '글자 가리기';
+  renderStage();
+};
+
+function renderAll() {
+  renderZones();
+  renderPhonemeBar();
+  renderStage();
+}
+
+renderAll();
+rafId = requestAnimationFrame(stepAnimation);
+</script>
+</body>
+</html>

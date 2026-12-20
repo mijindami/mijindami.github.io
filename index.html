@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>수업 게임 · 교구 모음</title>
+<meta name="description" content="수업에서 바로 열어 쓰는 웹 게임·교구 5종">
+<style>
+  :root {
+    --bg: #F6F1E7;
+    --paper: #FFFDF8;
+    --ink: #2E2A24;
+    --muted: #6E6558;
+    --line: #E4DACA;
+    --accent: #E2733B;
+    --accent-soft: #FBE7D8;
+    --shadow: 0 6px 18px rgba(70, 52, 28, 0.10);
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    background:
+      radial-gradient(circle at 12% 0%, #FDEBD3 0, transparent 42%),
+      radial-gradient(circle at 100% 12%, #E4F0E6 0, transparent 38%),
+      var(--bg);
+    color: var(--ink);
+    font-family: "Pretendard", "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", system-ui, -apple-system, sans-serif;
+    min-height: 100vh;
+    -webkit-text-size-adjust: 100%;
+  }
+  .wrap {
+    max-width: 940px;
+    margin: 0 auto;
+    padding: 40px 20px 56px;
+  }
+  header.hero {
+    text-align: center;
+    margin-bottom: 28px;
+  }
+  .hero h1 {
+    margin: 0 0 10px;
+    font-size: clamp(26px, 5.5vw, 38px);
+    letter-spacing: -0.02em;
+    font-weight: 800;
+  }
+  .hero p {
+    margin: 0 auto;
+    max-width: 560px;
+    color: var(--muted);
+    font-size: clamp(14px, 2.6vw, 16px);
+    line-height: 1.6;
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 18px;
+  }
+  a.card {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 22px;
+    padding: 22px 22px 20px;
+    text-decoration: none;
+    color: inherit;
+    box-shadow: var(--shadow);
+    transition: transform .16s ease, box-shadow .16s ease, border-color .16s ease;
+    min-height: 196px;
+  }
+  a.card:hover,
+  a.card:focus-visible {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 26px rgba(70, 52, 28, 0.16);
+    border-color: var(--accent);
+    outline: none;
+  }
+  a.card:active { transform: translateY(0); }
+  .card-top {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .emoji {
+    width: 54px;
+    height: 54px;
+    flex: 0 0 54px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 30px;
+    line-height: 1;
+    background: var(--accent-soft);
+    border-radius: 16px;
+  }
+  .card h2 {
+    margin: 0;
+    font-size: clamp(18px, 3vw, 21px);
+    line-height: 1.3;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+  }
+  .card p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 15px;
+    line-height: 1.55;
+    flex: 1;
+  }
+  .card .go {
+    align-self: flex-start;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--accent);
+  }
+  .tag {
+    display: inline-block;
+    align-self: flex-start;
+    margin-top: -4px;
+    padding: 3px 10px;
+    border-radius: 999px;
+    background: var(--accent-soft);
+    color: #A44A18;
+    font-size: 12px;
+    font-weight: 700;
+  }
+  .notice {
+    margin-top: 28px;
+    background: var(--paper);
+    border: 1px dashed #D6C8B2;
+    border-radius: 18px;
+    padding: 16px 20px;
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.65;
+  }
+  .notice strong { color: var(--ink); }
+  footer {
+    margin-top: 30px;
+    text-align: center;
+    color: #9A8F7E;
+    font-size: 13px;
+  }
+  @media (max-width: 520px) {
+    .wrap { padding: 28px 14px 44px; }
+    a.card { padding: 18px; border-radius: 18px; min-height: 0; }
+  }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="hero">
+      <h1>🎲 수업 게임 · 교구 모음</h1>
+      <p>수업에서 바로 열어 쓰는 웹 게임과 교구 5종이에요. 카드를 눌러 시작하세요.</p>
+    </header>
+
+    <main class="grid">
+      <a class="card" href="./winter-motion/">
+        <div class="card-top">
+          <span class="emoji" aria-hidden="true">⛄</span>
+          <h2>겨울 신체 놀이터</h2>
+        </div>
+        <span class="tag">📷 카메라 모션 · 4종</span>
+        <p>스키, 눈싸움 과녁 맞히기, 제설 대작전, 북극곰의 물고기 받기 — 몸을 움직여 즐기는 겨울 놀이 4가지.</p>
+        <span class="go">열어 보기 →</span>
+      </a>
+
+      <a class="card" href="./orange-game/">
+        <div class="card-top">
+          <span class="emoji" aria-hidden="true">🍊</span>
+          <h2>오렌지 게임</h2>
+        </div>
+        <span class="tag">📷 카메라 모션 · 1인 / 1:1</span>
+        <p>한 글자씩 외치며 단어를 완성해 과일을 키워요. 혼자 연기 모드와 1:1 대결 모드가 있어요.</p>
+        <span class="go">열어 보기 →</span>
+      </a>
+
+      <a class="card" href="./articulation/">
+        <div class="card-top">
+          <span class="emoji" aria-hidden="true">🗣️</span>
+          <h2>조음점 교실</h2>
+        </div>
+        <span class="tag">자음별 조음 위치 · 움직이는 입 모양</span>
+        <p>움직이는 구강 단면도를 보며 자음이 어디서 어떻게 나는지 익혀요. 자음별 연습 체크도 할 수 있어요.</p>
+        <span class="go">열어 보기 →</span>
+      </a>
+
+      <a class="card" href="./boundary/">
+        <div class="card-top">
+          <span class="emoji" aria-hidden="true">☁️</span>
+          <h2>요만큼 조만큼 · 경계와 거리 교실</h2>
+        </div>
+        <span class="tag">신체 경계 · 안전한 거리</span>
+        <p>나, 가족, 친구·선생님, 아는 사람, 처음 보는 사람 — 상황과 상대에 맞는 거리와 허락을 배워요.</p>
+        <span class="go">열어 보기 →</span>
+      </a>
+
+      <a class="card" href="./kingkong/">
+        <div class="card-top">
+          <span class="emoji" aria-hidden="true">🦍</span>
+          <h2>한글 자음 킹콩게임</h2>
+        </div>
+        <span class="tag">2~4인 보드게임 · 2자음 조합 / 1자음 초성</span>
+        <p>카드를 뒤집어 자음으로 시작하는 단어를 말해요. 킹콩 카드가 나오면 다 같이 가슴을 두드리며 “킹콩!”</p>
+        <span class="go">열어 보기 →</span>
+      </a>
+    </main>
+
+    <div class="notice">
+      <strong>📷 카메라 안내</strong> — ⛄ 겨울 신체 놀이터와 🍊 오렌지 게임은 카메라 모션 게임이에요.
+      크롬(Chrome)이나 사파리(Safari)에서 열고, 카메라 권한을 <strong>허용</strong>하면 몸동작 인식으로 놀이할 수 있어요.
+      카메라 없이도 터치·큰 버튼·키보드로 그대로 놀 수 있어요.
+    </div>
+
+    <footer>수업용 웹 교구 모음 · 바로 열어 쓰는 링크</footer>
+  </div>
+</body>
+</html>

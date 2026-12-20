@@ -1,0 +1,979 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>한글 자음 킹콩게임</title>
+<style>
+  /*
+   * Look exploration:
+   * 1) Wooden letter blocks on a warm corkboard (earthy beige, blocky tiles)
+   * 2) Green felt tabletop card mat with round 3-color consonant discs and player piles
+   * 3) Bright classroom chalkboard with chalk-drawn letters
+   * Chosen: Green felt tabletop card mat (#1E5A3E light / #102E20 dark).
+   * Round pink/blue/green cards and crisp white game trays sit right on the felt,
+   * just like spreading the 51-card deck on a therapy table.
+   */
+  :root {
+    --felt: #1E5A3E;
+    --felt-deep: #16442F;
+    --tray: #FFFFFF;
+    --tray-soft: rgba(255, 255, 255, 0.14);
+    --text: #14171A;
+    --on-felt: #FFFFFF;
+    --on-felt-quiet: rgba(255, 255, 255, 0.78);
+    --quiet: #5C636E;
+    --pink: #EC5B88;
+    --pink-soft: #FCE7EE;
+    --blue: #2F7CF6;
+    --blue-soft: #E8F1FF;
+    --green: #3BB54A;
+    --green-soft: #E6F7E8;
+    --gold: #F5B82E;
+    --gold-soft: #FFF6DC;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --felt: #102E20;
+      --felt-deep: #0B2016;
+      --tray: #1B2228;
+      --tray-soft: rgba(255, 255, 255, 0.10);
+      --text: #F2F4F7;
+      --on-felt: #F4F6F8;
+      --on-felt-quiet: rgba(244, 246, 248, 0.75);
+      --quiet: #A8B0BC;
+      --pink-soft: rgba(236, 91, 136, 0.20);
+      --blue-soft: rgba(47, 124, 246, 0.20);
+      --green-soft: rgba(59, 181, 74, 0.20);
+      --gold-soft: rgba(245, 184, 46, 0.18);
+    }
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    min-height: 100%;
+    background: var(--felt);
+    color: var(--text);
+    font-family: Pretendard, system-ui, -apple-system, sans-serif;
+    font-variant-numeric: tabular-nums;
+    word-break: keep-all;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .glyph {
+    width: 18px;
+    height: 18px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.9;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    flex-shrink: 0;
+  }
+  .table {
+    max-width: 820px;
+    margin: 0 auto;
+    padding: 12px 14px calc(28px + env(safe-area-inset-bottom));
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  /* Top Bar */
+  .topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    color: var(--on-felt);
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .brand-title {
+    margin: 0;
+    font-family: Jua, Pretendard, sans-serif;
+    font-size: 21px;
+    font-weight: 400;
+    letter-spacing: -0.01em;
+  }
+  .top-actions {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .top-btn {
+    appearance: none;
+    border: 0;
+    background: var(--tray-soft);
+    color: var(--on-felt);
+    font: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    min-height: 40px;
+    padding: 0 12px;
+    border-radius: 999px;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    cursor: pointer;
+    transition: transform 120ms ease-out;
+  }
+  .top-btn:active { transform: scale(0.95); }
+
+  /* Settings strip */
+  .setup-strip {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    background: var(--felt-deep);
+    padding: 8px 10px;
+    border-radius: 16px;
+    color: var(--on-felt);
+  }
+  .seg-group {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+  .seg-btn {
+    appearance: none;
+    border: 0;
+    background: transparent;
+    color: var(--on-felt-quiet);
+    font: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    min-height: 36px;
+    padding: 0 11px;
+    border-radius: 10px;
+    cursor: pointer;
+  }
+  .seg-btn.active {
+    background: var(--tray);
+    color: var(--text);
+  }
+  .deck-count {
+    font-size: 12.5px;
+    color: var(--on-felt-quiet);
+    padding: 0 6px;
+  }
+
+  /* Center Play Mat */
+  .arena {
+    background: var(--felt-deep);
+    border-radius: 24px;
+    padding: 18px 14px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+  }
+  .cards-stage {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 18px;
+    width: 100%;
+    flex-wrap: wrap;
+  }
+  .card-slot {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+  }
+  .slot-label {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--on-felt-quiet);
+  }
+
+  /* Round Cards */
+  .disc-btn {
+    appearance: none;
+    border: 0;
+    padding: 0;
+    background: transparent;
+    cursor: pointer;
+    transition: transform 140ms ease-out;
+  }
+  .disc-btn:active { transform: scale(0.94); }
+
+  .disc {
+    width: 136px;
+    height: 136px;
+    border-radius: 50%;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.28);
+    border: 4px solid #FFFFFF;
+    user-select: none;
+  }
+  @media (min-width: 520px) {
+    .disc { width: 156px; height: 156px; }
+  }
+
+  /* 3-color pie back of deck */
+  .disc-back {
+    background: conic-gradient(
+      var(--blue) 0deg 120deg,
+      var(--green) 120deg 240deg,
+      var(--pink) 240deg 360deg
+    );
+  }
+  .pie-letter {
+    position: absolute;
+    font-family: Jua, Pretendard, sans-serif;
+    font-size: 30px;
+    color: #FFFFFF;
+    text-shadow: 0 2px 4px rgba(0,0,0,0.22);
+    line-height: 1;
+  }
+  .pie-blue { top: 26%; right: 20%; }
+  .pie-green { bottom: 15%; left: 50%; transform: translateX(-50%); }
+  .pie-pink { top: 26%; left: 20%; }
+
+  /* Front Consonant Card */
+  .disc-pink { background: var(--pink); color: #FFFFFF; }
+  .disc-blue { background: var(--blue); color: #FFFFFF; }
+  .disc-green { background: var(--green); color: #FFFFFF; }
+  .disc-empty {
+    background: rgba(255,255,255,0.08);
+    border: 2px dashed rgba(255,255,255,0.35);
+    box-shadow: none;
+    color: var(--on-felt-quiet);
+    font-size: 14px;
+    font-weight: 600;
+    text-align: center;
+    padding: 16px;
+  }
+  .front-char {
+    font-family: Jua, Pretendard, sans-serif;
+    font-size: 68px;
+    line-height: 1;
+  }
+  .front-sub {
+    position: absolute;
+    bottom: 16px;
+    font-size: 12px;
+    font-weight: 700;
+    opacity: 0.85;
+  }
+
+  /* Kingkong Card */
+  .disc-kingkong {
+    background: #FFF7DF;
+    color: #2A1D0E;
+    flex-direction: column;
+    gap: 2px;
+  }
+  .kk-badge {
+    font-family: Jua, Pretendard, sans-serif;
+    font-size: 16px;
+    color: #C43E1C;
+    margin-top: 2px;
+  }
+
+  /* Prompt Banner */
+  .prompt-bar {
+    width: 100%;
+    background: var(--tray);
+    border-radius: 16px;
+    padding: 12px 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .prompt-main {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex: 1;
+    min-width: 200px;
+  }
+  .pair-pill {
+    font-family: Jua, Pretendard, sans-serif;
+    font-size: 20px;
+    padding: 6px 12px;
+    border-radius: 12px;
+    white-space: nowrap;
+  }
+  .pair-pink { background: var(--pink-soft); color: var(--pink); }
+  .pair-blue { background: var(--blue-soft); color: var(--blue); }
+  .pair-green { background: var(--green-soft); color: var(--green); }
+  .pair-gold { background: var(--gold-soft); color: #A66000; }
+  .prompt-desc {
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.4;
+  }
+  .prompt-actions {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .mini-btn {
+    appearance: none;
+    border: 0;
+    background: var(--felt);
+    color: #FFFFFF;
+    font: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    min-height: 40px;
+    padding: 0 13px;
+    border-radius: 10px;
+    cursor: pointer;
+  }
+  .mini-btn.ghost {
+    background: rgba(120, 128, 140, 0.14);
+    color: var(--text);
+  }
+  .mini-btn:active { transform: scale(0.96); }
+
+  .hint-box {
+    width: 100%;
+    background: var(--tray-soft);
+    color: var(--on-felt);
+    border-radius: 12px;
+    padding: 10px 14px;
+    font-size: 13.5px;
+    display: none;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .hint-box.show { display: flex; }
+
+  /* Players Grid */
+  .players-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+  }
+  .player-card {
+    background: var(--tray);
+    border-radius: 18px;
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    transition: transform 120ms ease-out;
+  }
+  .player-card.turn {
+    box-shadow: 0 0 0 3px var(--gold);
+  }
+  .player-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+  }
+  .player-name {
+    font-size: 15px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .turn-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--gold);
+    display: none;
+  }
+  .player-card.turn .turn-dot { display: inline-block; }
+  .goal-badge {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--quiet);
+  }
+  .stacks {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 6px;
+  }
+  .stack-pill {
+    border-radius: 10px;
+    padding: 7px 4px;
+    text-align: center;
+    font-size: 13px;
+    font-weight: 700;
+  }
+  .stack-pink { background: var(--pink-soft); color: var(--pink); }
+  .stack-blue { background: var(--blue-soft); color: var(--blue); }
+  .stack-green { background: var(--green-soft); color: var(--green); }
+
+  .claim-btn {
+    appearance: none;
+    border: 0;
+    background: var(--felt);
+    color: #FFFFFF;
+    font: inherit;
+    font-size: 14px;
+    font-weight: 700;
+    min-height: 44px;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: transform 120ms ease-out, opacity 120ms ease-out;
+  }
+  .claim-btn:disabled {
+    opacity: 0.35;
+    cursor: default;
+  }
+  .claim-btn:not(:disabled):active { transform: scale(0.96); }
+  .claim-btn.kk-mode {
+    background: #C43E1C;
+  }
+
+  /* Kingkong color chooser */
+  .kk-pick {
+    display: none;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .kk-pick.show { display: flex; }
+  .kk-pick-label {
+    font-size: 12px;
+    font-weight: 700;
+    color: #C43E1C;
+    text-align: center;
+  }
+  .kk-color-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 6px;
+  }
+  .kk-cbtn {
+    appearance: none;
+    border: 0;
+    min-height: 40px;
+    border-radius: 10px;
+    font: inherit;
+    font-size: 13px;
+    font-weight: 700;
+    color: #FFFFFF;
+    cursor: pointer;
+  }
+  .kk-cbtn:active { transform: scale(0.95); }
+
+  /* Modal / Sheet */
+  .sheet-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.55);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    z-index: 40;
+  }
+  .sheet-backdrop.show { display: flex; }
+  .sheet {
+    background: var(--tray);
+    color: var(--text);
+    border-radius: 22px;
+    max-width: 440px;
+    width: 100%;
+    padding: 20px;
+    box-shadow: 0 12px 32px rgba(0,0,0,0.3);
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .sheet h2 {
+    margin: 0;
+    font-family: Jua, Pretendard, sans-serif;
+    font-size: 20px;
+  }
+  .sheet p, .sheet li {
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.55;
+    color: var(--text);
+  }
+  .sheet ul {
+    margin: 0;
+    padding-left: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .sheet-btn {
+    appearance: none;
+    border: 0;
+    background: var(--felt);
+    color: #FFFFFF;
+    font: inherit;
+    font-size: 15px;
+    font-weight: 700;
+    min-height: 46px;
+    border-radius: 12px;
+    cursor: pointer;
+  }
+</style>
+</head>
+<body>
+<div class="table">
+  <header class="topbar">
+    <div class="brand">
+      <h1 class="brand-title">🦍 한글 자음 킹콩게임</h1>
+    </div>
+    <div class="top-actions">
+      <button id="rulesBtn" class="top-btn" type="button">
+        <svg class="glyph" aria-hidden="true"><use href="#glyph-info"></use></svg>
+        <span>규칙</span>
+      </button>
+      <button id="resetBtn" class="top-btn" type="button">
+        <svg class="glyph" aria-hidden="true"><use href="#glyph-rotate-ccw"></use></svg>
+        <span>새 게임</span>
+      </button>
+    </div>
+  </header>
+
+  <div class="setup-strip">
+    <div class="seg-group" id="playerCountSeg" aria-label="인원 선택">
+      <button type="button" class="seg-btn active" data-p="2">2명 (9장)</button>
+      <button type="button" class="seg-btn" data-p="3">3명 (7장)</button>
+      <button type="button" class="seg-btn" data-p="4">4명 (6장)</button>
+    </div>
+    <div class="seg-group" id="modeSeg" aria-label="난이도 선택">
+      <button type="button" class="seg-btn active" data-m="pair">2자음 조합</button>
+      <button type="button" class="seg-btn" data-m="single">1자음 초성</button>
+    </div>
+    <span id="deckCount" class="deck-count">남은 카드 51장</span>
+  </div>
+
+  <section class="arena">
+    <div class="cards-stage">
+      <div class="card-slot">
+        <span class="slot-label">카드 더미 (눌러서 뒤집기)</span>
+        <button id="flipBtn" class="disc-btn" type="button" aria-label="카드 뒤집기">
+          <div id="deckDisc" class="disc disc-back">
+            <span class="pie-letter pie-pink" id="piePink">ㄱ</span>
+            <span class="pie-letter pie-blue" id="pieBlue">ㄴ</span>
+            <span class="pie-letter pie-green" id="pieGreen">ㄷ</span>
+          </div>
+        </button>
+      </div>
+
+      <div class="card-slot">
+        <span class="slot-label">펼친 카드</span>
+        <div id="flippedDisc" class="disc disc-empty">더미를 눌러<br>시작해요!</div>
+      </div>
+    </div>
+
+    <div class="prompt-bar">
+      <div class="prompt-main">
+        <span id="pairPill" class="pair-pill pair-gold">준비</span>
+        <span id="promptDesc" class="prompt-desc">1번 친구 차례예요. 카드 더미를 눌러 뒤집어 주세요!</span>
+      </div>
+      <div class="prompt-actions">
+        <button id="hintBtn" class="mini-btn ghost" type="button" style="display:none;">단어 힌트</button>
+        <button id="passBtn" class="mini-btn ghost" type="button" style="display:none;">패스</button>
+      </div>
+    </div>
+
+    <div id="hintBox" class="hint-box">
+      <span id="hintText"></span>
+    </div>
+  </section>
+
+  <section id="playersGrid" class="players-grid"></section>
+</div>
+
+<!-- Rules Modal -->
+<div id="rulesModal" class="sheet-backdrop" role="dialog" aria-modal="true" aria-labelledby="rulesTitle">
+  <div class="sheet">
+    <h2 id="rulesTitle">🦍 게임 방법</h2>
+    <ul>
+      <li><strong>카드 뒤집기:</strong> 자기 차례에 왼쪽 더미를 눌러 카드를 한 장 뒤집어요.</li>
+      <li><strong>2자음 조합(기본):</strong> 펼친 카드의 색깔과 <strong>같은 색 칸</strong>에 있는 더미 자음을 합쳐 2자음이 들어가는 단어를 말해요! (예: ㅍ + ㅋ → 팝콘, 카페)</li>
+      <li><strong>1자음 초성(쉬움):</strong> 어린 친구들은 펼친 카드의 자음 1개로 시작하는 단어만 말해도 성공!</li>
+      <li><strong>킹콩 카드가 나오면:</strong> 다 같이 킹콩 그림 수만큼 가슴을 두드리며 <strong>"킹콩!"</strong>을 외치고, 가장 먼저 <strong>내가 먼저 킹콩!</strong>을 누른 사람이 원하는 색 더미에 1장을 넣어요.</li>
+      <li><strong>승리:</strong> 한 가지 색깔 카드를 목표 개수(2명 9장 / 3명 7장 / 4명 6장)만큼 먼저 모으면 승리!</li>
+    </ul>
+    <button id="closeRulesBtn" class="sheet-btn" type="button">알겠어요</button>
+  </div>
+</div>
+
+<!-- Winner Modal -->
+<div id="winModal" class="sheet-backdrop" role="dialog" aria-modal="true" aria-labelledby="winTitle">
+  <div class="sheet" style="text-align:center;">
+    <h2 id="winTitle">🎉 우승!</h2>
+    <p id="winDesc" style="font-size:16px;font-weight:600;"></p>
+    <button id="playAgainBtn" class="sheet-btn" type="button">다시 한 판 하기</button>
+  </div>
+</div>
+
+<script>
+const CONSONANTS = ['ㄱ','ㄴ','ㄷ','ㄹ','ㅁ','ㅂ','ㅅ','ㅇ','ㅈ','ㅊ','ㅋ','ㅌ','ㅍ','ㅎ'];
+const COLORS = ['pink', 'blue', 'green'];
+const COLOR_NAMES = { pink: '분홍', blue: '파랑', green: '초록' };
+const SAMPLE_WORDS = {
+  'ㄱ': ['가방','고구마','구름','기차','거북이','사과','친구'],
+  'ㄴ': ['나비','나무','노래','눈사람','바나나','피아노'],
+  'ㄷ': ['다리미','도시락','동물','딸기','바다','포도'],
+  'ㄹ': ['라디오','라면','로봇','오리','구름','사다리'],
+  'ㅁ': ['모자','무지개','물고기','마스크','고구마','나무'],
+  'ㅂ': ['바나나','버스','별','비행기','가방','나비'],
+  'ㅅ': ['사과','사자','선물','수박','버스','우산'],
+  'ㅇ': ['아이','안경','우산','오리','양말','고양이'],
+  'ㅈ': ['자동차','자전거','장갑','지우개','모자','사자'],
+  'ㅊ': ['참새','책상','초콜릿','치즈','기차','김치'],
+  'ㅋ': ['카메라','커피','코끼리','쿠키','키위','케이크'],
+  'ㅌ': ['타조','태양','토끼','트럭','투명','도토리'],
+  'ㅍ': ['파도','파인애플','포도','피자','피아노','팝콘'],
+  'ㅎ': ['하늘','하마','학교','호랑이','화분','햄버거']
+};
+
+const NAMES_DEFAULT = ['1번 친구', '2번 친구', '3번 친구', '4번 친구'];
+const GOALS = { 2: 9, 3: 7, 4: 6 };
+
+const game = {
+  playerCount: Number(localStorage.getItem('kingkong:players')) || 2,
+  mode: localStorage.getItem('kingkong:mode') || 'pair',
+  deck: [],
+  topPie: { pink: 'ㄱ', blue: 'ㄴ', green: 'ㄷ' },
+  currentCard: null,
+  turn: 0,
+  scores: [],
+  kkWinnerIdx: null,
+  over: false
+};
+
+function playTone(freq, dur = 0.08) {
+  if (typeof AudioContext === 'undefined' && typeof webkitAudioContext === 'undefined') return;
+  try {
+    const Ctx = window.AudioContext || window.webkitAudioContext;
+    const ctx = new Ctx();
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.frequency.value = freq;
+    gain.gain.setValueAtTime(0.08, ctx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + dur);
+    osc.connect(gain);
+    gain.connect(ctx.destination);
+    osc.start();
+    osc.stop(ctx.currentTime + dur);
+  } catch (_) {}
+}
+
+function shuffle(arr) {
+  for (let i = arr.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [arr[i], arr[j]] = [arr[j], arr[i]];
+  }
+  return arr;
+}
+
+function randConsonant(exclude) {
+  const pool = CONSONANTS.filter(c => c !== exclude);
+  return pool[Math.floor(Math.random() * pool.length)];
+}
+
+function buildDeck() {
+  const cards = [];
+  COLORS.forEach(color => {
+    CONSONANTS.forEach(c => {
+      cards.push({
+        type: 'consonant',
+        color,
+        char: c,
+        backPie: {
+          pink: CONSONANTS[Math.floor(Math.random() * CONSONANTS.length)],
+          blue: CONSONANTS[Math.floor(Math.random() * CONSONANTS.length)],
+          green: CONSONANTS[Math.floor(Math.random() * CONSONANTS.length)]
+        }
+      });
+    });
+  });
+  for (let i = 0; i < 9; i++) {
+    cards.push({
+      type: 'kingkong',
+      count: (i % 3) + 1,
+      backPie: {
+        pink: CONSONANTS[Math.floor(Math.random() * CONSONANTS.length)],
+        blue: CONSONANTS[Math.floor(Math.random() * CONSONANTS.length)],
+        green: CONSONANTS[Math.floor(Math.random() * CONSONANTS.length)]
+      }
+    });
+  }
+  return shuffle(cards);
+}
+
+function startNewGame() {
+  game.deck = buildDeck();
+  game.topPie = {
+    pink: randConsonant(),
+    blue: randConsonant(),
+    green: randConsonant()
+  };
+  game.currentCard = null;
+  game.turn = 0;
+  game.kkWinnerIdx = null;
+  game.over = false;
+  game.scores = Array.from({ length: game.playerCount }, () => ({ pink: 0, blue: 0, green: 0 }));
+  document.getElementById('hintBox').classList.remove('show');
+  document.getElementById('winModal').classList.remove('show');
+  render();
+}
+
+function kingkongSvg(count) {
+  const faces = Array.from({ length: count }, () => `
+    <svg width="36" height="36" viewBox="0 0 40 40" aria-hidden="true">
+      <circle cx="20" cy="21" r="15" fill="#3B2F2F"/>
+      <ellipse cx="20" cy="24" rx="10" ry="8" fill="#E8C29E"/>
+      <circle cx="15" cy="18" r="2.2" fill="#111"/>
+      <circle cx="25" cy="18" r="2.2" fill="#111"/>
+      <ellipse cx="20" cy="24" rx="4" ry="2.2" fill="#A67458"/>
+      <path d="M16 28 Q20 31 24 28" stroke="#3B2F2F" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+      <rect x="12" y="5" width="16" height="6" rx="2" fill="#1E242B"/>
+    </svg>
+  `).join('');
+  return `<div style="display:flex;align-items:center;justify-content:center;gap:2px;">${faces}</div>`;
+}
+
+function findPairHints(c1, c2) {
+  const all = new Set([...(SAMPLE_WORDS[c1] || []), ...(SAMPLE_WORDS[c2] || [])]);
+  const both = [...all].filter(w => {
+    const chosung = getChosungs(w);
+    return chosung.includes(c1) && chosung.includes(c2);
+  });
+  if (both.length) return both.slice(0, 4);
+  return [`${c1}+${c2} 조합 예: ${(SAMPLE_WORDS[c1] || [])[0] || ''}, ${(SAMPLE_WORDS[c2] || [])[0] || ''}`];
+}
+
+function getChosungs(str) {
+  const CHO = ['ㄱ','ㄲ','ㄴ','ㄷ','ㄸ','ㄹ','ㅁ','ㅂ','ㅃ','ㅅ','ㅆ','ㅇ','ㅈ','ㅉ','ㅊ','ㅋ','ㅌ','ㅍ','ㅎ'];
+  return [...str].map(ch => {
+    const code = ch.charCodeAt(0) - 0xAC00;
+    if (code < 0 || code > 11171) return ch;
+    return CHO[Math.floor(code / 588)];
+  });
+}
+
+function flipCard() {
+  if (game.over || game.currentCard) return;
+  if (game.deck.length === 0) {
+    game.deck = buildDeck();
+  }
+  const card = game.deck.pop();
+  game.currentCard = card;
+  game.kkWinnerIdx = null;
+  document.getElementById('hintBox').classList.remove('show');
+  if (card.type === 'kingkong') playTone(520, 0.12);
+  else playTone(380, 0.06);
+  render();
+}
+
+function finishCard(nextTurn) {
+  if (game.currentCard) {
+    game.topPie = game.currentCard.backPie;
+  }
+  game.currentCard = null;
+  game.kkWinnerIdx = null;
+  game.turn = nextTurn % game.playerCount;
+  document.getElementById('hintBox').classList.remove('show');
+  render();
+}
+
+function checkWin(pIdx) {
+  const goal = GOALS[game.playerCount];
+  const s = game.scores[pIdx];
+  const winColor = COLORS.find(c => s[c] >= goal);
+  if (winColor) {
+    game.over = true;
+    playTone(660, 0.16);
+    document.getElementById('winDesc').textContent =
+      `${NAMES_DEFAULT[pIdx]}가 ${COLOR_NAMES[winColor]} 카드 ${goal}장을 먼저 모았어요!`;
+    document.getElementById('winModal').classList.add('show');
+  }
+}
+
+function claimConsonant(pIdx) {
+  if (!game.currentCard || game.currentCard.type !== 'consonant' || game.over) return;
+  const c = game.currentCard.color;
+  game.scores[pIdx][c] += 1;
+  playTone(540, 0.08);
+  checkWin(pIdx);
+  finishCard(pIdx + 1);
+}
+
+function claimKingkongWinner(pIdx) {
+  if (!game.currentCard || game.currentCard.type !== 'kingkong' || game.over) return;
+  game.kkWinnerIdx = pIdx;
+  playTone(600, 0.08);
+  render();
+}
+
+function assignKingkongColor(pIdx, color) {
+  game.scores[pIdx][color] += 1;
+  playTone(640, 0.09);
+  checkWin(pIdx);
+  finishCard(pIdx + 1);
+}
+
+function render() {
+  document.getElementById('deckCount').textContent = `남은 카드 ${game.deck.length}장`;
+  document.getElementById('piePink').textContent = game.topPie.pink;
+  document.getElementById('pieBlue').textContent = game.topPie.blue;
+  document.getElementById('pieGreen').textContent = game.topPie.green;
+
+  const flipped = document.getElementById('flippedDisc');
+  const pairPill = document.getElementById('pairPill');
+  const promptDesc = document.getElementById('promptDesc');
+  const hintBtn = document.getElementById('hintBtn');
+  const passBtn = document.getElementById('passBtn');
+
+  if (!game.currentCard) {
+    flipped.className = 'disc disc-empty';
+    flipped.innerHTML = '더미를 눌러<br>카드를 뒤집어요';
+    pairPill.className = 'pair-pill pair-gold';
+    pairPill.textContent = `${NAMES_DEFAULT[game.turn]} 차례`;
+    promptDesc.textContent = '왼쪽 3색 카드 더미를 눌러 카드를 뒤집어 주세요!';
+    hintBtn.style.display = 'none';
+    passBtn.style.display = 'none';
+  } else if (game.currentCard.type === 'consonant') {
+    const c = game.currentCard;
+    const matchChar = game.topPie[c.color];
+    flipped.className = `disc disc-${c.color}`;
+    flipped.innerHTML = `<span class="front-char">${c.char}</span><span class="front-sub">${COLOR_NAMES[c.color]}</span>`;
+    pairPill.className = `pair-pill pair-${c.color}`;
+    if (game.mode === 'pair') {
+      pairPill.textContent = `${c.char} + ${matchChar}`;
+      promptDesc.textContent = `${COLOR_NAMES[c.color]} 자음 '${c.char}'과 더미의 '${matchChar}'이 모두 들어간 단어를 말하세요!`;
+    } else {
+      pairPill.textContent = `초성 ${c.char}`;
+      promptDesc.textContent = `'${c.char}'으로 시작하는 단어를 말하면 카드 획득!`;
+    }
+    hintBtn.style.display = 'inline-block';
+    passBtn.style.display = 'inline-block';
+  } else {
+    const kk = game.currentCard;
+    flipped.className = 'disc disc-kingkong';
+    flipped.innerHTML = `${kingkongSvg(kk.count)}<span class="kk-badge">킹콩 ×${kk.count}!</span>`;
+    pairPill.className = 'pair-pill pair-gold';
+    pairPill.textContent = `킹콩 ×${kk.count}`;
+    promptDesc.textContent = `가슴을 ${kk.count}번 두드리며 "킹콩!" 외친 뒤, 가장 먼저 누른 친구가 가져가요!`;
+    hintBtn.style.display = 'none';
+    passBtn.style.display = 'inline-block';
+  }
+
+  const goal = GOALS[game.playerCount];
+  const grid = document.getElementById('playersGrid');
+  grid.innerHTML = game.scores.map((s, idx) => {
+    const isTurn = idx === game.turn && !game.currentCard;
+    const isKk = game.currentCard && game.currentCard.type === 'kingkong';
+    const showPick = isKk && game.kkWinnerIdx === idx;
+    const btnDisabled = !game.currentCard || game.over;
+
+    return `<div class="player-card ${isTurn ? 'turn' : ''}">
+      <div class="player-top">
+        <span class="player-name"><span class="turn-dot"></span>${NAMES_DEFAULT[idx]}</span>
+        <span class="goal-badge">목표 ${goal}장</span>
+      </div>
+      <div class="stacks">
+        <div class="stack-pill stack-pink">분홍 ${s.pink}</div>
+        <div class="stack-pill stack-blue">파랑 ${s.blue}</div>
+        <div class="stack-pill stack-green">초록 ${s.green}</div>
+      </div>
+      ${showPick ? `
+        <div class="kk-pick show">
+          <span class="kk-pick-label">어느 색 더미에 넣을까요?</span>
+          <div class="kk-color-row">
+            <button type="button" class="kk-cbtn" style="background:var(--pink)" data-kkc="${idx}:pink">분홍</button>
+            <button type="button" class="kk-cbtn" style="background:var(--blue)" data-kkc="${idx}:blue">파랑</button>
+            <button type="button" class="kk-cbtn" style="background:var(--green)" data-kkc="${idx}:green">초록</button>
+          </div>
+        </div>
+      ` : `
+        <button type="button" class="claim-btn ${isKk ? 'kk-mode' : ''}" data-claim="${idx}" ${btnDisabled ? 'disabled' : ''}>
+          ${isKk ? '내가 먼저 킹콩!' : '성공! 카드 받기'}
+        </button>
+      `}
+    </div>`;
+  }).join('');
+
+  document.querySelectorAll('#playerCountSeg .seg-btn').forEach(b => {
+    b.classList.toggle('active', Number(b.dataset.p) === game.playerCount);
+  });
+  document.querySelectorAll('#modeSeg .seg-btn').forEach(b => {
+    b.classList.toggle('active', b.dataset.m === game.mode);
+  });
+}
+
+document.getElementById('flipBtn').addEventListener('click', flipCard);
+document.getElementById('resetBtn').addEventListener('click', startNewGame);
+document.getElementById('playAgainBtn').addEventListener('click', startNewGame);
+
+document.getElementById('passBtn').addEventListener('click', () => {
+  finishCard(game.turn + 1);
+});
+
+document.getElementById('hintBtn').addEventListener('click', () => {
+  if (!game.currentCard || game.currentCard.type !== 'consonant') return;
+  const c = game.currentCard;
+  const box = document.getElementById('hintBox');
+  if (game.mode === 'pair') {
+    const hints = findPairHints(c.char, game.topPie[c.color]);
+    document.getElementById('hintText').textContent = `예시 단어: ${hints.join(', ')}`;
+  } else {
+    const words = (SAMPLE_WORDS[c.char] || []).slice(0, 4);
+    document.getElementById('hintText').textContent = `예시 단어: ${words.join(', ')}`;
+  }
+  box.classList.toggle('show');
+});
+
+document.getElementById('playerCountSeg').addEventListener('click', e => {
+  const btn = e.target.closest('.seg-btn');
+  if (!btn) return;
+  game.playerCount = Number(btn.dataset.p);
+  localStorage.setItem('kingkong:players', String(game.playerCount));
+  startNewGame();
+});
+
+document.getElementById('modeSeg').addEventListener('click', e => {
+  const btn = e.target.closest('.seg-btn');
+  if (!btn) return;
+  game.mode = btn.dataset.m;
+  localStorage.setItem('kingkong:mode', game.mode);
+  render();
+});
+
+document.getElementById('playersGrid').addEventListener('click', e => {
+  const claim = e.target.closest('[data-claim]');
+  if (claim) {
+    const idx = Number(claim.dataset.claim);
+    if (game.currentCard && game.currentCard.type === 'kingkong') claimKingkongWinner(idx);
+    else claimConsonant(idx);
+    return;
+  }
+  const kkc = e.target.closest('[data-kkc]');
+  if (kkc) {
+    const [idx, color] = kkc.dataset.kkc.split(':');
+    assignKingkongColor(Number(idx), color);
+  }
+});
+
+document.getElementById('rulesBtn').addEventListener('click', () => {
+  document.getElementById('rulesModal').classList.add('show');
+});
+document.getElementById('closeRulesBtn').addEventListener('click', () => {
+  document.getElementById('rulesModal').classList.remove('show');
+});
+
+startNewGame();
+</script>
+</body>
+</html>
