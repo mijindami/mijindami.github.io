@@ -9,5 +9,6 @@
 - `boundary/` — ☁️ 요만큼 조만큼 · 경계와 거리 교실
 - `kingkong/` — 🦍 한글 자음 킹콩게임
 - 🤫 쉿! 친구들이 와요 — 외부 링크 (@hirame.ki 제작): https://hirame-ki.github.io/shh/
+- 🍕 거대 음식 게임 — 외부 링크 (@kkookstory 제작): https://kkookstory189234.netlify.app/
 
 공개 저장소이므로 아동 이름·센터 내부 자료·개인 기록은 올리지 않습니다.
