@@ -1023,6 +1023,13 @@ canvas#gameCanvas {
     W: 800, H: 520, dpr: 1,
     time: 0,
     fruitPx: 0, fruitTargetPx: 0,
+    fruitX: 400, fruitY: 0,
+    pass: null,            // versus: 1P↔2P 포물선 패스 비행 { fromX, fromY, fromPx, toX, toY, toPx, startAt, dur, arcH, toSide }
+    hop: null,             // 착지 후 통통 튀는 바운스 { at, amp }
+    trail: [],             // 패스 궤적 잔상 샘플 { x, y, px, at }
+    landAt: -1000000000, landSide: 0,
+    burstX: 400, burstY: 0,
+    lastSparkAt: 0,
     squash: 0, pop: 0,
     syllable: '', syllableAt: -1000000000, syllableSide: 0,
     stepFlashAt: -1000000000,
@@ -1030,6 +1037,12 @@ canvas#gameCanvas {
     shake: 0, flash: 0,
     particles: [], rings: [], floats: []
   };
+
+  // 1:1 대결 패스 연출 상수
+  var PASS_MS = 480;          // 1P ↔ 2P 사이를 날아가는 시간
+  var PASS_ARC_RATIO = 0.20;  // 포물선 높이 (화면 짧은 변 기준 비율)
+  var TRAIL_MS = 460;         // 궤적 잔상이 사라지기까지 남는 시간
+  var HOP_MS = 560;           // 착지 후 통통 튀는 시간
 
   var customWords = [];
   var allWords = [];
@@ -1624,6 +1637,29 @@ canvas#gameCanvas {
   }
   function fruitCenterY() { return view.H * 0.58; }
 
+  // 1:1 대결: 1P는 왼쪽 진영, 2P는 오른쪽 진영
+  function versusSideX(who) {
+    return view.W * (who === 2 ? 0.72 : 0.28);
+  }
+  function fruitRestX() {
+    if (game.mode !== 'versus') return view.W / 2;
+    var side = (game.phase === 'burst' || game.phase === 'result') ? (game.burstBy || game.turn) : game.turn;
+    return versusSideX(side);
+  }
+  // 패스 궤적: x는 빠르게 출발해 부드럽게 도착, y는 위로 솟는 포물선
+  function passXAt(p, t) {
+    var e = 1 - Math.pow(1 - t, 2.2);
+    return p.fromX + (p.toX - p.fromX) * e;
+  }
+  function passYAt(p, t) {
+    var base = p.fromY + (p.toY - p.fromY) * t;
+    return base - p.arcH * Math.sin(Math.PI * t);
+  }
+  function passPxAt(p, t) {
+    var e = t * t * (3 - 2 * t);
+    return p.fromPx + (p.toPx - p.fromPx) * e;
+  }
+
   function resetRoundVisuals() {
     view.squash = 0;
     view.pop = 0;
@@ -1642,6 +1678,16 @@ canvas#gameCanvas {
     view.floats = [];
     view.fruitTargetPx = computeFruitPx(0, game.limit, view.W, view.H);
     view.fruitPx = view.fruitTargetPx;
+    view.pass = null;
+    view.hop = null;
+    view.trail = [];
+    view.landAt = -1000000000;
+    view.landSide = 0;
+    view.lastSparkAt = 0;
+    view.fruitX = fruitRestX();
+    view.fruitY = fruitCenterY();
+    view.burstX = view.W / 2;
+    view.burstY = fruitCenterY();
   }
 
   function prepareRound() {
@@ -1801,7 +1847,7 @@ canvas#gameCanvas {
     var text;
     if (game.mode === 'versus') {
       text = '1P(💙 왼쪽)와 2P(🧡 오른쪽)가 번갈아 가며 ' + w.text + '를 키워요!\n' +
-        '자기 차례에 자기 쪽에서 두 팔을 크게 벌리면 한 글자씩 외치며 한 단계 커지고, 과일이 다음 친구에게 넘어가요.\n' +
+        '자기 차례에 자기 쪽에서 두 팔을 크게 벌리면 한 글자씩 외치며 한 단계 커지고, 과일이 반대편 친구에게 슝~ 날아가요.\n' +
         '한계(' + limitLabel + ')에 닿는 순간 💥 펑! — 과일을 들고 있던 친구가 웃음 포인트!';
     } else {
       text = '혼자서 팔을 크게 벌리며 “' + w.text.split('').join('! ') + '!” 3글자 리듬으로 ' + w.text + '를 키워요.\n' +
@@ -1900,11 +1946,20 @@ canvas#gameCanvas {
     view.stepFlashAt = now;
     var newPx = computeFruitPx(game.step, game.limit, view.W, view.H);
     view.fruitTargetPx = newPx;
-    view.rings.push({
-      x: view.W / 2, y: fruitCenterY(),
-      r: newPx * 0.34, maxR: newPx * 0.72,
-      life: 0, max: 0.45, color: w.color2, width: 8
-    });
+    if (game.mode === 'versus') {
+      // 출발 돔: 지금 과일이 있는 진영에서 한 번 반짝
+      view.rings.push({
+        x: view.fruitX, y: view.fruitY,
+        r: newPx * 0.30, maxR: newPx * 0.66,
+        life: 0, max: 0.38, color: w.color2, width: 8
+      });
+    } else {
+      view.rings.push({
+        x: view.W / 2, y: fruitCenterY(),
+        r: newPx * 0.34, maxR: newPx * 0.72,
+        life: 0, max: 0.45, color: w.color2, width: 8
+      });
+    }
 
     var isBurst = game.step >= game.limit;
     if (isBurst) {
@@ -1913,6 +1968,10 @@ canvas#gameCanvas {
       view.burstPendingAt = now;
       view.exploded = false;
       view.resultShownAt = 0;
+      if (game.mode === 'versus' && view.pass) {
+        // 날아가는 중에 한계에 닿았으면, 들고 있는 친구 진영에 빨리 안착한 뒤 펑!
+        view.pass.dur = Math.max((now - view.pass.startAt) + 110, 1);
+      }
       playGrowSfx(game.step, game.limit);
       speak(syl + '! 펑!', 1.0, 1.22);
       updateHud();
@@ -1924,19 +1983,100 @@ canvas#gameCanvas {
     playGrowSfx(game.step, game.limit);
     speak(syl + '!', 1.0, 1.12);
     if (game.mode === 'versus') {
+      var passer = game.turn;
+      var receiver = passer === 1 ? 2 : 1;
+      startPassFlight(now, receiver, newPx, w);
       playPassSfx();
-      game.turn = game.turn === 1 ? 2 : 1;
+      game.turn = receiver;
     }
     updateHud();
     updateMotionHint();
     return true;
   }
 
+  // 1:1 대결: 과일이 반대편 진영으로 포물선을 그리며 날아간다 (날아가며 한 단계 커짐)
+  function startPassFlight(now, toSide, toPx, w) {
+    var unit = Math.min(view.W, view.H);
+    var curX = view.fruitX, curY = fruitCenterY(), curPx = view.fruitPx;
+    if (view.pass) {
+      // 아직 날아가는 중이면 지금 위치에서 이어서 반대편으로
+      var pt = clamp((now - view.pass.startAt) / view.pass.dur, 0, 1);
+      curX = passXAt(view.pass, pt);
+      curY = passYAt(view.pass, pt);
+      curPx = passPxAt(view.pass, pt);
+    }
+    view.pass = {
+      fromX: curX, fromY: curY, fromPx: curPx,
+      toX: versusSideX(toSide), toY: fruitCenterY(), toPx: toPx,
+      startAt: now, dur: PASS_MS,
+      arcH: unit * PASS_ARC_RATIO,
+      toSide: toSide
+    };
+    view.hop = null;
+    view.trail = [];
+    view.fruitX = curX;
+    view.fruitY = curY;
+    view.fruitPx = curPx;
+    view.lastSparkAt = now;
+  }
+
+  // 착지: 통통 튀는 바운스 + 물결 링 + 반짝이 + "왔다!"
+  function landPass(now) {
+    var p = view.pass;
+    if (!p) return;
+    view.pass = null;
+    view.fruitX = p.toX;
+    view.fruitY = p.toY;
+    view.fruitPx = p.toPx;
+    view.fruitTargetPx = p.toPx;
+    view.squash = 0.38;
+    view.pop = 1;
+    view.hop = { at: now, amp: Math.min(view.W, view.H) * 0.085 };
+    view.landAt = now;
+    view.landSide = p.toSide;
+    var w = game.word;
+    if (!w) return;
+    var unit = Math.min(view.W, view.H);
+    view.rings.push({
+      x: p.toX, y: p.toY,
+      r: p.toPx * 0.34, maxR: p.toPx * 0.86,
+      life: 0, max: 0.5, color: w.color2, width: 10
+    });
+    view.rings.push({
+      x: p.toX, y: p.toY,
+      r: p.toPx * 0.22, maxR: p.toPx * 0.62,
+      life: 0, max: 0.36, color: '#FFFFFF', width: 6
+    });
+    var i, a, sp;
+    for (i = 0; i < 12; i++) {
+      a = (i / 12) * Math.PI * 2 + Math.random() * 0.4;
+      sp = unit * (0.28 + Math.random() * 0.34);
+      view.particles.push({
+        type: (i % 3 === 0) ? 'star' : 'spark',
+        x: p.toX + Math.cos(a) * p.toPx * 0.34,
+        y: p.toY + Math.sin(a) * p.toPx * 0.34,
+        vx: Math.cos(a) * sp,
+        vy: Math.sin(a) * sp - unit * 0.28,
+        r: unit * (0.016 + Math.random() * 0.018),
+        color: (i % 2 === 0) ? '#FFFFFF' : ((i % 4 === 1) ? '#FFD166' : w.color2),
+        rot: Math.random() * Math.PI, vr: (Math.random() - 0.5) * 8,
+        life: 0, max: 0.55 + Math.random() * 0.35, g: unit * 1.0
+      });
+    }
+    view.floats.push({
+      text: '왔다!',
+      color: p.toSide === 1 ? '#2563EB' : '#EA580C',
+      t: 0, max: 1.0,
+      y0: clamp(fruitCenterY() - p.toPx * 0.42 - unit * 0.04, view.H * 0.30, view.H * 0.50),
+      x: p.toX
+    });
+  }
+
   function pickOne(arr) { return arr[Math.floor(Math.random() * arr.length)]; }
 
   function spawnBurstParticles() {
     var W = view.W, H = view.H, unit = Math.min(W, H);
-    var cx = W / 2, cy = fruitCenterY();
+    var cx = view.fruitX, cy = view.fruitY;
     var w = game.word;
     var colors = [w.color, w.color2, '#FFD166', '#FF7B54', '#FFF1B8'];
     view.particles = [];
@@ -2010,12 +2150,16 @@ canvas#gameCanvas {
     view.resultShownAt = 0;
     view.shake = 1;
     view.flash = 1;
+    view.pass = null;
+    view.hop = null;
+    view.burstX = view.fruitX;
+    view.burstY = view.fruitY;
     spawnBurstParticles();
     if (game.mode === 'versus') game.penalty = pickPenalty();
     playBurstSfx();
     var unit = Math.min(view.W, view.H);
     view.rings.push({
-      x: view.W / 2, y: fruitCenterY(),
+      x: view.burstX, y: view.burstY,
       r: unit * 0.20, maxR: unit * 0.62,
       life: 0, max: 0.5, color: '#FFFFFF', width: 10
     });
@@ -2045,6 +2189,12 @@ canvas#gameCanvas {
     gameCanvas.width = Math.max(1, Math.round(cssW * dpr));
     gameCanvas.height = Math.max(1, Math.round(cssH * dpr));
     view.fruitTargetPx = computeFruitPx(game.step, game.limit, view.W, view.H);
+    if (!view.pass) {
+      view.fruitX = fruitRestX();
+      view.fruitY = fruitCenterY();
+      view.burstX = view.fruitX;
+      view.burstY = view.fruitY;
+    }
     if (game.phase !== 'playing' && game.phase !== 'burst') {
       view.fruitPx = view.fruitTargetPx;
     }
@@ -2082,8 +2232,43 @@ canvas#gameCanvas {
   function updateAnim(dt, now) {
     view.time += dt;
     var k = 1 - Math.exp(-dt / 0.085);
-    view.fruitPx += (view.fruitTargetPx - view.fruitPx) * k;
-    if (Math.abs(view.fruitTargetPx - view.fruitPx) < 0.4) view.fruitPx = view.fruitTargetPx;
+    var i;
+    if (game.mode === 'versus' && view.pass) {
+      // 1P ↔ 2P 포물선 패스 비행
+      var p = view.pass;
+      var pt = clamp((now - p.startAt) / p.dur, 0, 1);
+      view.fruitX = passXAt(p, pt);
+      view.fruitY = passYAt(p, pt);
+      view.fruitPx = passPxAt(p, pt);
+      view.trail.push({ x: view.fruitX, y: view.fruitY, px: view.fruitPx, at: now });
+      if (pt >= 1) landPass(now);
+      // 비행 중 반짝이 가루
+      if (now - view.lastSparkAt >= 34 && game.word) {
+        view.lastSparkAt = now;
+        var unitS = Math.min(view.W, view.H);
+        view.particles.push({
+          type: (Math.random() < 0.4) ? 'star' : 'spark',
+          x: view.fruitX + (Math.random() - 0.5) * view.fruitPx * 0.3,
+          y: view.fruitY + (Math.random() - 0.5) * view.fruitPx * 0.3,
+          vx: (Math.random() - 0.5) * unitS * 0.24,
+          vy: (Math.random() - 0.3) * unitS * 0.16,
+          r: unitS * (0.012 + Math.random() * 0.016),
+          color: (Math.random() < 0.5) ? '#FFFFFF' : ((Math.random() < 0.5) ? '#FFD166' : game.word.color2),
+          rot: Math.random() * Math.PI, vr: (Math.random() - 0.5) * 7,
+          life: 0, max: 0.5 + Math.random() * 0.35, g: unitS * 0.5
+        });
+      }
+    } else {
+      view.fruitPx += (view.fruitTargetPx - view.fruitPx) * k;
+      if (Math.abs(view.fruitTargetPx - view.fruitPx) < 0.4) view.fruitPx = view.fruitTargetPx;
+      var kx = 1 - Math.exp(-dt / 0.06);
+      view.fruitX += (fruitRestX() - view.fruitX) * kx;
+      view.fruitY += (fruitCenterY() - view.fruitY) * kx;
+    }
+    // 패스 궤적 잔상 정리
+    for (i = view.trail.length - 1; i >= 0; i--) {
+      if (now - view.trail[i].at > TRAIL_MS) view.trail.splice(i, 1);
+    }
     view.squash *= Math.exp(-dt / 0.13);
     if (Math.abs(view.squash) < 0.003) view.squash = 0;
     view.pop *= Math.exp(-dt / 0.2);
@@ -2092,7 +2277,6 @@ canvas#gameCanvas {
     view.flash *= Math.exp(-dt / 0.11);
     if (view.flash < 0.012) view.flash = 0;
 
-    var i;
     for (i = view.rings.length - 1; i >= 0; i--) {
       view.rings[i].life += dt;
       if (view.rings[i].life >= view.rings[i].max) view.rings.splice(i, 1);
@@ -2163,6 +2347,7 @@ canvas#gameCanvas {
     drawStageCircle(ctx, W, H, view.time);
     drawModeBackdrop(ctx, W, H, now);
     drawRings(ctx);
+    drawPassTrail(ctx, now);
     drawFruit(ctx, W, H, now);
     drawSyllableBubble(ctx, W, H, now);
     drawPips(ctx, W, H);
@@ -2350,6 +2535,11 @@ canvas#gameCanvas {
     var y = 12;
     var scale = 1;
     if (isActive) scale = 1 + 0.045 * Math.sin(now * 0.008);
+    // 패스가 도착한 직후에는 받은 진영 배지가 통! 하고 커지며 강조된다
+    if (isActive && view.landSide === who) {
+      var landAge = now - view.landAt;
+      if (landAge >= 0 && landAge < 520) scale += 0.30 * Math.exp(-landAge / 150);
+    }
     ctx.translate(x + bw / 2, y + bh / 2);
     ctx.scale(scale, scale);
     ctx.fillStyle = isActive ? (isP1 ? '#2563EB' : '#EA580C') : 'rgba(255, 255, 255, 0.84)';
@@ -2406,23 +2596,71 @@ canvas#gameCanvas {
     }
   }
 
+  // 1:1 대결 패스 궤적: 반짝이 리본 + 과일 잔상
+  function drawPassTrail(ctx, now) {
+    if (game.mode !== 'versus' || !view.trail.length || !game.word) return;
+    var tr = view.trail;
+    var w = game.word;
+    var trailSec = TRAIL_MS / 1000;
+    var i;
+    ctx.save();
+    ctx.lineCap = 'round';
+    for (i = 1; i < tr.length; i++) {
+      var a0 = tr[i - 1], a1 = tr[i];
+      var age = (now - a1.at) / 1000;
+      var life = clamp(1 - age / trailSec, 0, 1);
+      if (life <= 0) continue;
+      ctx.globalAlpha = 0.5 * life * life;
+      ctx.lineWidth = Math.max(2, a1.px * 0.14 * life);
+      ctx.strokeStyle = (i % 2 === 0) ? '#FFFFFF' : w.color2;
+      ctx.beginPath();
+      ctx.moveTo(a0.x, a0.y);
+      ctx.lineTo(a1.x, a1.y);
+      ctx.stroke();
+    }
+    ctx.restore();
+    for (i = 0; i < tr.length; i += 3) {
+      var s = tr[i];
+      var sAge = (now - s.at) / 1000;
+      var sLife = clamp(1 - sAge / trailSec, 0, 1);
+      if (sLife <= 0) continue;
+      ctx.save();
+      ctx.globalAlpha = 0.22 * sLife;
+      ctx.font = Math.round(s.px * 0.88) + 'px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji","Twemoji Mozilla",sans-serif';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(w.emoji, s.x, s.y);
+      ctx.restore();
+    }
+  }
+
   function drawFruit(ctx, W, H, now) {
     if (game.phase === 'result') return;
     if (game.phase === 'burst' && view.exploded) return;
     if (!game.word) return;
-    var cx = W / 2;
+    var cx = (game.mode === 'versus') ? view.fruitX : W / 2;
     var unit = Math.min(W, H);
     var bob = Math.sin(now * 0.0032) * unit * 0.008;
-    var cy = fruitCenterY() + bob;
+    if (view.pass) bob = 0;
+    var cy = (game.mode === 'versus') ? (view.fruitY + bob) : (fruitCenterY() + bob);
+    // 착지 직후 통통 튀는 바운스
+    if (game.mode === 'versus' && view.hop) {
+      var hk = (now - view.hop.at) / HOP_MS;
+      if (hk >= 0 && hk < 1) {
+        cy -= view.hop.amp * (1 - hk) * Math.abs(Math.sin(hk * Math.PI * 2));
+      }
+    }
     var px = view.fruitPx;
     var progress = game.limit > 0 ? Math.min(1, game.step / game.limit) : 0;
     var danger = progress >= 0.68 ? (progress - 0.68) / 0.32 : 0;
 
-    // 그림자
+    // 그림자 (과일이 날아오르면 바닥 그림자는 작고 옅어진다)
+    var lift = Math.max(0, fruitCenterY() - cy);
+    var shK = 1 - clamp(lift / (unit * 0.85), 0, 0.55);
     ctx.save();
-    ctx.fillStyle = 'rgba(80, 110, 30, 0.18)';
+    ctx.fillStyle = 'rgba(80, 110, 30, ' + (0.18 * shK).toFixed(3) + ')';
     ctx.beginPath();
-    ctx.ellipse(cx, fruitCenterY() + px * 0.46, px * 0.40, px * 0.11, 0, 0, Math.PI * 2);
+    ctx.ellipse(cx, fruitCenterY() + px * 0.46, px * 0.40 * shK, px * 0.11 * shK, 0, 0, Math.PI * 2);
     ctx.fill();
     ctx.restore();
 
@@ -2440,6 +2678,11 @@ canvas#gameCanvas {
 
     var jx = danger > 0 ? Math.sin(now * 0.05) * 4 * danger : 0;
     var jr = danger > 0 ? Math.sin(now * 0.043 + 1) * 0.055 * danger : Math.sin(now * 0.0021) * 0.025;
+    if (game.mode === 'versus' && view.pass) {
+      // 날아가는 방향으로 살짝 기울였다가 착지 때 바로 선다
+      var ptilt = clamp((now - view.pass.startAt) / view.pass.dur, 0, 1);
+      jr += (view.pass.toSide === 2 ? 1 : -1) * Math.sin(ptilt * Math.PI) * 0.22;
+    }
     ctx.save();
     ctx.translate(cx + jx, cy);
     ctx.rotate(jr);
@@ -2594,6 +2837,7 @@ canvas#gameCanvas {
       var fs = minDim * (f.big ? 0.12 : 0.082);
       var alpha = k < 0.65 ? 1 : Math.max(0, 1 - (k - 0.65) / 0.35);
       var y = f.y0 - f.t * minDim * 0.12;
+      var fx = (f.x != null) ? f.x : W / 2;
       ctx.save();
       ctx.globalAlpha = alpha;
       ctx.font = '800 ' + Math.round(fs) + 'px ' + FONT_STACK;
@@ -2603,8 +2847,8 @@ canvas#gameCanvas {
       ctx.lineWidth = Math.max(5, fs * 0.24);
       ctx.strokeStyle = 'rgba(255, 255, 255, 0.96)';
       ctx.fillStyle = f.color || '#FF7A00';
-      ctx.strokeText(f.text, W / 2, y);
-      ctx.fillText(f.text, W / 2, y);
+      ctx.strokeText(f.text, fx, y);
+      ctx.fillText(f.text, fx, y);
       ctx.restore();
     }
   }
@@ -2654,6 +2898,12 @@ canvas#gameCanvas {
     if (age < 0 || age > 4) return;
     var minDim = Math.min(W, H);
     var cx = W / 2, cy = H * 0.38;
+    if (game.mode === 'versus') {
+      // 과일이 터진 진영 위쪽에 뜨도록 (화면 밖으로 나가지 않게만 제한)
+      var edge = minDim * 0.40;
+      cx = clamp(view.burstX, Math.min(W / 2, edge), Math.max(W / 2, W - edge));
+      cy = H * 0.40;
+    }
     var sIn = age < 0.24 ? easeOutBack(age / 0.24) : (1 + 0.03 * Math.sin(age * 12));
     ctx.save();
     ctx.translate(cx, cy);
