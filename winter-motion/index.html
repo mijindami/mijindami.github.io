@@ -691,6 +691,131 @@ canvas#gameCanvas {
   .motion-hint.ok { color: #6ee7b7; }
   .motion-hint.warn { color: #fcd34d; }
 }
+
+/* ===== 1인 놀이 / 1:1 대결 모드 선택 ===== */
+.mode-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.mode-btn {
+  min-height: 44px;
+  padding: 0 16px;
+  border-radius: 14px;
+  border: 2px solid var(--border);
+  background: var(--surface-soft);
+  color: var(--ink);
+  font-family: 'Jua', 'Pretendard', sans-serif;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.mode-btn.active[data-pmode="solo"] {
+  background: var(--accent);
+  color: #fff;
+  border-color: var(--accent-dark);
+}
+
+.mode-btn.active[data-pmode="versus"] {
+  background: var(--warm);
+  color: #fff;
+  border-color: #c2410c;
+}
+
+.mode-btn:active { transform: translateY(1px); }
+
+/* 1:1 대결 터치 버튼 (1P 왼쪽 파랑 / 2P 오른쪽 주황) */
+.versus-controls {
+  margin-top: 10px;
+  display: flex;
+  align-items: stretch;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.vs-pad {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 10px;
+  border-radius: 20px;
+  border: 2.5px solid var(--border);
+  background: var(--surface);
+}
+
+.vs-pad.p1 { border-color: #0b74de; background: rgba(11, 116, 222, 0.08); }
+.vs-pad.p2 { border-color: #f97316; background: rgba(249, 115, 22, 0.10); }
+
+.vs-tag {
+  font-family: 'Jua', 'Pretendard', sans-serif;
+  font-size: 15px;
+  font-weight: 700;
+  white-space: nowrap;
+  padding: 0 4px;
+}
+
+.vs-pad.p1 .vs-tag { color: #0b74de; }
+.vs-pad.p2 .vs-tag { color: #c2410c; }
+
+.vs-pad .pad-btn {
+  flex: 1;
+  min-height: 52px;
+  font-size: 18px;
+  border-radius: 14px;
+}
+
+.vs-pad.p1 .pad-btn { border-color: #0b74de; box-shadow: 0 4px 0 #0b74de; color: #0b74de; }
+.vs-pad.p2 .pad-btn { border-color: #f97316; box-shadow: 0 4px 0 #c2410c; color: #c2410c; }
+
+/* 1:1 대결 결과 점수판 */
+.vs-result {
+  display: flex;
+  align-items: stretch;
+  justify-content: center;
+  gap: 10px;
+  margin: 0 0 14px;
+}
+
+.vs-score {
+  flex: 1;
+  border-radius: 18px;
+  padding: 10px 8px;
+  border: 2.5px solid var(--border);
+  background: var(--surface-soft);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+}
+
+.vs-score.p1 { border-color: #0b74de; background: rgba(11, 116, 222, 0.10); }
+.vs-score.p2 { border-color: #f97316; background: rgba(249, 115, 22, 0.12); }
+
+.vs-name {
+  font-size: 14px;
+  font-weight: 800;
+}
+
+.vs-score.p1 .vs-name { color: #0b74de; }
+.vs-score.p2 .vs-name { color: #c2410c; }
+
+.vs-pts {
+  font-family: 'Jua', 'Pretendard', sans-serif;
+  font-size: 34px;
+  line-height: 1.1;
+  color: var(--ink);
+}
+
+.vs-colon {
+  align-self: center;
+  font-family: 'Jua', 'Pretendard', sans-serif;
+  font-size: 26px;
+  color: var(--ink-sub);
+}
 </style>
 </head>
 <body>
@@ -717,6 +842,10 @@ canvas#gameCanvas {
         <button type="button" class="diff-btn" data-diff="easy">5세 (느림)</button>
         <button type="button" class="diff-btn active" data-diff="normal">6세 (보통)</button>
         <button type="button" class="diff-btn" data-diff="hard">7세+ (빠름)</button>
+      </div>
+      <div class="mode-row" role="group" aria-label="놀이 방식">
+        <button type="button" class="mode-btn active" data-pmode="solo">👤 1인 놀이</button>
+        <button type="button" class="mode-btn" data-pmode="versus">⚔️ 1:1 대결</button>
       </div>
     </div>
 
@@ -806,7 +935,7 @@ canvas#gameCanvas {
     </div>
 
     <div class="note-box">
-      💡 <strong>조작 안내</strong>: 이 파일은 브라우저(크롬·사파리)에서 바로 여는 <strong>카메라 모션 버전</strong>이에요. <strong>📷 카메라 켜기</strong>를 누르고 권한 창에서 <strong>허용</strong>을 누르면 몸과 손을 움직여서 놀 수 있어요. 카메라 없이도 손가락으로 <strong>터치·드래그</strong>, 아래 <strong>큰 방향 버튼</strong>, <strong>방향키</strong>, 스키·북극곰 게임에서는 <strong>폰 기울이기</strong>로 즐길 수 있어요.
+      💡 <strong>조작 안내</strong>: 이 파일은 브라우저(크롬·사파리)에서 바로 여는 <strong>카메라 모션 버전</strong>이에요. 홈에서 <strong>👤 1인 놀이</strong> 또는 <strong>⚔️ 1:1 대결</strong>을 고를 수 있어요. 1:1 대결에서는 화면 <strong>왼쪽 절반이 1P(파랑)</strong>, <strong>오른쪽 절반이 2P(주황)</strong>이며, 두 아이가 나란히 서서 각자 카메라 앞 자기 절반에서 움직이면 돼요. <strong>📷 카메라 켜기</strong>를 누르고 권한 창에서 <strong>허용</strong>을 누르면 몸과 손을 움직여서 놀 수 있어요. 카메라 없이도 손가락으로 <strong>터치·드래그</strong>, 아래 <strong>큰 버튼</strong>, 스키·북극곰·1P는 <strong>A/D</strong>, 2P는 <strong>←/→</strong> 키로 즐길 수 있어요.
     </div>
   </section>
 
@@ -848,6 +977,17 @@ canvas#gameCanvas {
           <div class="overlay-emoji" id="ovEmoji">⛷️</div>
           <h3 class="overlay-title" id="ovTitle">신나는 스키 게임</h3>
           <p class="overlay-text" id="ovText">설명</p>
+          <div class="vs-result" id="vsResult" style="display:none;">
+            <div class="vs-score p1">
+              <span class="vs-name">🔵 1P</span>
+              <span class="vs-pts" id="vsP1Score">0</span>
+            </div>
+            <span class="vs-colon">:</span>
+            <div class="vs-score p2">
+              <span class="vs-name">🟠 2P</span>
+              <span class="vs-pts" id="vsP2Score">0</span>
+            </div>
+          </div>
           <div class="mode-switch" id="shovelModeSwitch" style="display:none;">
             <button type="button" class="diff-btn active" data-smode="solo">1인 도전</button>
             <button type="button" class="diff-btn" data-smode="versus">2인 대결</button>
@@ -866,6 +1006,18 @@ canvas#gameCanvas {
       </div>
     </div>
     <div class="control-hint" id="controlHint">화면을 손가락으로 직접 드래그하거나 아래 버튼·방향키로 움직여 보세요!</div>
+    <div class="versus-controls" id="versusControls" style="display:none;">
+      <div class="vs-pad p1">
+        <span class="vs-tag">1P 파랑</span>
+        <button type="button" class="pad-btn" id="btnP1Left">◀</button>
+        <button type="button" class="pad-btn" id="btnP1Right">▶</button>
+      </div>
+      <div class="vs-pad p2">
+        <span class="vs-tag">2P 주황</span>
+        <button type="button" class="pad-btn" id="btnP2Left">◀</button>
+        <button type="button" class="pad-btn" id="btnP2Right">▶</button>
+      </div>
+    </div>
     <div class="motion-hint" id="motionHint">📷 카메라를 켜면 몸을 움직여 놀 수 있어요.</div>
   </section>
 </div>
@@ -1005,7 +1157,7 @@ canvas#gameCanvas {
   // ---------- Global State ----------
   let difficulty = 'normal'; // easy | normal | hard
   let currentGame = null;
-  let shovelMode = 'solo'; // solo | versus
+  let playMode = 'solo'; // solo = 👤 1인 놀이 | versus = ⚔️ 1:1 대결 (1P 왼쪽 파랑 · 2P 오른쪽 주황)
   let running = false;
   let rafId = null;
   let lastTime = 0;
@@ -1013,6 +1165,9 @@ canvas#gameCanvas {
   let tiltX = 0, tiltY = 0;
 
   const DIFF_MULT = { easy: 0.72, normal: 1.0, hard: 1.35 };
+  const P1_COLOR = '#0b74de';        // 1P 파랑
+  const P2_COLOR = '#f97316';        // 2P 주황
+  const P2_COLOR_DARK = '#c2410c';
 
   document.querySelectorAll('.diff-btn[data-diff]').forEach(btn => {
     btn.addEventListener('click', () => {
@@ -1022,13 +1177,34 @@ canvas#gameCanvas {
     });
   });
 
+  // 1인 놀이 / 1:1 대결 모드 전환 (홈 버튼과 제설 대작전 오버레이 스위치를 함께 동기화)
+  function setPlayMode(mode) {
+    playMode = (mode === 'versus') ? 'versus' : 'solo';
+    document.querySelectorAll('.mode-btn[data-pmode]').forEach(b => b.classList.toggle('active', b.dataset.pmode === playMode));
+    document.querySelectorAll('.diff-btn[data-smode]').forEach(b => b.classList.toggle('active', b.dataset.smode === playMode));
+    updateMotionHint();
+    if (currentGame) {
+      running = false;
+      stopBgm();
+      if (rafId) cancelAnimationFrame(rafId);
+      const m = GAME_META[currentGame];
+      document.getElementById('ovEmoji').textContent = m.emoji;
+      document.getElementById('ovTitle').textContent = m.title;
+      document.getElementById('vsResult').style.display = 'none';
+      applyModeUi();
+      initGameState(currentGame);
+      document.getElementById('startBtn').textContent = '게임 시작!';
+      document.getElementById('stageOverlay').classList.remove('hidden');
+      renderFrame(0);
+    }
+  }
+
+  document.querySelectorAll('.mode-btn[data-pmode]').forEach(btn => {
+    btn.addEventListener('click', () => setPlayMode(btn.dataset.pmode));
+  });
+
   document.querySelectorAll('.diff-btn[data-smode]').forEach(btn => {
-    btn.addEventListener('click', () => {
-      document.querySelectorAll('.diff-btn[data-smode]').forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
-      shovelMode = btn.dataset.smode;
-      updateMotionHint();
-    });
+    btn.addEventListener('click', () => setPlayMode(btn.dataset.smode));
   });
 
   // ---------- Camera Motion State (getUserMedia + frame difference) ----------
@@ -1055,6 +1231,8 @@ canvas#gameCanvas {
   let lastGlobalFire = 0;
   let lastShovelMotionSfx = 0;
   const lastZoneFire = [0, 0, 0, 0, 0, 0];
+  const lastZoneFireP1 = [0, 0, 0, 0, 0, 0];
+  const lastZoneFireP2 = [0, 0, 0, 0, 0, 0];
 
   const prevLuma = new Uint8ClampedArray(AW * AH);
   let hasPrevLuma = false;
@@ -1062,6 +1240,8 @@ canvas#gameCanvas {
   const cellPixels = new Float32Array(GCOLS * GROWS);
   const cellAct = new Float32Array(GCOLS * GROWS);
   const zoneAct = new Float32Array(6);  // 눈싸움 과녁용 3열 x 2행 구역
+  const zoneActP1 = new Float32Array(6); // 1:1 대결: 왼쪽 절반(1P)만의 3열 x 2행 구역
+  const zoneActP2 = new Float32Array(6); // 1:1 대결: 오른쪽 절반(2P)만의 3열 x 2행 구역
   const colMap = new Uint8Array(AW);
   const rowMap = new Uint8Array(AH);
   (function buildMotionMaps() {
@@ -1075,7 +1255,10 @@ canvas#gameCanvas {
     }
   })();
 
-  const motion = { x: 0.5, y: 0.5, strength: 0, vx: 0, vy: 0, raw: 0 };
+  function newMotion() { return { x: 0.5, y: 0.5, strength: 0, vx: 0, vy: 0, raw: 0 }; }
+  const motion = newMotion();   // 1인 놀이: 화면 전체 움직임 무게중심
+  const motion1 = newMotion();  // 1:1 대결: 화면 왼쪽 절반(1P)만의 움직임
+  const motion2 = newMotion();  // 1:1 대결: 화면 오른쪽 절반(2P)만의 움직임
   const zoneDotEls = Array.from(document.querySelectorAll('#zoneGrid .zone-dot'));
   const motionMeterFill = document.getElementById('motionMeterFill');
 
@@ -1105,11 +1288,11 @@ canvas#gameCanvas {
   }
 
   function resetMotionState() {
-    motion.x = 0.5; motion.y = 0.5; motion.strength = 0; motion.vx = 0; motion.vy = 0; motion.raw = 0;
-    cellAct.fill(0); zoneAct.fill(0);
+    [motion, motion1, motion2].forEach(function (m) { m.x = 0.5; m.y = 0.5; m.strength = 0; m.vx = 0; m.vy = 0; m.raw = 0; });
+    cellAct.fill(0); zoneAct.fill(0); zoneActP1.fill(0); zoneActP2.fill(0);
     hasPrevLuma = false;
     lastGlobalFire = 0;
-    for (let i = 0; i < lastZoneFire.length; i++) lastZoneFire[i] = 0;
+    for (let i = 0; i < lastZoneFire.length; i++) { lastZoneFire[i] = 0; lastZoneFireP1[i] = 0; lastZoneFireP2[i] = 0; }
     zoneDotEls.forEach(function (d) { d.classList.remove('warm', 'hot'); });
     if (motionMeterFill) motionMeterFill.style.width = '0%';
   }
@@ -1191,14 +1374,17 @@ canvas#gameCanvas {
   }
 
   function motionHintForGame() {
+    if (playMode === 'versus') {
+      if (currentGame === 'ski') return '왼쪽 절반(파랑 1P)과 오른쪽 절반(주황 2P)에서 각자 몸을 좌우·위아래로 움직이면 자기 스키어가 따라 움직여요!';
+      if (currentGame === 'bear') return '왼쪽 절반(파랑 목도리 1P)과 오른쪽 절반(주황 목도리 2P)에서 각자 몸을 좌우로 움직이면 자기 북극곰이 따라 움직여요!';
+      if (currentGame === 'snowball') return '각자 자기 절반의 과녁 쪽에서 손을 흔들면 내 쪽 눈덩이가 날아가요!';
+      if (currentGame === 'shovel') return '왼쪽 절반(파랑 1P)과 오른쪽 절반(주황 2P)에서 각자 손을 흔들어 자기 절반의 눈을 치워요!';
+      return '';
+    }
     if (currentGame === 'ski') return '몸과 손을 왼쪽·오른쪽·위·아래로 움직이면 스키어가 따라 움직여요!';
     if (currentGame === 'bear') return '몸과 손을 왼쪽·오른쪽으로 움직이면 북극곰이 따라 움직여요!';
     if (currentGame === 'snowball') return '과녁 쪽(왼쪽/가운데/오른쪽 · 위/아래)에서 손을 흔들면 눈덩이가 날아가요!';
-    if (currentGame === 'shovel') {
-      return shovelMode === 'versus'
-        ? '왼쪽 절반(파랑팀 1P)과 오른쪽 절반(빨강팀 2P)에서 각자 손을 흔들어 눈을 치워요!'
-        : '손을 흔드는 곳의 눈이 치워져요! 많이 움직일수록 더 빨리 치워져요!';
-    }
+    if (currentGame === 'shovel') return '손을 흔드는 곳의 눈이 치워져요! 많이 움직일수록 더 빨리 치워져요!';
     return '';
   }
 
@@ -1289,6 +1475,8 @@ canvas#gameCanvas {
 
     hitScratch.fill(0);
     let changed = 0, sumW = 0, sumX = 0, sumY = 0;
+    let ch1 = 0, w1 = 0, x1 = 0, y1 = 0;
+    let ch2 = 0, w2 = 0, x2 = 0, y2 = 0;
 
     for (let y = 0; y < AH; y++) {
       const rowOff = y * AW;
@@ -1302,10 +1490,12 @@ canvas#gameCanvas {
           if (d > PIXEL_DIFF) {
             const mcol = colMap[x];
             hitScratch[grow * GCOLS + mcol] += 1;
+            const sx = AW - 0.5 - x;          // 좌우 반전된 화면 x 좌표
+            const sy = y + 0.5;
             changed++;
-            sumW += d;
-            sumX += (AW - 0.5 - x) * d;   // 좌우 반전된 x 좌표
-            sumY += (y + 0.5) * d;
+            sumW += d; sumX += sx * d; sumY += sy * d;
+            if (sx < AW / 2) { ch1++; w1 += d; x1 += sx * d; y1 += sy * d; }   // 화면 왼쪽 절반 = 1P
+            else { ch2++; w2 += d; x2 += sx * d; y2 += sy * d; }               // 화면 오른쪽 절반 = 2P
           }
         }
         prevLuma[i] = luma;
@@ -1324,36 +1514,58 @@ canvas#gameCanvas {
     }
 
     // 3열 x 2행 구역 (위 = 카메라 위 1/3, 아래 = 아래 2/3)
+    // 1:1 대결용으로 왼쪽 절반(1P: 6열 중 0~2열)과 오른쪽 절반(2P: 3~5열) 각각의 3열 x 2행 구역도 계산
     for (let zr = 0; zr < 2; zr++) {
       const r0 = zr === 0 ? 0 : 1, r1 = zr === 0 ? 0 : 2;
       for (let zc = 0; zc < 3; zc++) {
-        let s = 0, n = 0;
+        let s = 0, n = 0, s1 = 0, n1 = 0, s2 = 0, n2 = 0;
         for (let r = r0; r <= r1; r++) {
-          s += cellAct[r * GCOLS + zc * 2] + cellAct[r * GCOLS + zc * 2 + 1];
-          n += 2;
+          s += cellAct[r * GCOLS + zc * 2] + cellAct[r * GCOLS + zc * 2 + 1]; n += 2;
+          s1 += cellAct[r * GCOLS + zc]; n1++;
+          s2 += cellAct[r * GCOLS + 3 + zc]; n2++;
         }
         zoneAct[zr * 3 + zc] = s / n;
+        zoneActP1[zr * 3 + zc] = s1 / n1;
+        zoneActP2[zr * 3 + zc] = s2 / n2;
       }
     }
 
-    // 움직임 무게중심(좌우 반전 좌표) -> 좌/중/우·위/아래 조종
-    if (changed >= 8 && sumW > 0) {
-      motion.x += ((sumX / sumW) / AW - motion.x) * 0.4;
-      motion.y += ((sumY / sumW) / AH - motion.y) * 0.4;
-    }
-    const floor = Math.max(0.006, trig * 0.30);
-    const targetStrength = totalRatio > floor ? Math.min(1.25, totalRatio / trig) : 0;
-    const smooth = 1 - Math.exp(-dt / 0.16);
-    motion.strength += (targetStrength - motion.strength) * smooth;
-    if (motion.strength < 0.02) motion.strength = 0;
-    motion.raw = totalRatio;
-    const gate = Math.min(1, motion.strength * 1.15);
-    motion.vx = axisValue(motion.x, 0.12, 0.25) * gate;
-    motion.vy = axisValue(motion.y, 0.14, 0.24) * gate;
+    // 전체 움직임 무게중심(좌우 반전 좌표) -> 1인 놀이 조종
+    updateMotionVector(motion, totalRatio,
+      (sumX / sumW) / AW, (sumY / sumW) / AH,
+      changed >= 8 && sumW > 0, dt, trig);
+
+    // 1:1 대결: 화면 왼쪽 절반(1P) / 오른쪽 절반(2P) 각각의 움직임.
+    // 무게중심은 자기 절반 안의 로컬 좌표(0=왼쪽 끝, 1=오른쪽 끝)로, 민감도 기준은 1인 놀이와 동일하게 자기 절반 넓이로 정규화.
+    const halfArea = (AW * AH) / 2;
+    const has1 = ch1 >= 4 && w1 > 0, has2 = ch2 >= 4 && w2 > 0;
+    const cx1 = has1 ? Math.max(0, Math.min(1, ((x1 / w1) / AW) * 2)) : 0.5;
+    const cx2 = has2 ? Math.max(0, Math.min(1, (((x2 / w2) / AW) - 0.5) * 2)) : 0.5;
+    updateMotionVector(motion1, ch1 / halfArea, cx1, has1 ? (y1 / w1) / AH : 0.5, has1, dt, trig);
+    updateMotionVector(motion2, ch2 / halfArea, cx2, has2 ? (y2 / w2) / AH : 0.5, has2, dt, trig);
 
     updateMotionMeterUI(trig);
 
-    if (running && currentGame === 'snowball') handleSnowballMotion(now);
+    if (running && currentGame === 'snowball') {
+      if (playMode === 'versus') handleSnowballMotionVersus(now);
+      else handleSnowballMotion(now);
+    }
+  }
+
+  function updateMotionVector(m, ratio, cx, cy, hasCentroid, dt, trig) {
+    if (hasCentroid) {
+      m.x += (cx - m.x) * 0.4;
+      m.y += (cy - m.y) * 0.4;
+    }
+    const floor = Math.max(0.006, trig * 0.30);
+    const targetStrength = ratio > floor ? Math.min(1.25, ratio / trig) : 0;
+    const smooth = 1 - Math.exp(-dt / 0.16);
+    m.strength += (targetStrength - m.strength) * smooth;
+    if (m.strength < 0.02) m.strength = 0;
+    m.raw = ratio;
+    const gate = Math.min(1, m.strength * 1.15);
+    m.vx = axisValue(m.x, 0.12, 0.25) * gate;
+    m.vy = axisValue(m.y, 0.14, 0.24) * gate;
   }
 
   function axisValue(v, dead, span) {
@@ -1403,6 +1615,39 @@ canvas#gameCanvas {
     throwSnowball(best.x + best.vx * 0.12, best.y);
   }
 
+  // ② 눈싸움 1:1 대결: 각자 자기 절반(1P 왼쪽 / 2P 오른쪽)의 구역 움직임으로 자기 쪽 과녁에 눈덩이 발사
+  function handleSnowballMotionVersus(now) {
+    if (!gState || !gState.p1 || !gState.p2) return;
+    const trig = SENS_TRIGGER[camSensitivity];
+    for (let side = 1; side <= 2; side++) {
+      const pl = side === 1 ? gState.p1 : gState.p2;
+      if (!pl.targets || pl.targets.length === 0) continue;
+      if (now - (pl.lastFire || 0) < 340) continue;
+      const zones = side === 1 ? zoneActP1 : zoneActP2;
+      const fires = side === 1 ? lastZoneFireP1 : lastZoneFireP2;
+      let bestZ = -1, bestA = 0;
+      for (let z = 0; z < 6; z++) {
+        const a = zones[z];
+        if (a >= trig && a > bestA && now - fires[z] > 420) { bestA = a; bestZ = z; }
+      }
+      if (bestZ < 0) continue;
+      const zc = bestZ % 3, zr = Math.floor(bestZ / 3);
+      const half = W / 2;
+      const zx = (side === 1 ? 0 : half) + ((zc + 0.5) / 3) * half;
+      const zy = zr === 0 ? H * 0.22 : H * 0.58;
+      let best = null, bestD = Infinity;
+      for (let i = 0; i < pl.targets.length; i++) {
+        const t = pl.targets[i];
+        const d = Math.hypot((t.x - zx) / half, ((t.y - zy) / H) * 1.25);
+        if (d < bestD) { bestD = d; best = t; }
+      }
+      if (!best || bestD > 0.65) continue;   // 그 방향에 내 쪽 과녁이 없으면 발사하지 않음
+      pl.lastFire = now;
+      fires[bestZ] = now;
+      throwSnowballFor(side, best.x + best.vx * 0.12, best.y);
+    }
+  }
+
   // ③ 제설 대작전: 움직임이 감지된 카메라 칸에 대응하는 화면 구역의 눈을 치운다
   function updateShovelMotion(dt) {
     if (!gState || !gState.cells) return;
@@ -1419,8 +1664,8 @@ canvas#gameCanvas {
       const power = Math.min(1.6, act / trig);
       const radius = baseR * (0.95 + 0.45 * power);
       const amount = 0.6 * power * dt;
-      if (shovelMode === 'versus') {
-        // 1P(파랑) = 좌우 반전된 카메라 왼쪽 절반, 2P(빨강) = 오른쪽 절반
+      if (playMode === 'versus') {
+        // 1P(파랑) = 좌우 반전된 카메라 왼쪽 절반, 2P(주황) = 오른쪽 절반
         const side = nx < 0.5 ? 1 : 2;
         const px = side === 1 ? Math.min(W / 2 - 2, nx * W) : Math.max(W / 2 + 2, nx * W);
         if (clearSnowArea(px, ny * H, radius, amount, side)) any = true;
@@ -1455,15 +1700,17 @@ canvas#gameCanvas {
 
   // ---------- Input ----------
   const keys = {};
+  function normKey(k) { return (k || '').toLowerCase(); }
   window.addEventListener('keydown', e => {
-    if (['ArrowLeft','ArrowRight','ArrowUp','ArrowDown'].includes(e.key)) {
-      keys[e.key] = true;
+    const k = normKey(e.key);
+    if (['arrowleft','arrowright','arrowup','arrowdown','a','d','w','s'].includes(k)) {
+      keys[k] = true;
       if (running) e.preventDefault();
     }
   });
-  window.addEventListener('keyup', e => { keys[e.key] = false; });
+  window.addEventListener('keyup', e => { keys[normKey(e.key)] = false; });
 
-  const holdState = { left: false, right: false, up: false, down: false };
+  const holdState = { left: false, right: false, up: false, down: false, p1left: false, p1right: false, p2left: false, p2right: false };
   function bindHold(id, dir) {
     const el = document.getElementById(id);
     const on = (e) => { e.preventDefault(); holdState[dir] = true; };
@@ -1477,6 +1724,10 @@ canvas#gameCanvas {
   bindHold('btnRight', 'right');
   bindHold('btnUp', 'up');
   bindHold('btnDown', 'down');
+  bindHold('btnP1Left', 'p1left');
+  bindHold('btnP1Right', 'p1right');
+  bindHold('btnP2Left', 'p2left');
+  bindHold('btnP2Right', 'p2right');
 
   // Tilt
   const tiltBtn = document.getElementById('tiltBtn');
@@ -1514,30 +1765,42 @@ canvas#gameCanvas {
     ski: {
       emoji: '⛷️', title: '1. 신나는 스키 게임',
       desc: '상하좌우로 움직여 나무·눈사람·바위를 피하고 반짝이는 별을 모아 보세요!',
+      descVersus: '⚔️ 1:1 대결: 왼쪽(1P 파랑)·오른쪽(2P 주황) 두 슬로프에서 각자 별을 모아 제한 시간 동안 더 높은 점수를 얻은 쪽이 승리!',
       hud: ['점수', '남은 시간', '모은 별'],
+      hudVersus: ['🔵 1P 점수', '남은 시간', '🟠 2P 점수'],
       controls: 'dpad4', tilt: true,
-      hint: '화면을 드래그하거나 방향 버튼·방향키·폰 기울기로 스키어를 움직여요!'
+      hint: '화면을 드래그하거나 방향 버튼·방향키·폰 기울기로 스키어를 움직여요!',
+      hintVersus: '1P: A/D(W/S) · 왼쪽 절반 드래그/버튼 · 카메라 왼쪽 절반 | 2P: ←/→(↑/↓) · 오른쪽 절반 드래그/버튼 · 카메라 오른쪽 절반!'
     },
     snowball: {
       emoji: '🎯', title: '2. 눈싸움 과녁 맞히기',
       desc: '과녁이나 얼음 속 동물 친구를 터치해 눈덩이를 던져 맞히고 구출해 주세요!',
+      descVersus: '⚔️ 1:1 대결: 왼쪽(1P)·오른쪽(2P) 자기 진영에 뜨는 과녁을 터치하거나 손을 흔들어 맞히고, 제한 시간 동안 더 많이 맞힌 쪽이 승리!',
       hud: ['점수', '남은 시간', '구출·단계'],
+      hudVersus: ['🔵 1P 점수', '남은 시간', '🟠 2P 점수'],
       controls: 'none', tilt: false,
-      hint: '화면의 과녁과 얼음 상자를 직접 터치(클릭)하면 눈덩이가 날아가요!'
+      hint: '화면의 과녁과 얼음 상자를 직접 터치(클릭)하면 눈덩이가 날아가요!',
+      hintVersus: '왼쪽 절반(1P)·오른쪽 절반(2P)에서 각자 자기 쪽 과녁을 터치하거나 손을 흔들어 눈덩이를 던져요!'
     },
     shovel: {
       emoji: '❄️', title: '3. 제설 대작전',
       desc: '화면에 소복이 쌓인 눈을 손가락으로 쓱쓱 문질러 치워요! 2인 대결도 가능해요.',
+      descVersus: '⚔️ 1:1 대결: 왼쪽(1P 파랑)·오른쪽(2P 주황) 절반의 눈을 각자 치워, 더 많이 치운 쪽이 승리!',
       hud: ['치운 눈', '남은 시간', '모드'],
+      hudVersus: ['🔵 1P 치운 눈', '남은 시간', '🟠 2P 치운 눈'],
       controls: 'none', tilt: false,
-      hint: '화면 위 눈덩이를 손가락(마우스)으로 쓱쓱 문지르거나 톡톡 눌러 치워 보세요!'
+      hint: '화면 위 눈덩이를 손가락(마우스)으로 쓱쓱 문지르거나 톡톡 눌러 치워 보세요!',
+      hintVersus: '왼쪽 절반은 1P(파랑), 오른쪽 절반은 2P(주황)! 각자 자기 절반의 눈을 문질러 치워요!'
     },
     bear: {
       emoji: '🐻‍❄️', title: '4. 북극곰의 물고기 받기',
       desc: '좌우로 움직여 맛있는 물고기를 받고 떨어지는 얼음 조각은 피해요!',
+      descVersus: '⚔️ 1:1 대결: 왼쪽(1P 파랑 목도리)·오른쪽(2P 주황 목도리) 북극곰이 각자 자기 쪽 물고기를 받아 더 많이 모은 쪽이 승리!',
       hud: ['점수', '남은 시간', '콤보'],
+      hudVersus: ['🔵 1P 점수', '남은 시간', '🟠 2P 점수'],
       controls: 'dpad2', tilt: true,
-      hint: '화면을 좌우로 드래그하거나 버튼·방향키·폰 기울기로 북극곰을 움직여요!'
+      hint: '화면을 좌우로 드래그하거나 버튼·방향키·폰 기울기로 북극곰을 움직여요!',
+      hintVersus: '1P: A/D · 왼쪽 절반 드래그/버튼 · 카메라 왼쪽 절반 | 2P: ←/→ · 오른쪽 절반 드래그/버튼 · 카메라 오른쪽 절반!'
     }
   };
 
@@ -1545,6 +1808,43 @@ canvas#gameCanvas {
     document.getElementById('hud1Val').textContent = v1;
     document.getElementById('hud2Val').textContent = v2;
     document.getElementById('hud3Val').textContent = v3;
+  }
+
+  function applyModeUi() {
+    const m = GAME_META[currentGame];
+    if (!m) return;
+    const vs = playMode === 'versus';
+    const labels = vs ? m.hudVersus : m.hud;
+    document.getElementById('hud1Label').textContent = labels[0];
+    document.getElementById('hud2Label').textContent = labels[1];
+    document.getElementById('hud3Label').textContent = labels[2];
+    document.getElementById('controlHint').textContent = vs ? m.hintVersus : m.hint;
+    document.getElementById('ovText').textContent = vs ? m.descVersus : m.desc;
+    tiltBtn.style.display = (m.tilt && !vs) ? 'inline-flex' : 'none';
+
+    const tc = document.getElementById('touchControls');
+    const vc = document.getElementById('versusControls');
+    const up = document.getElementById('btnUp');
+    const dn = document.getElementById('btnDown');
+    if (vs) {
+      tc.style.display = 'none';
+      vc.style.display = (m.controls === 'dpad4' || m.controls === 'dpad2') ? 'flex' : 'none';
+    } else {
+      vc.style.display = 'none';
+      if (m.controls === 'none') {
+        tc.style.display = 'none';
+      } else if (m.controls === 'dpad2') {
+        tc.style.display = 'flex';
+        up.style.display = 'none';
+        dn.style.display = 'none';
+      } else {
+        tc.style.display = 'flex';
+        up.style.display = 'flex';
+        dn.style.display = 'flex';
+      }
+    }
+    document.getElementById('shovelModeSwitch').style.display = (currentGame === 'shovel') ? 'flex' : 'none';
+    document.querySelectorAll('.diff-btn[data-smode]').forEach(b => b.classList.toggle('active', b.dataset.smode === playMode));
   }
 
   function showGame(gameId) {
@@ -1557,33 +1857,12 @@ canvas#gameCanvas {
     document.getElementById('homeScreen').classList.add('hidden');
     document.getElementById('stageScreen').classList.add('active');
     document.getElementById('stageTitle').textContent = m.title;
-    document.getElementById('hud1Label').textContent = m.hud[0];
-    document.getElementById('hud2Label').textContent = m.hud[1];
-    document.getElementById('hud3Label').textContent = m.hud[2];
-    document.getElementById('controlHint').textContent = m.hint;
-    updateMotionHint();
-    tiltBtn.style.display = m.tilt ? 'inline-flex' : 'none';
-
-    const tc = document.getElementById('touchControls');
-    const up = document.getElementById('btnUp');
-    const dn = document.getElementById('btnDown');
-    if (m.controls === 'none') {
-      tc.style.display = 'none';
-    } else if (m.controls === 'dpad2') {
-      tc.style.display = 'flex';
-      up.style.display = 'none';
-      dn.style.display = 'none';
-    } else {
-      tc.style.display = 'flex';
-      up.style.display = 'flex';
-      dn.style.display = 'flex';
-    }
-
     document.getElementById('ovEmoji').textContent = m.emoji;
     document.getElementById('ovTitle').textContent = m.title;
-    document.getElementById('ovText').textContent = m.desc;
-    document.getElementById('shovelModeSwitch').style.display = (gameId === 'shovel') ? 'flex' : 'none';
+    document.getElementById('vsResult').style.display = 'none';
     document.getElementById('startBtn').textContent = '게임 시작!';
+    applyModeUi();
+    updateMotionHint();
     document.getElementById('stageOverlay').classList.remove('hidden');
 
     resizeCanvas();
@@ -1593,22 +1872,43 @@ canvas#gameCanvas {
 
   function initGameState(id) {
     const mult = DIFF_MULT[difficulty];
+    const half = W / 2;
     if (id === 'ski') {
-      gState = {
-        time: 35, score: 0, stars: 0,
-        px: W / 2, py: H * 0.72, invuln: 0,
-        items: [], spawnT: 0, speed: 190 * mult,
-        snowflakes: Array.from({ length: 28 }, () => ({ x: Math.random() * W, y: Math.random() * H, r: 2 + Math.random() * 3, s: 30 + Math.random() * 50 }))
-      };
-      setHud('0', '35초', '0개');
+      if (playMode === 'versus') {
+        const mkSki = (x) => ({ x, y: H * 0.72, score: 0, stars: 0, invuln: 0, items: [], spawnT: 0 });
+        gState = {
+          time: 35, versus: true,
+          p1: mkSki(half * 0.5), p2: mkSki(half + half * 0.5),
+          speed: 190 * mult,
+          snowflakes: Array.from({ length: 28 }, () => ({ x: Math.random() * W, y: Math.random() * H, r: 2 + Math.random() * 3, s: 30 + Math.random() * 50 }))
+        };
+        setHud('0', '35초', '0');
+      } else {
+        gState = {
+          time: 35, score: 0, stars: 0,
+          px: W / 2, py: H * 0.72, invuln: 0,
+          items: [], spawnT: 0, speed: 190 * mult,
+          snowflakes: Array.from({ length: 28 }, () => ({ x: Math.random() * W, y: Math.random() * H, r: 2 + Math.random() * 3, s: 30 + Math.random() * 50 }))
+        };
+        setHud('0', '35초', '0개');
+      }
     } else if (id === 'snowball') {
-      gState = {
-        time: 35, score: 0, rescued: 0, stage: 1,
-        targets: [], balls: [], pops: [],
-        animals: ['🐰', '🐧', '🦊', '🐻‍❄️']
-      };
-      spawnSnowballWave(1);
-      setHud('0', '35초', '1단계');
+      if (playMode === 'versus') {
+        const animals = ['🐰', '🐧', '🦊', '🐻‍❄️'];
+        const mkSb = () => ({ score: 0, rescued: 0, stage: 1, targets: [], balls: [], pops: [], animals: animals.slice(), lastFire: 0 });
+        gState = { time: 35, versus: true, p1: mkSb(), p2: mkSb() };
+        spawnSnowballWaveFor(1, 1);
+        spawnSnowballWaveFor(2, 1);
+        setHud('0', '35초', '0');
+      } else {
+        gState = {
+          time: 35, score: 0, rescued: 0, stage: 1,
+          targets: [], balls: [], pops: [],
+          animals: ['🐰', '🐧', '🦊', '🐻‍❄️']
+        };
+        spawnSnowballWave(1);
+        setHud('0', '35초', '1단계');
+      }
     } else if (id === 'shovel') {
       const cols = 10, rows = 8;
       const cells = [];
@@ -1622,15 +1922,21 @@ canvas#gameCanvas {
         clearedP1: 0, clearedP2: 0,
         hiddenIcons: ['⛄', '🎄', '🎁', '🦌', '⭐', '🧣']
       };
-      setHud('0%', '25초', shovelMode === 'versus' ? '2인 대결' : '1인 도전');
+      setHud('0%', '25초', playMode === 'versus' ? '0%' : '1인 도전');
     } else if (id === 'bear') {
-      gState = {
-        time: 35, score: 0, combo: 0,
-        bx: W / 2, bw: 76, items: [], spawnT: 0,
-        speed: 170 * mult,
-        pops: []
-      };
-      setHud('0', '35초', '0콤보');
+      if (playMode === 'versus') {
+        const mkBear = (bx) => ({ bx, bw: 76, score: 0, combo: 0, items: [], spawnT: 0, pops: [] });
+        gState = { time: 35, versus: true, p1: mkBear(half * 0.5), p2: mkBear(half + half * 0.5), speed: 170 * mult };
+        setHud('0', '35초', '0');
+      } else {
+        gState = {
+          time: 35, score: 0, combo: 0,
+          bx: W / 2, bw: 76, items: [], spawnT: 0,
+          speed: 170 * mult,
+          pops: []
+        };
+        setHud('0', '35초', '0콤보');
+      }
     }
   }
 
@@ -1646,6 +1952,31 @@ canvas#gameCanvas {
         y: 85 + (i % 2) * 85,
         r: stage === 3 ? 30 : 34,
         vx: stage === 1 ? 0 : (i % 2 === 0 ? 1 : -1) * (55 + stage * 30) * mult,
+        hp: isIce ? 2 : 1,
+        maxHp: isIce ? 2 : 1,
+        isIce,
+        animal
+      });
+    }
+  }
+
+  // 1:1 눈싸움: side(1 = 1P 왼쪽 절반 / 2 = 2P 오른쪽 절반) 진영 안에만 과녁을 만든다
+  function spawnSnowballWaveFor(side, stage) {
+    const mult = DIFF_MULT[difficulty];
+    const pl = side === 1 ? gState.p1 : gState.p2;
+    const half = W / 2;
+    const x0 = side === 1 ? 0 : half;
+    pl.targets = [];
+    const count = stage === 1 ? 2 : 3;
+    for (let i = 0; i < count; i++) {
+      const isIce = (i % 2 === 0);
+      const animal = pl.animals[(stage + i) % pl.animals.length];
+      const r = stage === 3 ? 26 : 30;
+      pl.targets.push({
+        x: x0 + (half / count) * (i + 0.5),
+        y: 85 + (i % 2) * 85,
+        r,
+        vx: stage === 1 ? 0 : (i % 2 === 0 ? 1 : -1) * (38 + stage * 22) * mult,
         hp: isIce ? 2 : 1,
         maxHp: isIce ? 2 : 1,
         isIce,
@@ -1681,13 +2012,42 @@ canvas#gameCanvas {
     document.getElementById('ovEmoji').textContent = '🎉';
     document.getElementById('ovTitle').textContent = title;
     document.getElementById('ovText').textContent = `${text} (별 ⭐ +${earnedStars}개!)`;
+    document.getElementById('vsResult').style.display = 'none';
+    document.getElementById('shovelModeSwitch').style.display = (currentGame === 'shovel') ? 'flex' : 'none';
+    document.getElementById('startBtn').textContent = '한 번 더 하기!';
+    document.getElementById('stageOverlay').classList.remove('hidden');
+  }
+
+  // 1:1 대결 종료: 🏆 1P 승리! / 🏆 2P 승리! / 🤝 무승부! 와 양쪽 점수를 크게 보여 준다
+  function finishVersusGame(s1, s2, unit, opts) {
+    opts = opts || {};
+    running = false;
+    stopBgm();
+    playSfx('win');
+    const a = Math.round(s1), b = Math.round(s2);
+    const title = a > b ? '🏆 1P 승리!' : (b > a ? '🏆 2P 승리!' : '🤝 무승부!');
+    const earned = Math.max(1, Math.min(5, opts.stars != null ? opts.stars : (a === b ? 2 : 3)));
+    if (opts.bestKey) {
+      const prev = getNum(opts.bestKey);
+      const v = Math.max(a, b);
+      if (v > prev) setNum(opts.bestKey, v);
+    }
+    if (earned > 0) setNum(KEYS.stars, getNum(KEYS.stars) + earned);
+    refreshHomeStats();
+
+    document.getElementById('ovEmoji').textContent = (a === b) ? '🤝' : '🏆';
+    document.getElementById('ovTitle').textContent = title;
+    document.getElementById('ovText').textContent = `${opts.note || '두 친구 모두 멋지게 겨루었어요!'} (별 ⭐ +${earned}개!)`;
+    document.getElementById('vsP1Score').textContent = `${a}${unit}`;
+    document.getElementById('vsP2Score').textContent = `${b}${unit}`;
+    document.getElementById('vsResult').style.display = 'flex';
     document.getElementById('shovelModeSwitch').style.display = (currentGame === 'shovel') ? 'flex' : 'none';
     document.getElementById('startBtn').textContent = '한 번 더 하기!';
     document.getElementById('stageOverlay').classList.remove('hidden');
   }
 
   // ---------- Pointer Interaction on Canvas ----------
-  let dragging = false;
+  const activePointers = new Map();
   function canvasPos(e) {
     const rect = canvas.getBoundingClientRect();
     return {
@@ -1696,38 +2056,67 @@ canvas#gameCanvas {
     };
   }
 
+  function pointerIdOf(e) {
+    return (e && e.pointerId !== undefined && e.pointerId !== null) ? e.pointerId : 1;
+  }
+
+  function handleCanvasPointer(p, side, isDown) {
+    const half = W / 2;
+    if (currentGame === 'ski') {
+      if (playMode === 'versus') {
+        const pl = side === 1 ? gState.p1 : gState.p2;
+        const minX = side === 1 ? 28 : half + 28;
+        const maxX = side === 1 ? half - 28 : W - 28;
+        const tx = Math.max(minX, Math.min(maxX, p.x));
+        const ty = Math.max(50, Math.min(H - 36, p.y));
+        if (isDown) { pl.x += (tx - pl.x) * 0.45; pl.y += (ty - pl.y) * 0.45; }
+        else { pl.x = tx; pl.y = ty; }
+      } else if (isDown) {
+        gState.px += (p.x - gState.px) * 0.45;
+        gState.py += (p.y - gState.py) * 0.45;
+      } else {
+        gState.px = Math.max(28, Math.min(W - 28, p.x));
+        gState.py = Math.max(50, Math.min(H - 36, p.y));
+      }
+    } else if (currentGame === 'bear') {
+      if (playMode === 'versus') {
+        const pl = side === 1 ? gState.p1 : gState.p2;
+        const minX = side === 1 ? 40 : half + 40;
+        const maxX = side === 1 ? half - 40 : W - 40;
+        pl.bx = Math.max(minX, Math.min(maxX, p.x));
+      } else {
+        gState.bx = Math.max(40, Math.min(W - 40, p.x));
+      }
+    } else if (currentGame === 'snowball') {
+      if (isDown) {
+        if (playMode === 'versus') throwSnowballFor(side, p.x, p.y);
+        else throwSnowball(p.x, p.y);
+      }
+    } else if (currentGame === 'shovel') {
+      clearSnowAt(p.x, p.y);
+    }
+  }
+
   canvas.addEventListener('pointerdown', (e) => {
     if (!running) return;
     ensureAudio();
-    dragging = true;
     const p = canvasPos(e);
-    if (currentGame === 'ski') {
-      gState.px += (p.x - gState.px) * 0.45;
-      gState.py += (p.y - gState.py) * 0.45;
-    } else if (currentGame === 'bear') {
-      gState.bx = Math.max(40, Math.min(W - 40, p.x));
-    } else if (currentGame === 'snowball') {
-      throwSnowball(p.x, p.y);
-    } else if (currentGame === 'shovel') {
-      clearSnowAt(p.x, p.y);
-    }
+    const side = p.x < W / 2 ? 1 : 2;
+    activePointers.set(pointerIdOf(e), side);
+    handleCanvasPointer(p, side, true);
   });
 
   canvas.addEventListener('pointermove', (e) => {
-    if (!running || !dragging) return;
+    if (!running) return;
+    const id = pointerIdOf(e);
+    if (!activePointers.has(id)) return;
     const p = canvasPos(e);
-    if (currentGame === 'ski') {
-      gState.px = Math.max(28, Math.min(W - 28, p.x));
-      gState.py = Math.max(50, Math.min(H - 36, p.y));
-    } else if (currentGame === 'bear') {
-      gState.bx = Math.max(40, Math.min(W - 40, p.x));
-    } else if (currentGame === 'shovel') {
-      clearSnowAt(p.x, p.y);
-    }
+    handleCanvasPointer(p, activePointers.get(id), false);
   });
 
-  window.addEventListener('pointerup', () => { dragging = false; });
-  window.addEventListener('pointercancel', () => { dragging = false; });
+  function endCanvasPointer(e) { activePointers.delete(pointerIdOf(e)); }
+  window.addEventListener('pointerup', endCanvasPointer);
+  window.addEventListener('pointercancel', endCanvasPointer);
 
   function throwSnowball(tx, ty) {
     playSfx('throw');
@@ -1738,7 +2127,22 @@ canvas#gameCanvas {
     });
   }
 
-  // side: 0 = 전체, 1 = 파랑팀(왼쪽 절반), 2 = 빨강팀(오른쪽 절반)
+  // 1:1 눈싸움: side(1 = 1P 왼쪽 / 2 = 2P 오른쪽) 자기 진영의 발사대에서 눈덩이를 던진다
+  function throwSnowballFor(side, tx, ty) {
+    playSfx('throw');
+    const pl = side === 1 ? gState.p1 : gState.p2;
+    const half = W / 2;
+    const fromX = side === 1 ? half * 0.5 : half + half * 0.5;
+    const halfStart = side === 1 ? 0 : half;
+    pl.balls.push({
+      x: fromX, y: H - 24,
+      tx: Math.max(halfStart + 8, Math.min(halfStart + half - 8, tx)),
+      ty,
+      t: 0
+    });
+  }
+
+  // side: 0 = 전체, 1 = 1P(왼쪽 절반, 파랑), 2 = 2P(오른쪽 절반, 주황)
   function clearSnowArea(px, py, radius, amount, side) {
     const cw = W / gState.cols;
     const ch = H / gState.rows;
@@ -1761,7 +2165,8 @@ canvas#gameCanvas {
   function clearSnowAt(px, py) {
     const cw = W / gState.cols;
     const ch = H / gState.rows;
-    const changed = clearSnowArea(px, py, Math.max(cw, ch) * 0.95, 0.55, 0);
+    const side = playMode === 'versus' ? (px < W / 2 ? 1 : 2) : 0;
+    const changed = clearSnowArea(px, py, Math.max(cw, ch) * 0.95, 0.55, side);
     if (changed) playTone(520 + Math.random() * 140, 0.04, 'sine', 0.04);
   }
 
@@ -1776,116 +2181,312 @@ canvas#gameCanvas {
     }
   }
 
+  function clamp(v, lo, hi) { return v < lo ? lo : (v > hi ? hi : v); }
+
+  function versusNote(s1, s2, unit) {
+    if (s1 === s2) return `1P ${s1}${unit} · 2P ${s2}${unit}으로 팽팽하게 비겼어요!`;
+    return s1 > s2 ? `1P가 ${s1}${unit}, 2P가 ${s2}${unit}이에요!` : `2P가 ${s2}${unit}, 1P가 ${s1}${unit}이에요!`;
+  }
+
+  // ① 스키 1:1: 각자 자기 절반 슬로프에서 별(+30)을 모으고 장애물에 부딪히면 -20
+  function updateSkiPlayer(pl, side, vx, vy, dt, mult) {
+    const half = W / 2;
+    const minX = side === 1 ? 28 : half + 28;
+    const maxX = side === 1 ? half - 28 : W - 28;
+    pl.x = clamp(pl.x + vx * 290 * dt, minX, maxX);
+    pl.y = clamp(pl.y + vy * 240 * dt, 50, H - 36);
+    if (pl.invuln > 0) pl.invuln -= dt;
+
+    pl.score += dt * 10;
+    pl.spawnT -= dt;
+    if (pl.spawnT <= 0) {
+      pl.spawnT = (0.68 / mult);
+      const r = Math.random();
+      const kind = r < 0.34 ? 'star' : (r < 0.68 ? 'tree' : 'snowman');
+      const xLo = side === 1 ? 34 : half + 34;
+      const xHi = side === 1 ? half - 34 : W - 34;
+      pl.items.push({
+        x: xLo + Math.random() * (xHi - xLo),
+        y: -30,
+        kind,
+        r: kind === 'star' ? 20 : 24
+      });
+    }
+
+    for (let i = pl.items.length - 1; i >= 0; i--) {
+      const it = pl.items[i];
+      it.y += gState.speed * dt;
+      if (Math.hypot(it.x - pl.x, it.y - pl.y) < it.r + 18) {
+        if (it.kind === 'star') {
+          pl.stars++;
+          pl.score += 30;
+          playSfx('good');
+          pl.items.splice(i, 1);
+          continue;
+        } else if (pl.invuln <= 0) {
+          pl.invuln = 1.1;
+          pl.score = Math.max(0, pl.score - 20);
+          playSfx('hit');
+          pl.items.splice(i, 1);
+          continue;
+        }
+      }
+      if (it.y > H + 40) pl.items.splice(i, 1);
+    }
+  }
+
+  // ② 눈싸움 1:1: 자기 절반 진영의 과녁과 눈덩이·팝업만 갱신
+  function updateSnowballPlayer(pl, side, dt, mult) {
+    const half = W / 2;
+    const x0 = side === 1 ? 0 : half;
+    for (const t of pl.targets) {
+      t.x += t.vx * dt;
+      const lo = x0 + t.r + 8, hi = x0 + half - t.r - 8;
+      if (t.x < lo) { t.x = lo; t.vx = Math.abs(t.vx); }
+      if (t.x > hi) { t.x = hi; t.vx = -Math.abs(t.vx); }
+    }
+
+    for (let i = pl.balls.length - 1; i >= 0; i--) {
+      const b = pl.balls[i];
+      b.t += dt * 4.2;
+      if (b.t >= 1) {
+        for (let j = pl.targets.length - 1; j >= 0; j--) {
+          const t = pl.targets[j];
+          if (Math.hypot(b.tx - t.x, b.ty - t.y) <= t.r + 18) {
+            t.hp--;
+            pl.score += 20;
+            playSfx('good');
+            pl.pops.push({ x: t.x, y: t.y, txt: t.hp <= 0 ? (t.isIce ? `${t.animal} 구출!` : '명중!') : '쩍!', life: 0.75 });
+            if (t.hp <= 0) {
+              if (t.isIce) pl.rescued++;
+              pl.score += 30;
+              pl.targets.splice(j, 1);
+            }
+            break;
+          }
+        }
+        pl.balls.splice(i, 1);
+      }
+    }
+
+    for (let i = pl.pops.length - 1; i >= 0; i--) {
+      pl.pops[i].life -= dt;
+      pl.pops[i].y -= 28 * dt;
+      if (pl.pops[i].life <= 0) pl.pops.splice(i, 1);
+    }
+
+    if (pl.targets.length === 0) {
+      pl.stage++;
+      spawnSnowballWaveFor(side, pl.stage);
+    }
+  }
+
+  // ④ 북극곰 1:1: 자기 절반 진영에서 떨어지는 물고기만 받아 먹고 얼음은 피한다
+  function updateBearPlayer(pl, side, vx, dt, mult) {
+    const half = W / 2;
+    const minX = side === 1 ? 40 : half + 40;
+    const maxX = side === 1 ? half - 40 : W - 40;
+    pl.bx = clamp(pl.bx + vx * 320 * dt, minX, maxX);
+
+    pl.spawnT -= dt;
+    if (pl.spawnT <= 0) {
+      pl.spawnT = 0.72 / mult;
+      const r = Math.random();
+      const kind = r < 0.55 ? 'fish' : (r < 0.7 ? 'goldfish' : 'ice');
+      const xLo = side === 1 ? 32 : half + 32;
+      const xHi = side === 1 ? half - 32 : W - 32;
+      pl.items.push({
+        x: xLo + Math.random() * (xHi - xLo),
+        y: -25,
+        kind,
+        vy: (155 + Math.random() * 65) * mult
+      });
+    }
+
+    const catchY = H - 56;
+    for (let i = pl.items.length - 1; i >= 0; i--) {
+      const it = pl.items[i];
+      it.y += it.vy * dt;
+      if (Math.abs(it.y - catchY) < 26 && Math.abs(it.x - pl.bx) < 42) {
+        if (it.kind === 'ice') {
+          pl.combo = 0;
+          pl.score = Math.max(0, pl.score - 15);
+          playSfx('hit');
+          pl.pops.push({ x: it.x, y: catchY - 20, txt: '앗 차가워!', life: 0.7 });
+        } else {
+          pl.combo++;
+          const pts = it.kind === 'goldfish' ? 30 : 10;
+          pl.score += pts + Math.min(20, pl.combo * 2);
+          playSfx('good');
+          pl.pops.push({ x: it.x, y: catchY - 20, txt: `+${pts}`, life: 0.6 });
+        }
+        pl.items.splice(i, 1);
+        continue;
+      }
+      if (it.y > H + 30) pl.items.splice(i, 1);
+    }
+
+    for (let i = pl.pops.length - 1; i >= 0; i--) {
+      pl.pops[i].life -= dt;
+      pl.pops[i].y -= 28 * dt;
+      if (pl.pops[i].life <= 0) pl.pops.splice(i, 1);
+    }
+  }
+
   function updateGame(dt) {
     const mult = DIFF_MULT[difficulty];
     gState.time = Math.max(0, gState.time - dt);
+    const versus = playMode === 'versus';
 
     if (currentGame === 'ski') {
-      let vx = 0, vy = 0;
-      if (keys.ArrowLeft || holdState.left) vx -= 1;
-      if (keys.ArrowRight || holdState.right) vx += 1;
-      if (keys.ArrowUp || holdState.up) vy -= 1;
-      if (keys.ArrowDown || holdState.down) vy += 1;
-      if (tiltEnabled) { vx += tiltX * 1.2; vy += tiltY * 1.1; }
-      if (cameraActive) { vx += motion.vx * 1.15; vy += motion.vy * 0.95; }
-      gState.px = Math.max(28, Math.min(W - 28, gState.px + vx * 290 * dt));
-      gState.py = Math.max(50, Math.min(H - 36, gState.py + vy * 240 * dt));
-      if (gState.invuln > 0) gState.invuln -= dt;
-
-      gState.score += dt * 10;
-      gState.spawnT -= dt;
-      if (gState.spawnT <= 0) {
-        gState.spawnT = (0.68 / mult);
-        const r = Math.random();
-        const kind = r < 0.34 ? 'star' : (r < 0.68 ? 'tree' : 'snowman');
-        gState.items.push({
-          x: 34 + Math.random() * (W - 68),
-          y: -30,
-          kind,
-          r: kind === 'star' ? 20 : 24
-        });
-      }
-
-      for (let i = gState.items.length - 1; i >= 0; i--) {
-        const it = gState.items[i];
-        it.y += gState.speed * dt;
-        if (Math.hypot(it.x - gState.px, it.y - gState.py) < it.r + 18) {
-          if (it.kind === 'star') {
-            gState.stars++;
-            gState.score += 30;
-            playSfx('good');
-            gState.items.splice(i, 1);
-            continue;
-          } else if (gState.invuln <= 0) {
-            gState.invuln = 1.1;
-            gState.score = Math.max(0, gState.score - 20);
-            playSfx('hit');
-            gState.items.splice(i, 1);
-            continue;
-          }
+      if (versus) {
+        let vx1 = 0, vy1 = 0, vx2 = 0, vy2 = 0;
+        if (keys.a || holdState.p1left) vx1 -= 1;
+        if (keys.d || holdState.p1right) vx1 += 1;
+        if (keys.w) vy1 -= 1;
+        if (keys.s) vy1 += 1;
+        if (keys.arrowleft || holdState.p2left) vx2 -= 1;
+        if (keys.arrowright || holdState.p2right) vx2 += 1;
+        if (keys.arrowup) vy2 -= 1;
+        if (keys.arrowdown) vy2 += 1;
+        if (cameraActive) {
+          vx1 += motion1.vx * 1.15; vy1 += motion1.vy * 0.95;
+          vx2 += motion2.vx * 1.15; vy2 += motion2.vy * 0.95;
         }
-        if (it.y > H + 40) gState.items.splice(i, 1);
-      }
+        updateSkiPlayer(gState.p1, 1, vx1, vy1, dt, mult);
+        updateSkiPlayer(gState.p2, 2, vx2, vy2, dt, mult);
 
-      for (const sf of gState.snowflakes) {
-        sf.y += sf.s * dt;
-        if (sf.y > H) { sf.y = -5; sf.x = Math.random() * W; }
-      }
+        for (const sf of gState.snowflakes) {
+          sf.y += sf.s * dt;
+          if (sf.y > H) { sf.y = -5; sf.x = Math.random() * W; }
+        }
 
-      const sc = Math.round(gState.score);
-      setHud(sc, `${Math.ceil(gState.time)}초`, `${gState.stars}개`);
-      if (gState.time <= 0) {
-        const earned = Math.max(1, Math.min(5, 1 + Math.floor(gState.stars / 3)));
-        finishGame('스키 완주 성공!', `${sc}점을 기록하고 별 ${gState.stars}개를 모았어요.`, earned, KEYS.ski, sc);
+        const s1 = Math.round(gState.p1.score), s2 = Math.round(gState.p2.score);
+        setHud(s1, `${Math.ceil(gState.time)}초`, s2);
+        if (gState.time <= 0) {
+          const totalStars = gState.p1.stars + gState.p2.stars;
+          const earned = Math.max(1, Math.min(5, 1 + Math.floor(totalStars / 3)));
+          finishVersusGame(s1, s2, '점', { stars: earned, bestKey: KEYS.ski, note: versusNote(s1, s2, '점') });
+        }
+      } else {
+        let vx = 0, vy = 0;
+        if (keys.arrowleft || holdState.left) vx -= 1;
+        if (keys.arrowright || holdState.right) vx += 1;
+        if (keys.arrowup || holdState.up) vy -= 1;
+        if (keys.arrowdown || holdState.down) vy += 1;
+        if (tiltEnabled) { vx += tiltX * 1.2; vy += tiltY * 1.1; }
+        if (cameraActive) { vx += motion.vx * 1.15; vy += motion.vy * 0.95; }
+        gState.px = Math.max(28, Math.min(W - 28, gState.px + vx * 290 * dt));
+        gState.py = Math.max(50, Math.min(H - 36, gState.py + vy * 240 * dt));
+        if (gState.invuln > 0) gState.invuln -= dt;
+
+        gState.score += dt * 10;
+        gState.spawnT -= dt;
+        if (gState.spawnT <= 0) {
+          gState.spawnT = (0.68 / mult);
+          const r = Math.random();
+          const kind = r < 0.34 ? 'star' : (r < 0.68 ? 'tree' : 'snowman');
+          gState.items.push({
+            x: 34 + Math.random() * (W - 68),
+            y: -30,
+            kind,
+            r: kind === 'star' ? 20 : 24
+          });
+        }
+
+        for (let i = gState.items.length - 1; i >= 0; i--) {
+          const it = gState.items[i];
+          it.y += gState.speed * dt;
+          if (Math.hypot(it.x - gState.px, it.y - gState.py) < it.r + 18) {
+            if (it.kind === 'star') {
+              gState.stars++;
+              gState.score += 30;
+              playSfx('good');
+              gState.items.splice(i, 1);
+              continue;
+            } else if (gState.invuln <= 0) {
+              gState.invuln = 1.1;
+              gState.score = Math.max(0, gState.score - 20);
+              playSfx('hit');
+              gState.items.splice(i, 1);
+              continue;
+            }
+          }
+          if (it.y > H + 40) gState.items.splice(i, 1);
+        }
+
+        for (const sf of gState.snowflakes) {
+          sf.y += sf.s * dt;
+          if (sf.y > H) { sf.y = -5; sf.x = Math.random() * W; }
+        }
+
+        const sc = Math.round(gState.score);
+        setHud(sc, `${Math.ceil(gState.time)}초`, `${gState.stars}개`);
+        if (gState.time <= 0) {
+          const earned = Math.max(1, Math.min(5, 1 + Math.floor(gState.stars / 3)));
+          finishGame('스키 완주 성공!', `${sc}점을 기록하고 별 ${gState.stars}개를 모았어요.`, earned, KEYS.ski, sc);
+        }
       }
     }
 
     else if (currentGame === 'snowball') {
-      for (const t of gState.targets) {
-        t.x += t.vx * dt;
-        if (t.x < t.r + 16) { t.x = t.r + 16; t.vx = Math.abs(t.vx); }
-        if (t.x > W - t.r - 16) { t.x = W - t.r - 16; t.vx = -Math.abs(t.vx); }
-      }
-
-      for (let i = gState.balls.length - 1; i >= 0; i--) {
-        const b = gState.balls[i];
-        b.t += dt * 4.2;
-        if (b.t >= 1) {
-          // check hit
-          for (let j = gState.targets.length - 1; j >= 0; j--) {
-            const t = gState.targets[j];
-            if (Math.hypot(b.tx - t.x, b.ty - t.y) <= t.r + 18) {
-              t.hp--;
-              gState.score += 20;
-              playSfx('good');
-              gState.pops.push({ x: t.x, y: t.y, txt: t.hp <= 0 ? (t.isIce ? `${t.animal} 구출!` : '명중!') : '쩍!', life: 0.75 });
-              if (t.hp <= 0) {
-                if (t.isIce) gState.rescued++;
-                gState.score += 30;
-                gState.targets.splice(j, 1);
-              }
-              break;
-            }
-          }
-          gState.balls.splice(i, 1);
+      if (versus) {
+        updateSnowballPlayer(gState.p1, 1, dt, mult);
+        updateSnowballPlayer(gState.p2, 2, dt, mult);
+        const s1 = gState.p1.score, s2 = gState.p2.score;
+        setHud(s1, `${Math.ceil(gState.time)}초`, s2);
+        if (gState.time <= 0) {
+          const rescued = gState.p1.rescued + gState.p2.rescued;
+          const earned = Math.max(1, Math.min(5, 1 + Math.floor(rescued / 2)));
+          finishVersusGame(s1, s2, '점', { stars: earned, bestKey: KEYS.snowball, note: versusNote(s1, s2, '점') });
         }
-      }
+      } else {
+        for (const t of gState.targets) {
+          t.x += t.vx * dt;
+          if (t.x < t.r + 16) { t.x = t.r + 16; t.vx = Math.abs(t.vx); }
+          if (t.x > W - t.r - 16) { t.x = W - t.r - 16; t.vx = -Math.abs(t.vx); }
+        }
 
-      for (let i = gState.pops.length - 1; i >= 0; i--) {
-        gState.pops[i].life -= dt;
-        gState.pops[i].y -= 28 * dt;
-        if (gState.pops[i].life <= 0) gState.pops.splice(i, 1);
-      }
+        for (let i = gState.balls.length - 1; i >= 0; i--) {
+          const b = gState.balls[i];
+          b.t += dt * 4.2;
+          if (b.t >= 1) {
+            // check hit
+            for (let j = gState.targets.length - 1; j >= 0; j--) {
+              const t = gState.targets[j];
+              if (Math.hypot(b.tx - t.x, b.ty - t.y) <= t.r + 18) {
+                t.hp--;
+                gState.score += 20;
+                playSfx('good');
+                gState.pops.push({ x: t.x, y: t.y, txt: t.hp <= 0 ? (t.isIce ? `${t.animal} 구출!` : '명중!') : '쩍!', life: 0.75 });
+                if (t.hp <= 0) {
+                  if (t.isIce) gState.rescued++;
+                  gState.score += 30;
+                  gState.targets.splice(j, 1);
+                }
+                break;
+              }
+            }
+            gState.balls.splice(i, 1);
+          }
+        }
 
-      if (gState.targets.length === 0) {
-        gState.stage++;
-        spawnSnowballWave(gState.stage);
-      }
+        for (let i = gState.pops.length - 1; i >= 0; i--) {
+          gState.pops[i].life -= dt;
+          gState.pops[i].y -= 28 * dt;
+          if (gState.pops[i].life <= 0) gState.pops.splice(i, 1);
+        }
 
-      setHud(gState.score, `${Math.ceil(gState.time)}초`, `${gState.rescued}마리 · ${gState.stage}단계`);
-      if (gState.time <= 0) {
-        const earned = Math.max(1, Math.min(5, 1 + Math.floor(gState.rescued / 2)));
-        finishGame('눈싸움 대성공!', `동물 친구 ${gState.rescued}마리를 구하고 ${gState.score}점을 얻었어요!`, earned, KEYS.snowball, gState.score);
+        if (gState.targets.length === 0) {
+          gState.stage++;
+          spawnSnowballWave(gState.stage);
+        }
+
+        setHud(gState.score, `${Math.ceil(gState.time)}초`, `${gState.rescued}마리 · ${gState.stage}단계`);
+        if (gState.time <= 0) {
+          const earned = Math.max(1, Math.min(5, 1 + Math.floor(gState.rescued / 2)));
+          finishGame('눈싸움 대성공!', `동물 친구 ${gState.rescued}마리를 구하고 ${gState.score}점을 얻었어요!`, earned, KEYS.snowball, gState.score);
+        }
       }
     }
 
@@ -1903,16 +2504,16 @@ canvas#gameCanvas {
       const p1Pct = Math.round((p1 / (total / 2)) * 100);
       const p2Pct = Math.round((p2 / (total / 2)) * 100);
 
-      if (shovelMode === 'versus') {
-        setHud(`${p1Pct}% vs ${p2Pct}%`, `${Math.ceil(gState.time)}초`, '2인 대결');
+      if (versus) {
+        setHud(`${p1Pct}%`, `${Math.ceil(gState.time)}초`, `${p2Pct}%`);
       } else {
         setHud(`${pct}%`, `${Math.ceil(gState.time)}초`, '1인 도전');
       }
 
       if (pct >= 96 || gState.time <= 0) {
-        if (shovelMode === 'versus') {
-          const msg = p1Pct === p2Pct ? `무승부! (${p1Pct}% : ${p2Pct}%)` : (p1Pct > p2Pct ? `파랑팀 승리! (${p1Pct}% : ${p2Pct}%)` : `빨강팀 승리! (${p1Pct}% : ${p2Pct}%)`);
-          finishGame('제설 대결 끝!', msg, 3, KEYS.shovel, pct);
+        if (versus) {
+          const note = p1Pct === p2Pct ? `1P와 2P가 똑같이 ${p1Pct}%를 치웠어요!` : (p1Pct > p2Pct ? `1P가 ${p1Pct}%, 2P가 ${p2Pct}%를 치웠어요!` : `2P가 ${p2Pct}%, 1P가 ${p1Pct}%를 치웠어요!`);
+          finishVersusGame(p1Pct, p2Pct, '%', { stars: 3, bestKey: KEYS.shovel, note });
         } else {
           const earned = pct >= 90 ? 5 : pct >= 70 ? 3 : 2;
           finishGame('눈 치우기 완료!', `눈을 ${pct}%나 깨끗하게 치웠어요!`, earned, KEYS.shovel, pct);
@@ -1921,66 +2522,97 @@ canvas#gameCanvas {
     }
 
     else if (currentGame === 'bear') {
-      let vx = 0;
-      if (keys.ArrowLeft || holdState.left) vx -= 1;
-      if (keys.ArrowRight || holdState.right) vx += 1;
-      if (tiltEnabled) vx += tiltX * 1.25;
-      if (cameraActive) vx += motion.vx * 1.1;
-      gState.bx = Math.max(40, Math.min(W - 40, gState.bx + vx * 320 * dt));
+      if (versus) {
+        let vx1 = 0, vx2 = 0;
+        if (keys.a || holdState.p1left) vx1 -= 1;
+        if (keys.d || holdState.p1right) vx1 += 1;
+        if (keys.arrowleft || holdState.p2left) vx2 -= 1;
+        if (keys.arrowright || holdState.p2right) vx2 += 1;
+        if (cameraActive) { vx1 += motion1.vx * 1.1; vx2 += motion2.vx * 1.1; }
+        updateBearPlayer(gState.p1, 1, vx1, dt, mult);
+        updateBearPlayer(gState.p2, 2, vx2, dt, mult);
 
-      gState.spawnT -= dt;
-      if (gState.spawnT <= 0) {
-        gState.spawnT = 0.72 / mult;
-        const r = Math.random();
-        const kind = r < 0.55 ? 'fish' : (r < 0.7 ? 'goldfish' : 'ice');
-        gState.items.push({
-          x: 32 + Math.random() * (W - 64),
-          y: -25,
-          kind,
-          vy: (155 + Math.random() * 65) * mult
-        });
-      }
-
-      const catchY = H - 56;
-      for (let i = gState.items.length - 1; i >= 0; i--) {
-        const it = gState.items[i];
-        it.y += it.vy * dt;
-        if (Math.abs(it.y - catchY) < 26 && Math.abs(it.x - gState.bx) < 42) {
-          if (it.kind === 'ice') {
-            gState.combo = 0;
-            gState.score = Math.max(0, gState.score - 15);
-            playSfx('hit');
-            gState.pops.push({ x: it.x, y: catchY - 20, txt: '앗 차가워!', life: 0.7 });
-          } else {
-            gState.combo++;
-            const pts = it.kind === 'goldfish' ? 30 : 10;
-            gState.score += pts + Math.min(20, gState.combo * 2);
-            playSfx('good');
-            gState.pops.push({ x: it.x, y: catchY - 20, txt: `+${pts}`, life: 0.6 });
-          }
-          gState.items.splice(i, 1);
-          continue;
+        const s1 = Math.round(gState.p1.score), s2 = Math.round(gState.p2.score);
+        setHud(s1, `${Math.ceil(gState.time)}초`, s2);
+        if (gState.time <= 0) {
+          const earned = Math.max(1, Math.min(5, 1 + Math.floor(Math.max(s1, s2) / 80)));
+          finishVersusGame(s1, s2, '점', { stars: earned, bestKey: KEYS.bear, note: versusNote(s1, s2, '점') });
         }
-        if (it.y > H + 30) gState.items.splice(i, 1);
-      }
+      } else {
+        let vx = 0;
+        if (keys.arrowleft || holdState.left) vx -= 1;
+        if (keys.arrowright || holdState.right) vx += 1;
+        if (tiltEnabled) vx += tiltX * 1.25;
+        if (cameraActive) vx += motion.vx * 1.1;
+        gState.bx = Math.max(40, Math.min(W - 40, gState.bx + vx * 320 * dt));
 
-      for (let i = gState.pops.length - 1; i >= 0; i--) {
-        gState.pops[i].life -= dt;
-        gState.pops[i].y -= 28 * dt;
-        if (gState.pops[i].life <= 0) gState.pops.splice(i, 1);
-      }
+        gState.spawnT -= dt;
+        if (gState.spawnT <= 0) {
+          gState.spawnT = 0.72 / mult;
+          const r = Math.random();
+          const kind = r < 0.55 ? 'fish' : (r < 0.7 ? 'goldfish' : 'ice');
+          gState.items.push({
+            x: 32 + Math.random() * (W - 64),
+            y: -25,
+            kind,
+            vy: (155 + Math.random() * 65) * mult
+          });
+        }
 
-      setHud(gState.score, `${Math.ceil(gState.time)}초`, `${gState.combo}콤보`);
-      if (gState.time <= 0) {
-        const earned = Math.max(1, Math.min(5, 1 + Math.floor(gState.score / 80)));
-        finishGame('북극곰 배부른 날!', `물고기를 잡아 ${gState.score}점을 얻었어요!`, earned, KEYS.bear, gState.score);
+        const catchY = H - 56;
+        for (let i = gState.items.length - 1; i >= 0; i--) {
+          const it = gState.items[i];
+          it.y += it.vy * dt;
+          if (Math.abs(it.y - catchY) < 26 && Math.abs(it.x - gState.bx) < 42) {
+            if (it.kind === 'ice') {
+              gState.combo = 0;
+              gState.score = Math.max(0, gState.score - 15);
+              playSfx('hit');
+              gState.pops.push({ x: it.x, y: catchY - 20, txt: '앗 차가워!', life: 0.7 });
+            } else {
+              gState.combo++;
+              const pts = it.kind === 'goldfish' ? 30 : 10;
+              gState.score += pts + Math.min(20, gState.combo * 2);
+              playSfx('good');
+              gState.pops.push({ x: it.x, y: catchY - 20, txt: `+${pts}`, life: 0.6 });
+            }
+            gState.items.splice(i, 1);
+            continue;
+          }
+          if (it.y > H + 30) gState.items.splice(i, 1);
+        }
+
+        for (let i = gState.pops.length - 1; i >= 0; i--) {
+          gState.pops[i].life -= dt;
+          gState.pops[i].y -= 28 * dt;
+          if (gState.pops[i].life <= 0) gState.pops.splice(i, 1);
+        }
+
+        setHud(gState.score, `${Math.ceil(gState.time)}초`, `${gState.combo}콤보`);
+        if (gState.time <= 0) {
+          const earned = Math.max(1, Math.min(5, 1 + Math.floor(gState.score / 80)));
+          finishGame('북극곰 배부른 날!', `물고기를 잡아 ${gState.score}점을 얻었어요!`, earned, KEYS.bear, gState.score);
+        }
       }
     }
   }
 
   // ---------- Rendering ----------
+  function drawVersusSplit() {
+    ctx.strokeStyle = 'rgba(16, 36, 58, 0.42)';
+    ctx.lineWidth = 3;
+    ctx.setLineDash([10, 8]);
+    ctx.beginPath(); ctx.moveTo(W / 2, 0); ctx.lineTo(W / 2, H); ctx.stroke();
+    ctx.setLineDash([]);
+    ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.font = 'bold 15px Pretendard, sans-serif';
+    ctx.fillStyle = P1_COLOR; ctx.fillText('1P 파랑', W * 0.25, 22);
+    ctx.fillStyle = P2_COLOR_DARK; ctx.fillText('2P 주황', W * 0.75, 22);
+  }
+
   function renderFrame() {
     ctx.clearRect(0, 0, W, H);
+    const versus = playMode === 'versus';
 
     // Common winter sky + snow ground
     // (게임 배경 모드에서는 하늘이 반투명해져 뒤에 깔린 카메라 화면이 비쳐 보인다)
@@ -1997,92 +2629,194 @@ canvas#gameCanvas {
     ctx.fillRect(0, 0, W, H);
 
     if (currentGame === 'ski') {
-      // Slope lines
-      ctx.strokeStyle = 'rgba(130, 185, 230, 0.35)';
-      ctx.lineWidth = 3;
-      for (let i = 1; i < 4; i++) {
-        ctx.beginPath();
-        ctx.moveTo((W / 4) * i, 0);
-        ctx.lineTo((W / 4) * i, H);
-        ctx.stroke();
-      }
-      // Snowflakes
-      ctx.fillStyle = 'rgba(255,255,255,0.85)';
-      for (const sf of gState.snowflakes) {
-        ctx.beginPath(); ctx.arc(sf.x, sf.y, sf.r, 0, Math.PI * 2); ctx.fill();
-      }
-      // Items
-      ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-      for (const it of gState.items) {
-        ctx.font = it.kind === 'star' ? '32px sans-serif' : '38px sans-serif';
-        ctx.fillText(it.kind === 'star' ? '⭐' : (it.kind === 'tree' ? '🌲' : '⛄'), it.x, it.y);
-      }
-      // Player skier
-      if (gState.invuln <= 0 || Math.floor(gState.invuln * 10) % 2 === 0) {
-        ctx.font = '44px sans-serif';
-        ctx.fillText('⛷️', gState.px, gState.py);
+      if (gState.versus) {
+        // 1:1 대결: 왼쪽 절반 = 1P(파랑) / 오른쪽 절반 = 2P(주황) 두 슬로프
+        ctx.fillStyle = 'rgba(11, 116, 222, 0.06)'; ctx.fillRect(0, 0, W / 2, H);
+        ctx.fillStyle = 'rgba(249, 115, 22, 0.07)'; ctx.fillRect(W / 2, 0, W / 2, H);
+        ctx.strokeStyle = 'rgba(130, 185, 230, 0.35)';
+        ctx.lineWidth = 3;
+        for (let s = 0; s < 2; s++) {
+          const x0 = s * W / 2;
+          for (let i = 1; i < 4; i++) {
+            ctx.beginPath();
+            ctx.moveTo(x0 + (W / 8) * i, 0);
+            ctx.lineTo(x0 + (W / 8) * i, H);
+            ctx.stroke();
+          }
+        }
+        ctx.fillStyle = 'rgba(255,255,255,0.85)';
+        for (const sf of gState.snowflakes) {
+          ctx.beginPath(); ctx.arc(sf.x, sf.y, sf.r, 0, Math.PI * 2); ctx.fill();
+        }
+        ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+        for (let s = 1; s <= 2; s++) {
+          const pl = s === 1 ? gState.p1 : gState.p2;
+          for (const it of pl.items) {
+            ctx.font = it.kind === 'star' ? '32px sans-serif' : '38px sans-serif';
+            ctx.fillText(it.kind === 'star' ? '⭐' : (it.kind === 'tree' ? '🌲' : '⛄'), it.x, it.y);
+          }
+          if (pl.invuln <= 0 || Math.floor(pl.invuln * 10) % 2 === 0) {
+            ctx.beginPath(); ctx.arc(pl.x, pl.y, 25, 0, Math.PI * 2);
+            ctx.fillStyle = s === 1 ? 'rgba(11, 116, 222, 0.22)' : 'rgba(249, 115, 22, 0.24)';
+            ctx.fill();
+            ctx.strokeStyle = s === 1 ? P1_COLOR : P2_COLOR;
+            ctx.lineWidth = 4;
+            ctx.stroke();
+            ctx.font = '44px sans-serif';
+            ctx.fillText('⛷️', pl.x, pl.y);
+          }
+        }
+        drawVersusSplit();
+      } else {
+        // Slope lines
+        ctx.strokeStyle = 'rgba(130, 185, 230, 0.35)';
+        ctx.lineWidth = 3;
+        for (let i = 1; i < 4; i++) {
+          ctx.beginPath();
+          ctx.moveTo((W / 4) * i, 0);
+          ctx.lineTo((W / 4) * i, H);
+          ctx.stroke();
+        }
+        // Snowflakes
+        ctx.fillStyle = 'rgba(255,255,255,0.85)';
+        for (const sf of gState.snowflakes) {
+          ctx.beginPath(); ctx.arc(sf.x, sf.y, sf.r, 0, Math.PI * 2); ctx.fill();
+        }
+        // Items
+        ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+        for (const it of gState.items) {
+          ctx.font = it.kind === 'star' ? '32px sans-serif' : '38px sans-serif';
+          ctx.fillText(it.kind === 'star' ? '⭐' : (it.kind === 'tree' ? '🌲' : '⛄'), it.x, it.y);
+        }
+        // Player skier
+        if (gState.invuln <= 0 || Math.floor(gState.invuln * 10) % 2 === 0) {
+          ctx.font = '44px sans-serif';
+          ctx.fillText('⛷️', gState.px, gState.py);
+        }
       }
     }
 
     else if (currentGame === 'snowball') {
-      // Snow hills
-      ctx.fillStyle = '#e2f2ff';
-      ctx.beginPath();
-      ctx.ellipse(W * 0.3, H, W * 0.5, 95, 0, Math.PI, 0);
-      ctx.fill();
-      ctx.fillStyle = '#f8fcff';
-      ctx.beginPath();
-      ctx.ellipse(W * 0.75, H, W * 0.5, 80, 0, Math.PI, 0);
-      ctx.fill();
+      if (gState.versus) {
+        // 1:1 대결: 왼쪽 절반 = 1P / 오른쪽 절반 = 2P 진영
+        ctx.fillStyle = 'rgba(11, 116, 222, 0.05)'; ctx.fillRect(0, 0, W / 2, H);
+        ctx.fillStyle = 'rgba(249, 115, 22, 0.06)'; ctx.fillRect(W / 2, 0, W / 2, H);
+        ctx.fillStyle = '#e2f2ff';
+        ctx.beginPath(); ctx.ellipse(W * 0.25, H, W * 0.34, 95, 0, Math.PI, 0); ctx.fill();
+        ctx.fillStyle = '#f8fcff';
+        ctx.beginPath(); ctx.ellipse(W * 0.75, H, W * 0.34, 80, 0, Math.PI, 0); ctx.fill();
 
-      ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-      for (const t of gState.targets) {
-        if (t.isIce) {
-          ctx.fillStyle = t.hp === 2 ? 'rgba(120, 205, 255, 0.85)' : 'rgba(180, 230, 255, 0.7)';
-          ctx.strokeStyle = '#38bdf8';
-          ctx.lineWidth = 3;
-          ctx.beginPath();
-          ctx.roundRect(t.x - t.r, t.y - t.r, t.r * 2, t.r * 2, 14);
-          ctx.fill(); ctx.stroke();
-          ctx.font = '32px sans-serif';
-          ctx.fillText(t.animal, t.x, t.y);
-          if (t.hp === 1) {
-            ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 2.5;
-            ctx.beginPath(); ctx.moveTo(t.x - 16, t.y - 18); ctx.lineTo(t.x + 8, t.y + 12); ctx.stroke();
+        ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+        for (let s = 1; s <= 2; s++) {
+          const pl = s === 1 ? gState.p1 : gState.p2;
+          const ringColor = s === 1 ? P1_COLOR : P2_COLOR;
+          for (const t of pl.targets) {
+            if (t.isIce) {
+              ctx.fillStyle = t.hp === 2 ? 'rgba(120, 205, 255, 0.85)' : 'rgba(180, 230, 255, 0.7)';
+              ctx.strokeStyle = '#38bdf8';
+              ctx.lineWidth = 3;
+              ctx.beginPath();
+              ctx.roundRect(t.x - t.r, t.y - t.r, t.r * 2, t.r * 2, 14);
+              ctx.fill(); ctx.stroke();
+              ctx.font = '30px sans-serif';
+              ctx.fillText(t.animal, t.x, t.y);
+              if (t.hp === 1) {
+                ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 2.5;
+                ctx.beginPath(); ctx.moveTo(t.x - 14, t.y - 16); ctx.lineTo(t.x + 7, t.y + 10); ctx.stroke();
+              }
+            } else {
+              ctx.fillStyle = '#ffffff';
+              ctx.beginPath(); ctx.arc(t.x, t.y, t.r, 0, Math.PI * 2); ctx.fill();
+              ctx.strokeStyle = ringColor; ctx.lineWidth = 6;
+              ctx.beginPath(); ctx.arc(t.x, t.y, t.r - 5, 0, Math.PI * 2); ctx.stroke();
+              ctx.fillStyle = ringColor;
+              ctx.beginPath(); ctx.arc(t.x, t.y, 10, 0, Math.PI * 2); ctx.fill();
+            }
           }
-        } else {
+          for (const b of pl.balls) {
+            const bx = b.x + (b.tx - b.x) * b.t;
+            const by = b.y + (b.ty - b.y) * b.t - Math.sin(b.t * Math.PI) * 55;
+            const r = 16 - b.t * 6;
+            ctx.fillStyle = '#ffffff';
+            ctx.strokeStyle = ringColor;
+            ctx.lineWidth = 2.5;
+            ctx.beginPath(); ctx.arc(bx, by, r, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+          }
+          ctx.font = 'bold 16px Pretendard, sans-serif';
+          for (const p of pl.pops) {
+            ctx.fillStyle = s === 1 ? P1_COLOR : P2_COLOR_DARK;
+            ctx.fillText(p.txt, p.x, p.y);
+          }
+          // Snowball launcher at bottom of each side
+          const lx = s === 1 ? W * 0.25 : W * 0.75;
           ctx.fillStyle = '#ffffff';
-          ctx.beginPath(); ctx.arc(t.x, t.y, t.r, 0, Math.PI * 2); ctx.fill();
-          ctx.strokeStyle = '#ef4444'; ctx.lineWidth = 6;
-          ctx.beginPath(); ctx.arc(t.x, t.y, t.r - 5, 0, Math.PI * 2); ctx.stroke();
-          ctx.fillStyle = '#ef4444';
-          ctx.beginPath(); ctx.arc(t.x, t.y, 11, 0, Math.PI * 2); ctx.fill();
+          ctx.beginPath(); ctx.arc(lx, H - 18, 22, 0, Math.PI * 2); ctx.fill();
+          ctx.strokeStyle = ringColor; ctx.lineWidth = 3;
+          ctx.beginPath(); ctx.arc(lx, H - 18, 22, 0, Math.PI * 2); ctx.stroke();
+          ctx.font = '26px sans-serif';
+          ctx.fillText('❄️', lx, H - 18);
         }
-      }
+        drawVersusSplit();
+      } else {
+        // Snow hills
+        ctx.fillStyle = '#e2f2ff';
+        ctx.beginPath();
+        ctx.ellipse(W * 0.3, H, W * 0.5, 95, 0, Math.PI, 0);
+        ctx.fill();
+        ctx.fillStyle = '#f8fcff';
+        ctx.beginPath();
+        ctx.ellipse(W * 0.75, H, W * 0.5, 80, 0, Math.PI, 0);
+        ctx.fill();
 
-      // Flying snowballs
-      for (const b of gState.balls) {
-        const bx = b.x + (b.tx - b.x) * b.t;
-        const by = b.y + (b.ty - b.y) * b.t - Math.sin(b.t * Math.PI) * 55;
-        const r = 16 - b.t * 6;
+        ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+        for (const t of gState.targets) {
+          if (t.isIce) {
+            ctx.fillStyle = t.hp === 2 ? 'rgba(120, 205, 255, 0.85)' : 'rgba(180, 230, 255, 0.7)';
+            ctx.strokeStyle = '#38bdf8';
+            ctx.lineWidth = 3;
+            ctx.beginPath();
+            ctx.roundRect(t.x - t.r, t.y - t.r, t.r * 2, t.r * 2, 14);
+            ctx.fill(); ctx.stroke();
+            ctx.font = '32px sans-serif';
+            ctx.fillText(t.animal, t.x, t.y);
+            if (t.hp === 1) {
+              ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 2.5;
+              ctx.beginPath(); ctx.moveTo(t.x - 16, t.y - 18); ctx.lineTo(t.x + 8, t.y + 12); ctx.stroke();
+            }
+          } else {
+            ctx.fillStyle = '#ffffff';
+            ctx.beginPath(); ctx.arc(t.x, t.y, t.r, 0, Math.PI * 2); ctx.fill();
+            ctx.strokeStyle = '#ef4444'; ctx.lineWidth = 6;
+            ctx.beginPath(); ctx.arc(t.x, t.y, t.r - 5, 0, Math.PI * 2); ctx.stroke();
+            ctx.fillStyle = '#ef4444';
+            ctx.beginPath(); ctx.arc(t.x, t.y, 11, 0, Math.PI * 2); ctx.fill();
+          }
+        }
+
+        // Flying snowballs
+        for (const b of gState.balls) {
+          const bx = b.x + (b.tx - b.x) * b.t;
+          const by = b.y + (b.ty - b.y) * b.t - Math.sin(b.t * Math.PI) * 55;
+          const r = 16 - b.t * 6;
+          ctx.fillStyle = '#ffffff';
+          ctx.strokeStyle = '#93c5fd';
+          ctx.lineWidth = 2;
+          ctx.beginPath(); ctx.arc(bx, by, r, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+        }
+
+        // Pops
+        ctx.font = 'bold 18px Pretendard, sans-serif';
+        for (const p of gState.pops) {
+          ctx.fillStyle = '#0b74de';
+          ctx.fillText(p.txt, p.x, p.y);
+        }
+
+        // Snowball launcher at bottom
         ctx.fillStyle = '#ffffff';
-        ctx.strokeStyle = '#93c5fd';
-        ctx.lineWidth = 2;
-        ctx.beginPath(); ctx.arc(bx, by, r, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+        ctx.beginPath(); ctx.arc(W / 2, H - 18, 22, 0, Math.PI * 2); ctx.fill();
+        ctx.font = '26px sans-serif';
+        ctx.fillText('❄️', W / 2, H - 18);
       }
-
-      // Pops
-      ctx.font = 'bold 18px Pretendard, sans-serif';
-      for (const p of gState.pops) {
-        ctx.fillStyle = '#0b74de';
-        ctx.fillText(p.txt, p.x, p.y);
-      }
-
-      // Snowball launcher at bottom
-      ctx.fillStyle = '#ffffff';
-      ctx.beginPath(); ctx.arc(W / 2, H - 18, 22, 0, Math.PI * 2); ctx.fill();
-      ctx.font = '26px sans-serif';
-      ctx.fillText('❄️', W / 2, H - 18);
     }
 
     else if (currentGame === 'shovel') {
@@ -2113,41 +2847,79 @@ canvas#gameCanvas {
         ctx.stroke();
       }
 
-      if (shovelMode === 'versus') {
-        ctx.strokeStyle = '#0b74de';
-        ctx.lineWidth = 3;
-        ctx.setLineDash([8, 6]);
-        ctx.beginPath(); ctx.moveTo(W / 2, 0); ctx.lineTo(W / 2, H); ctx.stroke();
-        ctx.setLineDash([]);
-        ctx.font = 'bold 14px Pretendard, sans-serif';
-        ctx.fillStyle = '#0b74de'; ctx.fillText('파랑팀 구역', W * 0.25, 20);
-        ctx.fillStyle = '#e11d48'; ctx.fillText('빨강팀 구역', W * 0.75, 20);
+      if (versus) {
+        ctx.fillStyle = 'rgba(11, 116, 222, 0.06)'; ctx.fillRect(0, 0, W / 2, H);
+        ctx.fillStyle = 'rgba(249, 115, 22, 0.07)'; ctx.fillRect(W / 2, 0, W / 2, H);
+        drawVersusSplit();
       }
     }
 
     else if (currentGame === 'bear') {
-      // Ice floor
-      ctx.fillStyle = '#dff1ff';
-      ctx.fillRect(0, H - 42, W, 42);
-      ctx.strokeStyle = '#93c5fd';
-      ctx.lineWidth = 3;
-      ctx.beginPath(); ctx.moveTo(0, H - 42); ctx.lineTo(W, H - 42); ctx.stroke();
+      if (gState.versus) {
+        // 1:1 대결: 왼쪽 절반 = 1P(파랑 목도리) / 오른쪽 절반 = 2P(주황 목도리)
+        ctx.fillStyle = 'rgba(11, 116, 222, 0.06)'; ctx.fillRect(0, 0, W / 2, H);
+        ctx.fillStyle = 'rgba(249, 115, 22, 0.07)'; ctx.fillRect(W / 2, 0, W / 2, H);
+        ctx.fillStyle = 'rgba(11, 116, 222, 0.14)'; ctx.fillRect(0, H - 42, W / 2, 42);
+        ctx.fillStyle = 'rgba(249, 115, 22, 0.20)'; ctx.fillRect(W / 2, H - 42, W / 2, 42);
+        ctx.lineWidth = 4;
+        ctx.strokeStyle = P1_COLOR;
+        ctx.beginPath(); ctx.moveTo(0, H - 42); ctx.lineTo(W / 2, H - 42); ctx.stroke();
+        ctx.strokeStyle = P2_COLOR;
+        ctx.beginPath(); ctx.moveTo(W / 2, H - 42); ctx.lineTo(W, H - 42); ctx.stroke();
 
-      ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-      for (const it of gState.items) {
-        ctx.font = '32px sans-serif';
-        const ch = it.kind === 'fish' ? '🐟' : (it.kind === 'goldfish' ? '🐠' : '🧊');
-        ctx.fillText(ch, it.x, it.y);
-      }
+        ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+        for (let s = 1; s <= 2; s++) {
+          const pl = s === 1 ? gState.p1 : gState.p2;
+          const col = s === 1 ? P1_COLOR : P2_COLOR;
+          for (const it of pl.items) {
+            ctx.font = '32px sans-serif';
+            const ch = it.kind === 'fish' ? '🐟' : (it.kind === 'goldfish' ? '🐠' : '🧊');
+            ctx.fillText(ch, it.x, it.y);
+          }
+          // Polar bear + colored scarf
+          ctx.beginPath(); ctx.arc(pl.bx, H - 54, 30, 0, Math.PI * 2);
+          ctx.fillStyle = s === 1 ? 'rgba(11, 116, 222, 0.22)' : 'rgba(249, 115, 22, 0.24)';
+          ctx.fill();
+          ctx.font = '48px sans-serif';
+          ctx.fillText('🐻‍❄️', pl.bx, H - 54);
+          ctx.fillStyle = col;
+          ctx.beginPath();
+          ctx.roundRect(pl.bx - 22, H - 54 + 8, 44, 10, 5);
+          ctx.fill();
+          ctx.font = 'bold 14px Pretendard, sans-serif';
+          ctx.fillStyle = s === 1 ? P1_COLOR : P2_COLOR_DARK;
+          ctx.fillText(s === 1 ? '1P' : '2P', pl.bx, H - 54 - 36);
+          ctx.font = 'bold 18px Pretendard, sans-serif';
+          for (const p of pl.pops) {
+            ctx.fillStyle = p.txt.startsWith('+') ? (s === 1 ? P1_COLOR : P2_COLOR_DARK) : '#e11d48';
+            ctx.fillText(p.txt, p.x, p.y);
+          }
+        }
+        drawVersusSplit();
+      } else {
+        // Ice floor
+        ctx.fillStyle = '#dff1ff';
+        ctx.fillRect(0, H - 42, W, 42);
+        ctx.strokeStyle = '#93c5fd';
+        ctx.lineWidth = 3;
+        ctx.beginPath(); ctx.moveTo(0, H - 42); ctx.lineTo(W, H - 42); ctx.stroke();
 
-      // Polar bear
-      ctx.font = '48px sans-serif';
-      ctx.fillText('🐻‍❄️', gState.bx, H - 54);
+        ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+        for (const it of gState.items) {
+          ctx.font = '32px sans-serif';
+          const ch = it.kind === 'fish' ? '🐟' : (it.kind === 'goldfish' ? '🐠' : '🧊');
+          ctx.fillText(ch, it.x, it.y);
+        }
 
-      ctx.font = 'bold 18px Pretendard, sans-serif';
-      for (const p of gState.pops) {
-        ctx.fillStyle = p.txt.startsWith('+') ? '#0b74de' : '#e11d48';
-        ctx.fillText(p.txt, p.x, p.y);
+        // Polar bear
+        ctx.font = '48px sans-serif';
+        ctx.fillText('🐻‍❄️', gState.bx, H - 54);
+
+        ctx.font = 'bold 18px Pretendard, sans-serif';
+        for (const p of gState.pops) {
+          ctx.fillStyle = p.txt.startsWith('+') ? '#0b74de' : '#e11d48';
+          ctx.fillText(p.txt, p.x, p.y);
+        }
       }
     }
   }
