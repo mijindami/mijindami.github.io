@@ -1,0 +1,2586 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#05060e">
+<title>⚡ 모션 리액션 아레나 — 초4 짝치료 1:1 카메라 모션</title>
+<style>
+  :root {
+    --bg: #05060e;
+    --panel: rgba(16, 22, 48, 0.72);
+    --panel2: rgba(255, 255, 255, 0.045);
+    --line: rgba(126, 160, 255, 0.20);
+    --ink: #eef4ff;
+    --muted: #93a0c4;
+    --p1: #22e3ff;
+    --p1b: #3b82ff;
+    --p2: #ff9a3d;
+    --p2m: #ff3ea5;
+    --gold: #ffe14d;
+    --green: #3dffa0;
+    --red: #ff5470;
+    --font: "Pretendard", "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", system-ui, -apple-system, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  [hidden] { display: none !important; }
+  body {
+    background:
+      radial-gradient(90% 60% at 8% -10%, rgba(34, 227, 255, 0.16), transparent 60%),
+      radial-gradient(90% 60% at 92% -10%, rgba(255, 62, 165, 0.14), transparent 60%),
+      radial-gradient(80% 50% at 50% 110%, rgba(59, 130, 255, 0.12), transparent 60%),
+      var(--bg);
+    color: var(--ink);
+    font-family: var(--font);
+    min-height: 100vh;
+    -webkit-text-size-adjust: 100%;
+    overflow-x: hidden;
+  }
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    background-image:
+      linear-gradient(rgba(120, 160, 255, 0.045) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(120, 160, 255, 0.045) 1px, transparent 1px);
+    background-size: 46px 46px;
+    z-index: 0;
+  }
+  button { font-family: inherit; }
+  button:focus-visible, input:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+
+  /* ===== Top bar ===== */
+  .topbar {
+    position: sticky; top: 0; z-index: 50;
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 14px;
+    padding: 10px 16px;
+    background: rgba(6, 8, 20, 0.84);
+    -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--line);
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.45), 0 1px 0 rgba(34, 227, 255, 0.18) inset;
+  }
+  .brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
+  .brand-mark {
+    width: 38px; height: 38px; border-radius: 12px; flex: 0 0 38px;
+    display: grid; place-items: center; font-size: 22px;
+    background: linear-gradient(135deg, rgba(34, 227, 255, 0.25), rgba(255, 62, 165, 0.25));
+    border: 1px solid rgba(34, 227, 255, 0.45);
+    box-shadow: 0 0 18px rgba(34, 227, 255, 0.35);
+  }
+  .brand-title { font-weight: 900; font-size: 17px; letter-spacing: -0.01em; line-height: 1.15; white-space: nowrap; }
+  .brand-sub { font-size: 11.5px; color: var(--muted); font-weight: 700; letter-spacing: 0.06em; white-space: nowrap; }
+  .top-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .tbtn {
+    appearance: none; border: 1.5px solid var(--line); background: var(--panel2); color: var(--ink);
+    font-weight: 800; font-size: 13.5px; letter-spacing: 0.01em;
+    padding: 0 13px; height: 38px; border-radius: 12px; cursor: pointer; white-space: nowrap;
+    transition: transform 0.1s ease, border-color 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+  }
+  .tbtn:hover { border-color: rgba(34, 227, 255, 0.55); }
+  .tbtn:active { transform: translateY(1px); }
+  .tbtn.active {
+    background: linear-gradient(135deg, rgba(34, 227, 255, 0.22), rgba(59, 130, 255, 0.18));
+    border-color: rgba(34, 227, 255, 0.65);
+    box-shadow: 0 0 16px rgba(34, 227, 255, 0.25);
+    color: #dffaff;
+  }
+  .seg-group {
+    display: inline-flex; gap: 2px; padding: 3px; border-radius: 13px;
+    background: rgba(255, 255, 255, 0.05); border: 1.5px solid var(--line);
+  }
+  .seg-btn {
+    appearance: none; border: 0; background: transparent; color: var(--muted); font-weight: 800; font-size: 13px;
+    padding: 0 11px; height: 30px; border-radius: 10px; cursor: pointer; white-space: nowrap;
+  }
+  .seg-btn:hover { color: var(--ink); }
+  .seg-btn.active {
+    background: linear-gradient(135deg, rgba(34, 227, 255, 0.88), rgba(59, 130, 255, 0.88));
+    color: #03101c;
+    box-shadow: 0 0 12px rgba(34, 227, 255, 0.4);
+  }
+
+  .wrap { position: relative; z-index: 1; max-width: 1180px; margin: 0 auto; padding: 22px 16px 48px; }
+
+  /* ===== Home ===== */
+  .home-screen.hidden { display: none; }
+  .hero { text-align: center; margin: 6px 0 20px; }
+  .hero h1 {
+    margin: 0 0 8px; font-size: clamp(30px, 5.4vw, 54px); font-weight: 900; letter-spacing: -0.03em;
+    background: linear-gradient(100deg, #8ff0ff 0%, #ffffff 35%, #ffd1ec 68%, #ffb36b 100%);
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+    filter: drop-shadow(0 0 22px rgba(34, 227, 255, 0.25));
+  }
+  .hero p { margin: 0 auto; max-width: 640px; color: var(--muted); font-size: clamp(14px, 2.2vw, 17px); font-weight: 600; line-height: 1.6; }
+  .hero-chips { display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
+  .chip {
+    display: inline-flex; align-items: center; gap: 6px; font-size: 12.5px; font-weight: 800; color: #cfe6ff;
+    padding: 6px 12px; border-radius: 999px; background: rgba(34, 227, 255, 0.08); border: 1px solid rgba(34, 227, 255, 0.28);
+  }
+  .chip.warm { background: rgba(255, 154, 61, 0.09); border-color: rgba(255, 154, 61, 0.32); color: #ffd9b5; }
+  .chip.green { background: rgba(61, 255, 160, 0.08); border-color: rgba(61, 255, 160, 0.3); color: #b8ffdc; }
+
+  .mode-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-bottom: 16px; }
+  @media (max-width: 860px) { .mode-grid { grid-template-columns: 1fr; } }
+  .mode-card {
+    position: relative; overflow: hidden; text-align: left; cursor: pointer;
+    appearance: none; color: var(--ink);
+    border: 1.5px solid var(--line); border-radius: 22px; padding: 20px 20px 18px;
+    background: linear-gradient(160deg, rgba(22, 30, 64, 0.86), rgba(9, 12, 28, 0.9));
+    box-shadow: 0 14px 34px rgba(0, 0, 0, 0.4);
+    transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+    display: flex; flex-direction: column; gap: 8px;
+  }
+  .mode-card::before {
+    content: ""; position: absolute; inset: 0 0 auto 0; height: 3px;
+    background: var(--accent, #22e3ff); box-shadow: 0 0 18px var(--accent, #22e3ff);
+  }
+  .mode-card[data-mode="speed"] { --accent: #22e3ff; }
+  .mode-card[data-mode="cho"] { --accent: #c084fc; }
+  .mode-card[data-mode="combo"] { --accent: #ffb020; }
+  .mode-card:hover { transform: translateY(-3px); border-color: var(--accent); box-shadow: 0 18px 40px rgba(0, 0, 0, 0.5), 0 0 24px rgba(34, 227, 255, 0.1); }
+  .mode-card:active { transform: translateY(0); }
+  .mode-emoji { font-size: 34px; line-height: 1; }
+  .mode-card h2 { margin: 0; font-size: 22px; font-weight: 900; letter-spacing: -0.02em; }
+  .mode-tag { font-size: 12.5px; font-weight: 900; letter-spacing: 0.05em; color: var(--accent); }
+  .mode-card p { margin: 0; color: var(--muted); font-size: 14.5px; line-height: 1.55; font-weight: 600; }
+  .mode-go { margin-top: 6px; font-weight: 900; color: var(--accent); font-size: 14px; }
+
+  .panel {
+    border: 1.5px solid var(--line); border-radius: 22px; padding: 18px 20px; margin-bottom: 16px;
+    background: linear-gradient(160deg, rgba(18, 24, 52, 0.78), rgba(8, 11, 26, 0.85));
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+  }
+  .panel h2 { margin: 0; font-size: 17px; font-weight: 900; letter-spacing: -0.01em; }
+  .panel-desc { margin: 6px 0 10px; color: var(--muted); font-size: 13.5px; line-height: 1.55; font-weight: 600; }
+  .panel-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-bottom: 4px; }
+  .privacy-chip {
+    font-size: 12px; font-weight: 800; color: #9bf0e6; background: rgba(61, 255, 160, 0.08);
+    border: 1px solid rgba(61, 255, 160, 0.3); padding: 5px 11px; border-radius: 999px;
+  }
+  .cam-status {
+    font-size: 13.5px; font-weight: 700; line-height: 1.55;
+    background: rgba(255, 255, 255, 0.04); border: 1.5px dashed var(--line); border-radius: 14px;
+    padding: 10px 13px; color: #c6d2ef; margin-bottom: 12px;
+  }
+  .cam-status.ok { color: #b8ffdc; border-color: rgba(61, 255, 160, 0.5); border-style: solid; background: rgba(61, 255, 160, 0.07); }
+  .cam-status.warn { color: #ffd0d8; border-color: rgba(255, 84, 112, 0.55); border-style: solid; background: rgba(255, 84, 112, 0.09); }
+  .home-meters { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  @media (max-width: 520px) { .home-meters { grid-template-columns: 1fr; } }
+  .hm { border-radius: 14px; padding: 10px 12px; border: 1.5px solid var(--line); background: rgba(255, 255, 255, 0.03); }
+  .hm-p1 { border-color: rgba(34, 227, 255, 0.35); }
+  .hm-p2 { border-color: rgba(255, 154, 61, 0.35); }
+  .hm-head {
+    display: flex; justify-content: space-between; align-items: center; gap: 8px;
+    font-size: 12.5px; font-weight: 900; letter-spacing: 0.04em; color: #cfe0ff; margin-bottom: 7px;
+  }
+  .hm-bar { height: 12px; border-radius: 999px; background: rgba(255, 255, 255, 0.07); overflow: hidden; }
+  .hm-fill { height: 100%; width: 0%; border-radius: 999px; transition: width 0.08s linear; }
+  .hm-p1 .hm-fill { background: linear-gradient(90deg, #22e3ff, #3b82ff); }
+  .hm-p2 .hm-fill { background: linear-gradient(90deg, #ffb020, #ff3ea5); }
+
+  .custom-count { font-size: 12.5px; font-weight: 800; color: #d7c4ff; margin-left: 6px; }
+  .custom-form { display: flex; gap: 8px; flex-wrap: wrap; }
+  .custom-form input {
+    flex: 1 1 160px; min-width: 0; height: 44px; border-radius: 13px; border: 1.5px solid var(--line);
+    background: rgba(4, 8, 20, 0.7); color: var(--ink); font-weight: 700; font-size: 15px; padding: 0 13px; outline: none;
+  }
+  .custom-form input:focus { border-color: rgba(192, 132, 252, 0.7); box-shadow: 0 0 0 3px rgba(192, 132, 252, 0.18); }
+  .custom-form button {
+    height: 44px; padding: 0 18px; border-radius: 13px; border: 0; cursor: pointer; font-weight: 900; font-size: 15px;
+    background: linear-gradient(135deg, #c084fc, #7c5cff); color: #12061f; box-shadow: 0 0 18px rgba(192, 132, 252, 0.35);
+  }
+  .custom-hint { min-height: 20px; margin: 8px 2px 4px; font-size: 13px; font-weight: 700; color: var(--muted); }
+  .custom-hint.ok { color: #b8ffdc; }
+  .custom-hint.error { color: #ffb3c0; }
+  .custom-list { display: flex; flex-direction: column; gap: 6px; }
+  .custom-item {
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    background: rgba(192, 132, 252, 0.08); border: 1px solid rgba(192, 132, 252, 0.25);
+    border-radius: 12px; padding: 8px 12px; font-size: 13.5px; font-weight: 700;
+  }
+  .custom-del {
+    appearance: none; border: 1px solid rgba(255, 84, 112, 0.4); background: rgba(255, 84, 112, 0.12);
+    color: #ffc2cd; border-radius: 10px; height: 30px; padding: 0 10px; font-weight: 800; font-size: 12.5px; cursor: pointer; white-space: nowrap;
+  }
+  .custom-empty { font-size: 13px; color: var(--muted); font-weight: 600; padding: 2px; }
+
+  .note-box {
+    margin-top: 14px; border-radius: 18px; padding: 14px 18px; border: 1px dashed var(--line);
+    background: rgba(255, 255, 255, 0.03); color: #aebbe0; font-size: 13.5px; line-height: 1.65; font-weight: 600;
+  }
+  .note-box b { color: #e6efff; }
+
+  /* ===== Stage ===== */
+  .stage-screen { display: none; }
+  .stage-screen.active { display: block; }
+  .stage-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-bottom: 10px; }
+  .stage-title-wrap { display: flex; align-items: center; gap: 10px; min-width: 0; }
+  .stage-mode-emoji {
+    width: 44px; height: 44px; border-radius: 14px; flex: 0 0 44px; display: grid; place-items: center; font-size: 24px;
+    background: linear-gradient(135deg, rgba(34, 227, 255, 0.2), rgba(192, 132, 252, 0.22));
+    border: 1.5px solid rgba(34, 227, 255, 0.4);
+  }
+  .stage-title { margin: 0; font-size: clamp(19px, 3vw, 26px); font-weight: 900; letter-spacing: -0.02em; line-height: 1.1; }
+  .stage-round { font-size: 13px; font-weight: 900; letter-spacing: 0.08em; color: #8fe9ff; margin-top: 2px; }
+  .stage-top-actions { display: flex; gap: 8px; align-items: center; }
+  .cam-preview-wrap {
+    position: relative; width: 128px; flex: 0 0 128px; border-radius: 14px; overflow: hidden;
+    border: 2px solid rgba(34, 227, 255, 0.65); box-shadow: 0 0 18px rgba(34, 227, 255, 0.3); background: #04060f;
+  }
+  .cam-preview-wrap canvas { display: block; width: 128px; height: 96px; }
+  .cam-preview-tag {
+    position: absolute; left: 6px; bottom: 5px; font-size: 10.5px; font-weight: 900; color: #dffaff;
+    background: rgba(3, 8, 20, 0.72); padding: 2px 6px; border-radius: 999px; letter-spacing: 0.04em;
+  }
+
+  .arena-frame {
+    position: relative; width: 100%; aspect-ratio: 16 / 9; min-height: 300px;
+    border-radius: 26px; overflow: hidden;
+    border: 1.5px solid rgba(113, 160, 255, 0.4);
+    background: #060812;
+    box-shadow: 0 0 0 1px rgba(34, 227, 255, 0.12), 0 24px 60px rgba(0, 0, 0, 0.55), 0 0 42px rgba(34, 227, 255, 0.10), 0 0 42px rgba(255, 62, 165, 0.08);
+    user-select: none; -webkit-user-select: none;
+  }
+
+  #arenaCanvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+
+  .hud {
+    position: absolute; top: 12px; z-index: 6; width: min(31%, 250px); padding: 10px 14px;
+    border-radius: 18px;
+    background: linear-gradient(160deg, rgba(10, 14, 32, 0.88), rgba(8, 10, 24, 0.74));
+    border: 1.5px solid rgba(255, 255, 255, 0.12);
+    -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+    transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+  }
+  .hud-p1 { left: 12px; border-color: rgba(34, 227, 255, 0.45); box-shadow: 0 0 22px rgba(34, 227, 255, 0.13) inset; }
+  .hud-p2 { right: 12px; border-color: rgba(255, 154, 61, 0.5); box-shadow: 0 0 22px rgba(255, 154, 61, 0.13) inset; }
+  .hud-p1.moving { border-color: #22e3ff; box-shadow: 0 0 26px rgba(34, 227, 255, 0.35); }
+  .hud-p2.moving { border-color: #ff9a3d; box-shadow: 0 0 26px rgba(255, 154, 61, 0.4); }
+  .hud.turn-on { transform: scale(1.05); }
+  .hud-p1.turn-on { box-shadow: 0 0 0 2px rgba(34, 227, 255, 0.65), 0 0 34px rgba(34, 227, 255, 0.45); }
+  .hud-p2.turn-on { box-shadow: 0 0 0 2px rgba(255, 154, 61, 0.7), 0 0 34px rgba(255, 154, 61, 0.5); }
+  .hud-top { display: flex; align-items: center; gap: 7px; }
+  .hud-badge { font-size: 13px; font-weight: 900; letter-spacing: 0.06em; padding: 3px 9px; border-radius: 8px; }
+  .hud-p1 .hud-badge { background: rgba(34, 227, 255, 0.2); color: #a8f4ff; border: 1px solid rgba(34, 227, 255, 0.55); }
+  .hud-p2 .hud-badge { background: rgba(255, 154, 61, 0.2); color: #ffd6ad; border: 1px solid rgba(255, 154, 61, 0.6); }
+  .hud-tag { font-size: 11px; font-weight: 900; letter-spacing: 0.14em; color: var(--muted); }
+  .hud-score {
+    font-size: clamp(30px, 5vw, 54px); font-weight: 900; line-height: 1; letter-spacing: -0.02em;
+    font-variant-numeric: tabular-nums; margin: 4px 0 6px;
+  }
+  .hud-p1 .hud-score { color: #c9f8ff; text-shadow: 0 0 22px rgba(34, 227, 255, 0.55); }
+  .hud-p2 .hud-score { color: #ffe0c2; text-shadow: 0 0 22px rgba(255, 154, 61, 0.6); }
+  .hud-meter { position: relative; height: 10px; border-radius: 999px; background: rgba(255, 255, 255, 0.08); overflow: hidden; }
+  .hud-meter-fill { height: 100%; width: 0%; border-radius: 999px; transition: width 0.08s linear; }
+  .hud-p1 .hud-meter-fill { background: linear-gradient(90deg, #22e3ff, #3b82ff); }
+  .hud-p2 .hud-meter-fill { background: linear-gradient(90deg, #ffb020, #ff3ea5); }
+  .hud-state {
+    margin-top: 6px; font-size: 12.5px; font-weight: 900; letter-spacing: 0.02em; color: var(--muted);
+    min-height: 17px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .hud-state.good { color: #8dffc6; }
+  .hud-state.bad { color: #ff9db0; }
+  .hud-state.warn { color: #ffd166; }
+  .hud-state.active { color: #fff3b0; }
+
+  .signal-card {
+    position: absolute; left: 50%; top: 47%; transform: translate(-50%, -50%); z-index: 8;
+    width: min(74%, 760px); padding: 18px 26px 16px; text-align: center;
+    background: linear-gradient(170deg, rgba(11, 16, 38, 0.9), rgba(6, 8, 20, 0.88));
+    border: 2px solid var(--sig, rgba(140, 170, 255, 0.45));
+    border-radius: 26px;
+    box-shadow: 0 18px 50px rgba(0, 0, 0, 0.55), 0 0 34px var(--sig-glow, rgba(120, 160, 255, 0.2));
+    -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+  }
+  .signal-card[data-kind="set"], .signal-card[data-kind="ready"] { --sig: rgba(148, 170, 255, 0.5); --sig-glow: rgba(120, 160, 255, 0.16); --sig-ink: #dfe8ff; }
+  .signal-card[data-kind="go"] { --sig: #22e3ff; --sig-glow: rgba(34, 227, 255, 0.45); --sig-ink: #b9f7ff; }
+  .signal-card[data-kind="ice"] { --sig: #8fd9ff; --sig-glow: rgba(120, 200, 255, 0.45); --sig-ink: #e2f6ff; }
+  .signal-card[data-kind="reverse"] { --sig: #ff5cc8; --sig-glow: rgba(255, 92, 200, 0.42); --sig-ink: #ffd0f1; }
+  .signal-card[data-kind="cho"] { --sig: #c084fc; --sig-glow: rgba(192, 132, 252, 0.42); --sig-ink: #ead9ff; }
+  .signal-card[data-kind="turn-p1"] { --sig: #22e3ff; --sig-glow: rgba(34, 227, 255, 0.45); --sig-ink: #b9f7ff; }
+  .signal-card[data-kind="turn-p2"] { --sig: #ff9a3d; --sig-glow: rgba(255, 154, 61, 0.45); --sig-ink: #ffe0c2; }
+  .sig-kicker { font-size: clamp(11px, 1.5vw, 14px); font-weight: 900; letter-spacing: 0.14em; color: var(--muted); }
+  .sig-main {
+    margin: 6px 0 4px; font-size: clamp(24px, 4.2vw, 50px); font-weight: 900; line-height: 1.16;
+    letter-spacing: -0.02em; color: var(--sig-ink); text-shadow: 0 0 26px var(--sig-glow); word-break: keep-all;
+  }
+  .signal-card[data-kind="ice"] .sig-main { color: #e8f8ff; text-shadow: 0 0 24px rgba(120, 200, 255, 0.8), 0 0 46px rgba(255, 84, 112, 0.35); }
+  .cho-tiles { display: flex; justify-content: center; gap: clamp(10px, 2vw, 22px); margin: 8px 0 6px; }
+  .cho-tile {
+    display: grid; place-items: center; min-width: clamp(74px, 12vw, 150px); height: clamp(78px, 13vw, 160px); padding: 0 10px;
+    font-size: clamp(42px, 7.4vw, 104px); font-weight: 900; line-height: 1; color: #f3e6ff;
+    background: linear-gradient(160deg, rgba(192, 132, 252, 0.22), rgba(34, 227, 255, 0.12));
+    border: 2px solid rgba(192, 132, 252, 0.65); border-radius: 22px;
+    text-shadow: 0 0 26px rgba(192, 132, 252, 0.8);
+    box-shadow: 0 0 26px rgba(192, 132, 252, 0.25) inset, 0 8px 24px rgba(0, 0, 0, 0.4);
+    animation: tile-pop 0.3s ease;
+  }
+  @keyframes tile-pop { 0% { transform: scale(0.82); opacity: 0.2; } 100% { transform: scale(1); opacity: 1; } }
+  .sig-sub { margin: 4px 0 8px; font-size: clamp(12.5px, 1.9vw, 18px); font-weight: 800; color: #c9d6f5; line-height: 1.4; word-break: keep-all; }
+  .sig-bar { height: 8px; border-radius: 999px; background: rgba(255, 255, 255, 0.08); overflow: hidden; }
+  .sig-bar-fill { height: 100%; width: 0%; border-radius: 999px; background: linear-gradient(90deg, var(--sig, #22e3ff), #ffffff); transition: width 0.08s linear; }
+
+  .buzz-banner {
+    position: absolute; left: 50%; top: 80%; transform: translate(-50%, -50%) rotate(-2deg); z-index: 12;
+    font-size: clamp(20px, 3.4vw, 40px); font-weight: 900; letter-spacing: -0.01em; white-space: nowrap;
+    padding: 8px 30px; border-radius: 999px; color: #06101c;
+    background: linear-gradient(135deg, #7ff0ff, #22e3ff 55%, #3b82ff);
+    box-shadow: 0 0 34px rgba(34, 227, 255, 0.6), 0 12px 28px rgba(0, 0, 0, 0.45);
+    animation: buzz-pop 0.28s cubic-bezier(0.2, 1.6, 0.4, 1);
+  }
+  .buzz-banner[data-who="p2"] {
+    background: linear-gradient(135deg, #ffd166, #ff9a3d 50%, #ff3ea5);
+    color: #200a12; box-shadow: 0 0 34px rgba(255, 154, 61, 0.6), 0 12px 28px rgba(0, 0, 0, 0.45);
+  }
+  @keyframes buzz-pop {
+    0% { transform: translate(-50%, -50%) scale(0.65) rotate(-6deg); opacity: 0; }
+    100% { transform: translate(-50%, -50%) scale(1) rotate(-2deg); opacity: 1; }
+  }
+
+  .celebrate { position: absolute; inset: 0; z-index: 40; pointer-events: none; overflow: hidden; }
+  .celebrate span {
+    position: absolute; top: -12%; display: block; line-height: 1;
+    animation: confetti-fall 2.6s linear forwards;
+    filter: drop-shadow(0 0 8px rgba(255, 225, 77, 0.45));
+  }
+  @keyframes confetti-fall {
+    0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+    80% { opacity: 1; }
+    100% { transform: translateY(520px) rotate(520deg); opacity: 0; }
+  }
+  .overlay {
+    position: absolute; inset: 0; z-index: 30; display: flex; align-items: center; justify-content: center; padding: 14px;
+    background: radial-gradient(circle at 50% 40%, rgba(10, 14, 34, 0.72), rgba(3, 5, 12, 0.9));
+    -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+  }
+  .overlay-card {
+    width: min(600px, 100%); max-height: 100%; overflow: auto; padding: 22px 24px 20px; border-radius: 24px; text-align: center;
+    background: linear-gradient(165deg, rgba(20, 28, 62, 0.95), rgba(8, 11, 26, 0.96));
+    border: 1.5px solid rgba(120, 160, 255, 0.4);
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6), 0 0 40px rgba(34, 227, 255, 0.12);
+  }
+  .ov-emoji { font-size: 46px; line-height: 1; filter: drop-shadow(0 0 18px rgba(34, 227, 255, 0.45)); }
+  .ov-title { margin: 8px 0 2px; font-size: clamp(24px, 4vw, 34px); font-weight: 900; letter-spacing: -0.02em; }
+  .ov-tag { font-size: 12.5px; font-weight: 900; letter-spacing: 0.1em; color: #8fe9ff; }
+  .ov-desc { margin: 10px 0 12px; white-space: pre-line; font-size: clamp(13.5px, 2vw, 16px); font-weight: 700; color: #c9d6f5; line-height: 1.6; }
+  .ov-options { margin: 4px 0 12px; }
+  .opt-group { display: flex; align-items: center; justify-content: center; gap: 8px; flex-wrap: wrap; margin: 8px 0; }
+  .opt-label { font-size: 12.5px; font-weight: 900; color: var(--muted); letter-spacing: 0.04em; }
+  .btn {
+    appearance: none; border: 1.5px solid var(--line); background: var(--panel2); color: var(--ink);
+    font-weight: 900; font-size: 16px; height: 50px; padding: 0 24px; border-radius: 16px; cursor: pointer;
+    transition: transform 0.12s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+  }
+  .btn:active { transform: translateY(1px); }
+  .btn.primary {
+    background: linear-gradient(135deg, #22e3ff, #3b82ff 60%, #c084fc); border: 0; color: #03101c;
+    box-shadow: 0 0 26px rgba(34, 227, 255, 0.45), 0 12px 26px rgba(0, 0, 0, 0.4);
+  }
+  .btn.primary:hover { box-shadow: 0 0 36px rgba(34, 227, 255, 0.65), 0 12px 26px rgba(0, 0, 0, 0.4); }
+  .btn.big { height: 58px; font-size: 20px; padding: 0 40px; border-radius: 18px; }
+  .res-emoji { font-size: 48px; line-height: 1; }
+  .res-title { margin: 6px 0 2px; font-size: clamp(24px, 4vw, 36px); font-weight: 900; letter-spacing: -0.02em; }
+  .res-sub { margin: 0 0 10px; font-size: 15px; font-weight: 800; color: #c9d6f5; }
+  .res-score-row { display: flex; align-items: center; justify-content: center; gap: 16px; margin: 8px 0 12px; }
+  .res-score {
+    display: flex; flex-direction: column; align-items: center; gap: 2px; min-width: 110px;
+    padding: 10px 16px; border-radius: 18px; border: 1.5px solid var(--line); background: rgba(255, 255, 255, 0.04);
+  }
+  .res-score span { font-size: 12.5px; font-weight: 900; letter-spacing: 0.08em; }
+  .res-score b { font-size: 44px; font-weight: 900; line-height: 1; font-variant-numeric: tabular-nums; }
+  .res-score.p1 { border-color: rgba(34, 227, 255, 0.5); }
+  .res-score.p1 b { color: #b9f7ff; text-shadow: 0 0 20px rgba(34, 227, 255, 0.5); }
+  .res-score.p2 { border-color: rgba(255, 154, 61, 0.55); }
+  .res-score.p2 b { color: #ffe0c2; text-shadow: 0 0 20px rgba(255, 154, 61, 0.5); }
+  .res-vs { font-size: 26px; font-weight: 900; color: var(--muted); }
+  .res-block { text-align: left; margin: 8px 0 4px; display: flex; flex-direction: column; gap: 6px; }
+  .res-stat {
+    display: flex; justify-content: space-between; align-items: center; gap: 10px;
+    font-size: 13.5px; font-weight: 800; color: #c9d6f5; background: rgba(255, 255, 255, 0.035);
+    border: 1px solid rgba(255, 255, 255, 0.07); border-radius: 12px; padding: 8px 12px;
+  }
+  .res-stat .v { color: #fff; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .res-stat .v b { color: #8ff0ff; }
+  .res-list { display: flex; flex-direction: column; gap: 5px; max-height: 150px; overflow: auto; margin-top: 4px; }
+  .res-list-item {
+    font-size: 12.5px; font-weight: 800; padding: 7px 11px; border-radius: 10px; text-align: left;
+    background: rgba(192, 132, 252, 0.09); border: 1px solid rgba(192, 132, 252, 0.22); color: #e7dbff;
+  }
+  .res-list-item.p2 { background: rgba(255, 154, 61, 0.09); border-color: rgba(255, 154, 61, 0.28); color: #ffe3c8; }
+  .res-list-empty { font-size: 12.5px; color: var(--muted); font-weight: 700; }
+  .res-legend { display: flex; gap: 12px; justify-content: center; font-size: 11.5px; font-weight: 900; letter-spacing: 0.05em; margin-top: 2px; }
+  .lg.p1 { color: #8ff0ff; }
+  .lg.p2 { color: #ffc38f; }
+  .res-actions { display: flex; gap: 10px; justify-content: center; margin-top: 14px; flex-wrap: wrap; }
+
+  .control-bar {
+    display: grid; grid-template-columns: 1fr auto 1fr; grid-template-areas: "p1 act p2";
+    gap: 12px; align-items: stretch; margin-top: 12px;
+  }
+  .control-bar .pad-p1 { grid-area: p1; }
+  .control-bar .action-group { grid-area: act; display: flex; align-items: center; justify-content: center; gap: 10px; flex-wrap: wrap; }
+  .control-bar .pad-p2 { grid-area: p2; }
+  @media (max-width: 760px) {
+    .control-bar { grid-template-columns: 1fr 1fr; grid-template-areas: "p1 p2" "act act"; }
+  }
+  .pad {
+    appearance: none; cursor: pointer; user-select: none; -webkit-user-select: none; touch-action: manipulation;
+    min-height: 86px; border-radius: 20px; padding: 8px 14px;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+    border: 2px solid;
+    transition: transform 0.08s ease, box-shadow 0.15s ease, filter 0.15s ease;
+  }
+  .pad:active { transform: scale(0.97); }
+  .pad-p1 {
+    background: linear-gradient(150deg, rgba(34, 227, 255, 0.24), rgba(59, 130, 255, 0.12));
+    border-color: rgba(34, 227, 255, 0.65); color: #d4faff;
+    box-shadow: 0 0 24px rgba(34, 227, 255, 0.22), inset 0 0 24px rgba(34, 227, 255, 0.08);
+  }
+  .pad-p2 {
+    background: linear-gradient(150deg, rgba(255, 154, 61, 0.26), rgba(255, 62, 165, 0.13));
+    border-color: rgba(255, 154, 61, 0.7); color: #ffe6cf;
+    box-shadow: 0 0 24px rgba(255, 154, 61, 0.24), inset 0 0 24px rgba(255, 154, 61, 0.08);
+  }
+  .pad-text { font-size: clamp(18px, 2.6vw, 24px); font-weight: 900; letter-spacing: -0.01em; }
+  .pad-keys { font-size: 12px; font-weight: 900; letter-spacing: 0.1em; opacity: 0.85; }
+  .act-btn {
+    appearance: none; cursor: pointer; font-weight: 900; font-size: clamp(15px, 2vw, 19px);
+    min-height: 60px; padding: 0 20px; border-radius: 16px; border: 2px solid;
+    transition: transform 0.08s ease, box-shadow 0.15s ease;
+  }
+  .act-btn:active { transform: translateY(1px); }
+  .act-btn.ok { background: linear-gradient(140deg, rgba(61, 255, 160, 0.28), rgba(20, 180, 110, 0.2)); border-color: rgba(61, 255, 160, 0.7); color: #c8ffe4; box-shadow: 0 0 20px rgba(61, 255, 160, 0.22); }
+  .act-btn.no { background: linear-gradient(140deg, rgba(255, 84, 112, 0.26), rgba(255, 120, 80, 0.16)); border-color: rgba(255, 84, 112, 0.65); color: #ffd4dc; }
+  .act-btn.hint { background: rgba(255, 255, 255, 0.05); border-color: rgba(192, 132, 252, 0.5); color: #e7d8ff; font-size: 15px; padding: 0 14px; min-height: 52px; }
+  .act-btn.finish { background: rgba(255, 255, 255, 0.06); border-color: var(--line); color: #dfe8ff; font-size: 15px; padding: 0 14px; min-height: 52px; }
+  .stage-hint { margin: 10px 2px 0; text-align: center; font-size: 13px; font-weight: 700; color: var(--muted); line-height: 1.5; }
+  .stage-hint.ok { color: #9bf0c9; }
+  .stage-hint.warn { color: #ffc9d1; }
+
+  .cam-source {
+    position: fixed; left: -10px; top: -10px; width: 2px; height: 2px; opacity: 0;
+    pointer-events: none; z-index: -1;
+  }
+  @media (max-width: 640px) {
+    .arena-frame { min-height: 360px; border-radius: 20px; }
+    .topbar { padding: 8px 10px; gap: 6px; }
+    .brand-mark { width: 32px; height: 32px; flex: 0 0 32px; font-size: 18px; border-radius: 10px; }
+    .brand-title { font-size: 15px; }
+    .brand-sub { display: none; }
+    .top-actions { gap: 5px; }
+    .tbtn { height: 33px; font-size: 12.5px; padding: 0 10px; border-radius: 10px; }
+    .seg-btn { height: 27px; font-size: 12px; padding: 0 9px; }
+    .wrap { padding: 16px 12px 36px; }
+    .stage-head { gap: 8px; }
+    .cam-preview-wrap, .cam-preview-wrap canvas { width: 92px; flex-basis: 92px; }
+    .cam-preview-wrap canvas { height: 69px; }
+    .hud { top: 8px; width: min(35%, 148px); padding: 6px 9px; border-radius: 13px; }
+    .hud-p1 { left: 8px; } .hud-p2 { right: 8px; }
+    .hud-badge { font-size: 10px; padding: 2px 6px; }
+    .hud-tag { font-size: 9px; letter-spacing: 0.08em; }
+    .hud-score { font-size: 26px; margin: 2px 0 4px; }
+    .hud-meter { height: 7px; }
+    .hud-state { font-size: 10.5px; margin-top: 4px; min-height: 14px; }
+    .signal-card { top: 55%; width: 86%; padding: 10px 12px 10px; border-radius: 18px; }
+    .sig-kicker { font-size: 10px; letter-spacing: 0.1em; }
+    .sig-main { font-size: clamp(19px, 5.6vw, 30px); margin: 4px 0 3px; }
+    .sig-sub { font-size: 11.5px; margin: 3px 0 6px; }
+    .cho-tile { min-width: 58px; height: 66px; font-size: 36px; border-radius: 14px; }
+    .buzz-banner { top: 83%; font-size: 20px; padding: 6px 20px; }
+    .overlay { padding: 8px; }
+    .overlay-card { padding: 12px 14px 12px; border-radius: 18px; }
+    .ov-emoji { font-size: 26px; }
+    .ov-title { font-size: 21px; margin: 4px 0 0; }
+    .ov-tag { font-size: 11px; }
+    .ov-desc { margin: 6px 0 8px; font-size: 12.5px; line-height: 1.45; }
+    .opt-group { margin: 4px 0; gap: 5px; }
+    .opt-label { font-size: 11px; }
+    .btn { height: 44px; font-size: 15px; padding: 0 16px; border-radius: 13px; }
+    .btn.big { height: 46px; font-size: 17px; padding: 0 28px; border-radius: 14px; }
+    .res-emoji { font-size: 32px; }
+    .res-title { font-size: 22px; }
+    .res-sub { font-size: 13px; margin-bottom: 6px; }
+    .res-score-row { margin: 4px 0 8px; gap: 10px; }
+    .res-score { min-width: 82px; padding: 6px 10px; border-radius: 14px; }
+    .res-score b { font-size: 30px; }
+    .res-stat { font-size: 12px; padding: 5px 9px; }
+    .res-list { max-height: 74px; }
+    .res-actions { margin-top: 8px; gap: 8px; }
+    .control-bar { gap: 8px; margin-top: 9px; }
+    .pad { min-height: 66px; border-radius: 16px; }
+    .act-btn { min-height: 50px; padding: 0 12px; font-size: 14px; border-radius: 13px; }
+    .act-btn.hint, .act-btn.finish { min-height: 44px; font-size: 13px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .cho-tile, .buzz-banner { animation: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- 카메라 원본: 화면에는 절대 직접 표시하지 않고(작은 미리보기는 캔버스에 그려 보여 줌)
+     브라우저 안에서 움직임 차분 계산에만 사용. 저장·전송 없음. -->
+<video id="camVideo" class="cam-source" playsinline muted autoplay aria-hidden="true"></video>
+<canvas id="camAnalysis" width="64" height="48" hidden aria-hidden="true"></canvas>
+
+<header class="topbar">
+  <div class="brand">
+    <span class="brand-mark" aria-hidden="true">⚡</span>
+    <div>
+      <div class="brand-title">모션 리액션 아레나</div>
+      <div class="brand-sub">초4 짝치료 · 1:1 아케이드</div>
+    </div>
+  </div>
+  <div class="top-actions">
+    <button type="button" class="tbtn" id="homeBtn">🏠 홈</button>
+    <button type="button" class="tbtn" id="camBtn" aria-pressed="false">📷 카메라 켜기</button>
+    <div class="seg-group" role="group" aria-label="카메라 화면 표시">
+      <button type="button" class="seg-btn active" data-display="preview">👁 작은 미리보기</button>
+      <button type="button" class="seg-btn" data-display="off">🙈 화면 숨김</button>
+    </div>
+    <div class="seg-group" role="group" aria-label="움직임 민감도">
+      <button type="button" class="seg-btn" data-sens="weak">약함</button>
+      <button type="button" class="seg-btn active" data-sens="normal">보통</button>
+      <button type="button" class="seg-btn" data-sens="sensitive">민감</button>
+    </div>
+    <button type="button" class="tbtn active" id="soundBtn" aria-pressed="true">🔊 소리 켜짐</button>
+  </div>
+</header>
+
+<div class="wrap">
+  <!-- ================= HOME ================= -->
+  <section class="home-screen" id="homeScreen">
+    <div class="hero">
+      <h1>⚡ 모션 리액션 아레나</h1>
+      <p>초4 짝치료 1:1 카메라 모션 게임쇼 — 순발력 · 어휘 · 협동 콤보!<br>화면 왼쪽이 <b style="color:#8ff0ff">1P 시안</b>, 오른쪽이 <b style="color:#ffc38f">2P 오렌지</b>예요.</p>
+      <div class="hero-chips">
+        <span class="chip green">🔒 영상은 이 기기 안에서만 계산 · 저장·전송 없음</span>
+        <span class="chip">🎮 카메라 모션 + 터치 + 키보드 (A / L 또는 ← / →)</span>
+        <span class="chip warm">⚡ 오늘(월) 오후 3시 초4 짝치료 추천</span>
+      </div>
+    </div>
+
+    <div class="mode-grid">
+      <button type="button" class="mode-card" data-mode="speed">
+        <span class="mode-emoji" aria-hidden="true">⚡</span>
+        <h2>스피드 리액션</h2>
+        <span class="mode-tag">순발력 + 억제 조절 · 10라운드 1:1</span>
+        <p>⚡ 움직여! 가 뜨면 먼저 움직인 쪽 +1! 🧊 얼음! 멈춰! 와 🔄 반대로! 움직이지 마! 가 뜨면 2초 동안 꼭 참기 — 움직이면 −1!</p>
+        <span class="mode-go">대결 시작 →</span>
+      </button>
+
+      <button type="button" class="mode-card" data-mode="cho">
+        <span class="mode-emoji" aria-hidden="true">🧠</span>
+        <h2>초성 모션 배틀</h2>
+        <span class="mode-tag">어휘 + 발화 + 순발력 · 1:1</span>
+        <p>주제와 2글자 초성을 보고 단어를 크게 외치세요! 먼저 팔을 크게 흔든 사람이 🔔 버저! 치료사가 ⭕ 정답 / ❌ 패스·다시 로 판정해요.</p>
+        <span class="mode-go">대결 시작 →</span>
+      </button>
+
+      <button type="button" class="mode-card" data-mode="combo">
+        <span class="mode-emoji" aria-hidden="true">🤝</span>
+        <h2>팀 콤보 미션</h2>
+        <span class="mode-tag">번갈아 하기 협동 모드 · 60초</span>
+        <p>👈 1P 차례! / 👉 2P 차례! 가 번갈아 켜져요. 자기 차례에 움직이면 콤보 +1! 둘이 힘을 합쳐 목표 콤보(15·20·25)에 도전!</p>
+        <span class="mode-go">협동 시작 →</span>
+      </button>
+    </div>
+
+    <section class="panel" aria-label="카메라 모션 센서">
+      <div class="panel-head">
+        <h2>📷 카메라 모션 센서</h2>
+        <span class="privacy-chip">🔒 영상은 브라우저 안에서만 · 외부 저장·전송 절대 없음</span>
+      </div>
+      <p class="panel-desc">카메라 영상은 브라우저 안에서만 움직임 차분(64×48, 좌우 반전)을 계산하는 데 쓰고, 화면 왼쪽 절반(1P)과 오른쪽 절반(2P)을 따로 감지해요. 화면 표시는 상단 <b>👁 작은 미리보기</b> / <b>🙈 화면 숨김</b>에서 고를 수 있고, 숨김에서는 모션 감지 바만 보여요.</p>
+      <div class="cam-status" id="camStatus">카메라가 꺼져 있어요. 상단 [📷 카메라 켜기]를 누르고 권한 창에서 "허용"을 눌러 주세요. 카메라 없이도 터치·키보드로 놀 수 있어요!</div>
+      <div class="home-meters">
+        <div class="hm hm-p1">
+          <div class="hm-head"><span>🔵 1P · 왼쪽 절반</span><b id="hm1Val">0%</b></div>
+          <div class="hm-bar"><div class="hm-fill" id="hm1Fill"></div></div>
+        </div>
+        <div class="hm hm-p2">
+          <div class="hm-head"><span>🟠 2P · 오른쪽 절반</span><b id="hm2Val">0%</b></div>
+          <div class="hm-bar"><div class="hm-fill" id="hm2Fill"></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel" aria-label="초성 문제 추가">
+      <div class="panel-head">
+        <h2>🧠 초성 문제 추가 <span class="custom-count" id="customCount"></span></h2>
+      </div>
+      <p class="panel-desc">수업에 맞는 주제와 2글자 초성을 직접 넣어 보세요. (예: 주제 <b>학교</b> · 초성 <b>ㅅㅈ</b> · 정답 예시 <b>숙제</b>) 추가한 문제는 이 브라우저에만 저장되고 초성 모션 배틀에 섞여 나와요.</p>
+      <div class="custom-form">
+        <input id="customTopicInput" maxlength="10" placeholder="주제 (예: 학교)" autocomplete="off">
+        <input id="customChoInput" maxlength="5" placeholder="초성 2글자 (예: ㅅㅈ)" autocomplete="off">
+        <input id="customAnsInput" maxlength="24" placeholder="정답 예시 (선택, 예: 숙제)" autocomplete="off">
+        <button type="button" id="addChoBtn">＋ 추가</button>
+      </div>
+      <div class="custom-hint" id="addChoHint"></div>
+      <div class="custom-list" id="customList"></div>
+    </section>
+
+    <div class="note-box">
+      💡 <b>조작 안내</b> — 두 아이가 나란히 앉아 화면 왼쪽 절반(1P)과 오른쪽 절반(2P)에서 몸을 움직여요. 카메라 없이도 아래 큰 터치 패드, 키보드 <b>A / ←</b>(1P), <b>L / →</b>(2P)로 그대로 놀 수 있어요. 초성 모션 배틀 판정은 <b>⭕ 정답</b>(Enter 또는 O) / <b>❌ 패스·다시</b>(X 또는 Backspace) 버튼으로 해요. 이 파일은 크롬(Chrome)이나 사파리(Safari)에서 바로 열면 돼요.
+    </div>
+  </section>
+
+  <!-- ================= STAGE ================= -->
+  <section class="stage-screen" id="stageScreen">
+    <div class="stage-head">
+      <div class="stage-title-wrap">
+        <span class="stage-mode-emoji" id="stageEmoji" aria-hidden="true">⚡</span>
+        <div>
+          <h2 class="stage-title" id="stageTitle">스피드 리액션</h2>
+          <div class="stage-round" id="roundInfo">ROUND 0 / 10</div>
+        </div>
+      </div>
+      <div class="cam-preview-wrap" id="camPreviewWrap" hidden>
+        <canvas id="camPreview" width="160" height="120" aria-label="카메라 미리보기"></canvas>
+        <span class="cam-preview-tag">👁 미리보기</span>
+      </div>
+      <div class="stage-top-actions">
+        <button type="button" class="tbtn" id="stageCamBtn" aria-pressed="false">📷 카메라 켜기</button>
+        <button type="button" class="tbtn" id="restartBtn">↻ 다시</button>
+      </div>
+    </div>
+
+    <div class="arena-frame" id="arenaFrame">
+      <canvas id="arenaCanvas" aria-hidden="true"></canvas>
+
+      <div class="hud hud-p1" id="p1Hud">
+        <div class="hud-top"><span class="hud-badge">1P</span><span class="hud-tag">CYAN</span></div>
+        <div class="hud-score" id="p1Score">0</div>
+        <div class="hud-meter" aria-hidden="true"><div class="hud-meter-fill" id="p1GaugeFill"></div></div>
+        <div class="hud-state" id="p1State">대기</div>
+      </div>
+      <div class="hud hud-p2" id="p2Hud">
+        <div class="hud-top"><span class="hud-badge">2P</span><span class="hud-tag">ORANGE</span></div>
+        <div class="hud-score" id="p2Score">0</div>
+        <div class="hud-meter" aria-hidden="true"><div class="hud-meter-fill" id="p2GaugeFill"></div></div>
+        <div class="hud-state" id="p2State">대기</div>
+      </div>
+
+      <div class="signal-card" id="signalCard" data-kind="ready">
+        <div class="sig-kicker" id="sigKicker">ROUND 0 / 10</div>
+        <div class="sig-main" id="sigMain">⚡ 모션 리액션 아레나</div>
+        <div class="cho-tiles" id="choTiles" hidden>
+          <span class="cho-tile" id="choTile1">ㅅ</span>
+          <span class="cho-tile" id="choTile2">ㅈ</span>
+        </div>
+        <div class="sig-sub" id="sigSub">모드를 골라 시작해요!</div>
+        <div class="sig-bar" aria-hidden="true"><div class="sig-bar-fill" id="sigBarFill"></div></div>
+      </div>
+
+      <div class="buzz-banner" id="buzzBanner" data-who="p1" hidden>🔔 1P 버저!</div>
+
+      <!-- 모드 소개 오버레이 -->
+      <div class="overlay" id="introOverlay">
+        <div class="overlay-card">
+          <div class="ov-emoji" id="introEmoji">⚡</div>
+          <h3 class="ov-title" id="introTitle">스피드 리액션</h3>
+          <div class="ov-tag" id="introTag">순발력 + 억제 조절 · 10라운드</div>
+          <p class="ov-desc" id="introDesc"></p>
+          <div class="ov-options" id="introOptions">
+            <div class="opt-group" id="comboOptGroup" hidden>
+              <span class="opt-label">목표 콤보</span>
+              <div class="seg-group" role="group" aria-label="목표 콤보">
+                <button type="button" class="seg-btn" data-target="15">15</button>
+                <button type="button" class="seg-btn active" data-target="20">20</button>
+                <button type="button" class="seg-btn" data-target="25">25</button>
+              </div>
+              <span class="opt-label">난이도</span>
+              <div class="seg-group" role="group" aria-label="콤보 난이도">
+                <button type="button" class="seg-btn active" data-combomode="keep">🛡 콤보 유지 (연습)</button>
+                <button type="button" class="seg-btn" data-combomode="reset">🔥 콤보 리셋 (도전)</button>
+              </div>
+            </div>
+          </div>
+          <button type="button" class="btn primary big" id="startBtn">▶ 시작!</button>
+        </div>
+      </div>
+
+      <!-- 결과 오버레이 -->
+      <div class="overlay" id="resultOverlay" hidden>
+        <div class="overlay-card">
+          <div class="res-emoji" id="resEmoji">🏆</div>
+          <h3 class="res-title" id="resTitle">1P 승리!</h3>
+          <p class="res-sub" id="resSub"></p>
+
+          <div class="res-score-row" id="resScoreRow">
+            <div class="res-score p1"><span>🔵 1P</span><b id="resP1">0</b></div>
+            <span class="res-vs">:</span>
+            <div class="res-score p2"><span>🟠 2P</span><b id="resP2">0</b></div>
+          </div>
+
+          <div class="res-block" id="resBlockSpeed" hidden>
+            <div class="res-stat"><span>⚡ 평균 반응속도</span><span class="v"><b id="resSpeedRt1">-</b> / <b id="resSpeedRt2">-</b></span></div>
+            <div class="res-stat"><span>🎯 정확도</span><span class="v"><b id="resSpeedAcc1">-</b> / <b id="resSpeedAcc2">-</b></span></div>
+            <div class="res-stat"><span>🧊 얼음 성공</span><span class="v"><b id="resSpeedIce1">-</b> / <b id="resSpeedIce2">-</b></span></div>
+            <div class="res-stat"><span>💥 얼음 깨짐</span><span class="v"><b id="resSpeedBreak1">-</b> / <b id="resSpeedBreak2">-</b></span></div>
+            <div class="res-legend"><span class="lg p1">왼쪽 = 1P 시안</span><span class="lg p2">오른쪽 = 2P 오렌지</span></div>
+          </div>
+
+          <div class="res-block" id="resBlockCho" hidden>
+            <div class="res-stat"><span>⭕ 맞힌 단어</span><span class="v"><b id="resChoSolved1">0</b> / <b id="resChoSolved2">0</b></span></div>
+            <div class="res-stat"><span>🔔 버저 횟수</span><span class="v"><b id="resChoBuzz1">0</b> / <b id="resChoBuzz2">0</b></span></div>
+            <div class="res-list" id="resChoList"></div>
+          </div>
+
+          <div class="res-block" id="resBlockCombo" hidden>
+            <div class="res-stat"><span>🔥 달성 콤보</span><span class="v"><b id="resComboDone">0</b> / 목표 <b id="resComboTarget">20</b></span></div>
+            <div class="res-stat"><span>⏱ 남은 시간</span><span class="v"><b id="resComboLeft">0</b>초</span></div>
+            <div class="res-stat"><span>✅ 성공 (1P / 2P)</span><span class="v"><b id="resComboP1">0</b> / <b id="resComboP2">0</b></span></div>
+            <div class="res-stat"><span>⚠️ 놓침·실수</span><span class="v"><b id="resComboMiss">0</b>회</span></div>
+          </div>
+
+          <div class="res-actions">
+            <button type="button" class="btn primary" id="againBtn">🔁 한 번 더</button>
+            <button type="button" class="btn" id="homeBtn2">🏠 홈으로</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="celebrate" id="celebrate" hidden aria-hidden="true"></div>
+    </div>
+
+    <div class="control-bar">
+      <button type="button" class="pad pad-p1" id="padP1">
+        <span class="pad-text">1P 터치!</span>
+        <span class="pad-keys">A · ←</span>
+      </button>
+      <div class="action-group" id="actionGroup">
+        <button type="button" class="act-btn ok" id="correctBtn" hidden>⭕ 정답 (+1)</button>
+        <button type="button" class="act-btn no" id="passBtn" hidden>❌ 패스 · 다시</button>
+        <button type="button" class="act-btn hint" id="hintBtn" hidden>💡 힌트 보기</button>
+        <button type="button" class="act-btn finish" id="finishBtn" hidden>🏁 결과 보기</button>
+      </div>
+      <button type="button" class="pad pad-p2" id="padP2">
+        <span class="pad-text">2P 터치!</span>
+        <span class="pad-keys">L · →</span>
+      </button>
+    </div>
+
+    <div class="stage-hint" id="stageHint">📷 카메라를 켜면 몸으로 놀 수 있어요. 지금은 터치·키보드로도 OK!</div>
+  </section>
+</div>
+
+<script>
+(function () {
+  'use strict';
+
+  // ============================================================
+  // 0. Helpers
+  // ============================================================
+  var CHO_CUSTOM_KEY = 'motion_arena_custom_cho_v1';
+  var SOUND_KEY = 'motion_arena_sound_v1';
+
+  function $(id) { return document.getElementById(id); }
+  function qsa(sel) {
+    var list = document.querySelectorAll(sel);
+    return Array.prototype.slice.call(list);
+  }
+  function clamp(v, a, b) { return v < a ? a : (v > b ? b : v); }
+  function pName(p) { return p === 0 ? '1P' : '2P'; }
+  function nowMs() {
+    if (typeof performance !== 'undefined' && performance && typeof performance.now === 'function') return performance.now();
+    return Date.now();
+  }
+  function readJSON(key, fallback) {
+    try {
+      var raw = localStorage.getItem(key);
+      if (!raw) return fallback;
+      var v = JSON.parse(raw);
+      return v == null ? fallback : v;
+    } catch (e) { return fallback; }
+  }
+  function writeJSON(key, val) {
+    try { localStorage.setItem(key, JSON.stringify(val)); } catch (e) {}
+  }
+  function avg(arr) {
+    if (!arr || !arr.length) return null;
+    var s = 0;
+    for (var i = 0; i < arr.length; i++) s += arr[i];
+    return s / arr.length;
+  }
+  function shuffle(arr) {
+    var a = arr.slice();
+    for (var i = a.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var tmp = a[i]; a[i] = a[j]; a[j] = tmp;
+    }
+    return a;
+  }
+
+  // ============================================================
+  // 1. Sound (Web Audio API, iOS-safe)
+  // ============================================================
+  var soundEnabled = true;
+  var audioCtx = null;
+
+  function ensureAudio() {
+    if (!soundEnabled) return null;
+    var AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return null;
+    try {
+      if (!audioCtx) audioCtx = new AC();
+      if (audioCtx.state === 'suspended' && typeof audioCtx.resume === 'function') {
+        var pr = audioCtx.resume();
+        if (pr && typeof pr.catch === 'function') pr.catch(function () {});
+      }
+    } catch (e) { return null; }
+    return audioCtx;
+  }
+  function unlockAudio() {
+    if (!soundEnabled) return;
+    ensureAudio();
+  }
+  function tone(freq, dur, type, vol, delay) {
+    if (!soundEnabled) return;
+    var run = function () {
+      var ctx = ensureAudio();
+      if (!ctx) return;
+      try {
+        var t0 = ctx.currentTime;
+        var osc = ctx.createOscillator();
+        var gain = ctx.createGain();
+        osc.type = type || 'sine';
+        osc.frequency.setValueAtTime(freq, t0);
+        gain.gain.setValueAtTime(0.0001, t0);
+        gain.gain.exponentialRampToValueAtTime(vol || 0.08, t0 + 0.02);
+        gain.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(t0);
+        osc.stop(t0 + dur + 0.03);
+      } catch (e) {}
+    };
+    if (delay) setTimeout(run, delay); else run();
+  }
+  var SFX = {
+    set: function () { tone(440, 0.07, 'square', 0.04); },
+    go: function () { tone(660, 0.08, 'sawtooth', 0.07); tone(990, 0.16, 'sawtooth', 0.08, 70); },
+    ice: function () { tone(220, 0.22, 'triangle', 0.1); tone(165, 0.3, 'triangle', 0.09, 90); },
+    reverse: function () { tone(520, 0.09, 'square', 0.06); tone(390, 0.16, 'square', 0.07, 80); },
+    win: function () { [523.25, 659.25, 783.99, 1046.5].forEach(function (f, i) { tone(f, 0.16, 'triangle', 0.11, i * 90); }); },
+    fail: function () { tone(150, 0.2, 'sawtooth', 0.09); tone(110, 0.26, 'sawtooth', 0.09, 100); },
+    buzzer: function () { tone(880, 0.1, 'square', 0.07); tone(880, 0.1, 'square', 0.07, 130); },
+    correct: function () { tone(783.99, 0.1, 'sine', 0.1); tone(1174.66, 0.18, 'sine', 0.1, 90); },
+    pass: function () { tone(320, 0.1, 'sine', 0.06); },
+    miss: function () { tone(200, 0.16, 'triangle', 0.07); },
+    combo: function (n) {
+      var f = 440 * Math.pow(1.045, clamp((n || 1) - 1, 0, 24));
+      tone(f, 0.07, 'sine', 0.09);
+      tone(f * 1.5, 0.09, 'sine', 0.07, 55);
+    },
+    comboWin: function () { [523.25, 659.25, 783.99, 1046.5, 1318.5, 1568].forEach(function (f, i) { tone(f, 0.16, 'triangle', 0.11, i * 85); }); },
+    timeout: function () { [392, 349.23, 293.66].forEach(function (f, i) { tone(f, 0.2, 'triangle', 0.09, i * 140); }); }
+  };
+  function updateSoundBtn() {
+    var b = $('soundBtn');
+    if (!b) return;
+    b.textContent = soundEnabled ? '🔊 소리 켜짐' : '🔇 소리 꺼짐';
+    b.classList.toggle('active', soundEnabled);
+    b.setAttribute('aria-pressed', String(soundEnabled));
+  }
+  function toggleSound() {
+    soundEnabled = !soundEnabled;
+    try { localStorage.setItem(SOUND_KEY, soundEnabled ? '1' : '0'); } catch (e) {}
+    updateSoundBtn();
+    if (soundEnabled) { unlockAudio(); SFX.set(); }
+  }
+
+  // ============================================================
+  // 2. Camera motion engine (frame-diff on hidden 64x48 canvas, mirrored)
+  //    Reference pattern from 겨울_신체_놀이터_모션게임.html
+  // ============================================================
+  var camVideo = $('camVideo');
+  var camAnalysis = $('camAnalysis');
+  var aCtx = camAnalysis && camAnalysis.getContext ? camAnalysis.getContext('2d', { willReadFrequently: true }) : null;
+  var camPreview = $('camPreview');
+  var pCtx = camPreview && camPreview.getContext ? camPreview.getContext('2d') : null;
+
+  var AW = 64, AH = 48;
+  var PIXEL_DIFF = 30;
+  var CAM_FPS = 15;
+  var SENS_TRIGGER = { weak: 0.080, normal: 0.046, sensitive: 0.028 };
+
+  var camStream = null;
+  var cameraActive = false;
+  var camStarting = false;
+  var camErrorMsg = '';
+  var camDisplay = 'preview';      // preview | off  (off = 화면 숨김, 모션 감지 바만 표시)
+  var camSensitivity = 'normal';   // weak | normal | sensitive
+  var prevLuma = new Uint8ClampedArray(AW * AH);
+  var hasPrevLuma = false;
+  var camLastTick = 0;
+
+  function newMotion() { return { raw: 0, strength: 0 }; }
+  var motion = [newMotion(), newMotion()];  // [0] = 1P (screen left half), [1] = 2P (screen right half)
+
+  function isMoving(p) { return motion[p].strength >= 1.0; }
+
+  function updateMotionVector(m, ratio, dt, trig) {
+    var floor = Math.max(0.004, trig * 0.30);
+    var target = ratio > floor ? Math.min(1.25, ratio / trig) : 0;
+    var smooth = 1 - Math.exp(-dt / 0.14);
+    m.strength += (target - m.strength) * smooth;
+    if (m.strength < 0.02) m.strength = 0;
+    m.raw = ratio;
+  }
+
+  function analyzeCameraFrame(dt) {
+    if (!camVideo || camVideo.readyState < 2 || !camVideo.videoWidth) return;
+    if (!aCtx) return;
+    aCtx.drawImage(camVideo, 0, 0, AW, AH);
+    var data;
+    try { data = aCtx.getImageData(0, 0, AW, AH).data; } catch (e) { return; }
+
+    var ch = [0, 0];
+    var half = AW / 2;
+    for (var y = 0; y < AH; y++) {
+      var rowOff = y * AW;
+      for (var x = 0; x < AW; x++) {
+        var i = rowOff + x;
+        var px = i * 4;
+        var luma = (data[px] * 77 + data[px + 1] * 150 + data[px + 2] * 29) >> 8;
+        if (hasPrevLuma) {
+          var d = luma > prevLuma[i] ? luma - prevLuma[i] : prevLuma[i] - luma;
+          if (d > PIXEL_DIFF) {
+            var sx = AW - 1 - x;                 // mirrored screen x (scaleX(-1))
+            ch[sx < half ? 0 : 1]++;
+          }
+        }
+        prevLuma[i] = luma;
+      }
+    }
+    hasPrevLuma = true;
+
+    var halfArea = (AW * AH) / 2;
+    var trig = SENS_TRIGGER[camSensitivity] || SENS_TRIGGER.normal;
+    for (var s = 0; s < 2; s++) {
+      updateMotionVector(motion[s], ch[s] / halfArea, dt, trig);
+    }
+    updateMetersUI();
+    drawPreview();
+  }
+
+  function drawPreview() {
+    if (!pCtx || !camPreview) return;
+    var w = camPreview.width, h = camPreview.height;
+    if (!cameraActive || camDisplay !== 'preview' || !camVideo || camVideo.readyState < 2) {
+      try { pCtx.clearRect(0, 0, w, h); } catch (e) {}
+      return;
+    }
+    try {
+      pCtx.save();
+      pCtx.translate(w, 0);
+      pCtx.scale(-1, 1);
+      pCtx.drawImage(camVideo, 0, 0, w, h);
+      pCtx.restore();
+    } catch (e) {}
+  }
+
+  function updateMetersUI() {
+    var trig = SENS_TRIGGER[camSensitivity] || SENS_TRIGGER.normal;
+    for (var p = 0; p < 2; p++) {
+      var m = motion[p];
+      var pct = clamp((m.raw / (trig * 1.5)) * 100, 0, 100);
+      var pctText = Math.round(pct) + '%';
+      var fill = $(p === 0 ? 'p1GaugeFill' : 'p2GaugeFill');
+      var hmFill = $(p === 0 ? 'hm1Fill' : 'hm2Fill');
+      var hmVal = $(p === 0 ? 'hm1Val' : 'hm2Val');
+      if (fill) fill.style.width = pctText;
+      if (hmFill) hmFill.style.width = pctText;
+      if (hmVal) hmVal.textContent = pctText;
+      var hud = $(p === 0 ? 'p1Hud' : 'p2Hud');
+      if (hud) hud.classList.toggle('moving', m.strength >= 1.0);
+    }
+  }
+
+  function camErrorMessage(err) {
+    var name = (err && err.name) ? err.name : '';
+    if (name === 'NotAllowedError' || name === 'PermissionDeniedError' || name === 'SecurityError') {
+      return '카메라 권한이 허용되지 않았어요. 주소창 옆의 카메라 아이콘을 눌러 "허용"을 선택한 뒤 [📷 카메라 켜기]를 다시 눌러 주세요. 지금은 터치·키보드로 계속 놀 수 있어요!';
+    }
+    if (name === 'NotFoundError' || name === 'DevicesNotFoundError') {
+      return '사용할 수 있는 카메라를 찾지 못했어요. 카메라를 연결한 뒤 다시 시도해 주시고, 지금은 터치·키보드로 계속 놀 수 있어요!';
+    }
+    if (name === 'NotReadableError' || name === 'TrackStartError' || name === 'AbortError') {
+      return '다른 프로그램(화상회의 등)이 카메라를 사용 중이에요. 그 프로그램을 닫고 다시 시도해 주세요. 지금은 터치·키보드로 계속 놀 수 있어요!';
+    }
+    if (name === 'OverconstrainedError' || name === 'ConstraintNotSatisfiedError') {
+      return '이 카메라가 요청한 화면 크기를 지원하지 않아요. 다른 카메라를 연결하거나 터치·키보드로 계속 놀아 주세요!';
+    }
+    return '카메라를 시작할 수 없어요. 이 파일을 크롬(Chrome)이나 사파리(Safari)에서 열고, 권한 창이 뜨면 "허용"을 눌러 주세요. 지금은 터치·키보드로 계속 놀 수 있어요!';
+  }
+
+  function camStatusText() {
+    if (cameraActive) return '🟢 카메라가 켜져 있어요. 왼쪽 절반(1P)·오른쪽 절반(2P)의 움직임을 각각 감지해요. 영상은 이 기기 안에서만 계산하고 저장하거나 보내지 않아요.';
+    if (camStarting) return '⏳ 카메라를 켜는 중… 브라우저 위쪽 권한 창에서 "허용"을 눌러 주세요.';
+    if (camErrorMsg) return '⚠️ ' + camErrorMsg;
+    return '카메라가 꺼져 있어요. 상단 [📷 카메라 켜기]를 누르고 권한 창에서 "허용"을 눌러 주세요. 카메라 없이도 터치·키보드(A / L 또는 ← / →)로 놀 수 있어요!';
+  }
+
+  function updateStageHint() {
+    var h = $('stageHint');
+    if (!h) return;
+    if (cameraActive) {
+      h.textContent = '🟢 카메라 모션 켜짐 — 왼쪽 절반(1P 시안) · 오른쪽 절반(2P 오렌지)을 따로 감지해요. 화면 표시: ' + (camDisplay === 'preview' ? '작은 미리보기' : '화면 숨김(모션 감지 바만 표시)');
+      h.classList.add('ok'); h.classList.remove('warn');
+    } else if (camStarting) {
+      h.textContent = '⏳ 카메라를 켜는 중… 권한 창에서 "허용"을 눌러 주세요.';
+      h.classList.remove('ok', 'warn');
+    } else if (camErrorMsg) {
+      h.textContent = '⚠️ ' + camErrorMsg;
+      h.classList.add('warn'); h.classList.remove('ok');
+    } else {
+      h.textContent = '📷 카메라를 켜면 몸으로 놀 수 있어요. 지금은 1P → A / ←, 2P → L / → 키나 아래 큰 터치 패드로도 OK!';
+      h.classList.remove('ok', 'warn');
+    }
+  }
+
+  function syncCameraUI() {
+    var busy = cameraActive || camStarting;
+    var camBtn = $('camBtn');
+    if (camBtn) {
+      camBtn.textContent = busy ? '📷 카메라 끄기' : '📷 카메라 켜기';
+      camBtn.classList.toggle('active', busy);
+      camBtn.setAttribute('aria-pressed', String(busy));
+    }
+    var stageCamBtn = $('stageCamBtn');
+    if (stageCamBtn) {
+      stageCamBtn.textContent = busy ? '📷 카메라 끄기' : '📷 카메라 켜기';
+      stageCamBtn.classList.toggle('active', busy);
+      stageCamBtn.setAttribute('aria-pressed', String(busy));
+    }
+    qsa('.seg-btn[data-sens]').forEach(function (b) { b.classList.toggle('active', b.dataset.sens === camSensitivity); });
+    qsa('.seg-btn[data-display]').forEach(function (b) { b.classList.toggle('active', b.dataset.display === camDisplay); });
+    var st = $('camStatus');
+    if (st) {
+      st.textContent = camStatusText();
+      st.classList.toggle('ok', cameraActive && !camErrorMsg);
+      st.classList.toggle('warn', !cameraActive && !!camErrorMsg);
+    }
+    var wrap = $('camPreviewWrap');
+    if (wrap) wrap.hidden = !(cameraActive && camDisplay === 'preview');
+    drawPreview();
+    updateStageHint();
+  }
+
+  function stopStreamTracks() {
+    if (camStream) {
+      camStream.getTracks().forEach(function (t) { try { t.stop(); } catch (e) {} });
+      camStream = null;
+    }
+  }
+  function resetMotionState() {
+    for (var p = 0; p < 2; p++) { motion[p].raw = 0; motion[p].strength = 0; }
+    hasPrevLuma = false;
+    camLastTick = 0;
+    updateMetersUI();
+    drawPreview();
+  }
+
+  async function startCamera() {
+    if (cameraActive || camStarting) return;
+    camErrorMsg = '';
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+      camErrorMsg = '이 브라우저 또는 주소에서는 카메라를 열 수 없어요. 크롬(Chrome)이나 사파리(Safari)에서 열어 보세요. 지금은 터치·키보드로 계속 놀 수 있어요!';
+      syncCameraUI();
+      return;
+    }
+    camStarting = true;
+    syncCameraUI();
+    try {
+      var stream = await navigator.mediaDevices.getUserMedia({
+        video: { facingMode: 'user', width: { ideal: 320 }, height: { ideal: 240 } },
+        audio: false
+      });
+      camStream = stream;
+      if (camVideo) {
+        camVideo.srcObject = stream;
+        camVideo.muted = true;
+        camVideo.playsInline = true;
+        try { await camVideo.play(); } catch (e) {}
+      }
+      cameraActive = true;
+      camStarting = false;
+      resetMotionState();
+      syncCameraUI();
+    } catch (err) {
+      camStarting = false;
+      cameraActive = false;
+      camErrorMsg = camErrorMessage(err);
+      stopStreamTracks();
+      if (camVideo) { try { camVideo.srcObject = null; } catch (e) {} }
+      syncCameraUI();
+    }
+  }
+
+  function stopCamera() {
+    cameraActive = false;
+    camStarting = false;
+    stopStreamTracks();
+    if (camVideo) { try { camVideo.srcObject = null; } catch (e) {} }
+    resetMotionState();
+    syncCameraUI();
+  }
+
+  function toggleCamera() {
+    if (cameraActive || camStarting) stopCamera();
+    else startCamera();
+  }
+  function setCamDisplay(m) {
+    if (m !== 'preview' && m !== 'off') m = 'preview';
+    camDisplay = m;
+    syncCameraUI();
+  }
+  function setCamSensitivity(s) {
+    if (!SENS_TRIGGER[s]) s = 'normal';
+    camSensitivity = s;
+    updateMetersUI();
+    syncCameraUI();
+  }
+
+  // ============================================================
+  // 3. Visual effects (canvas)
+  // ============================================================
+  var fx = { flash: [0, 0], rings: [], particles: [], floats: [] };
+
+  var celebrateTimer = null;
+  function hideCelebrate() {
+    if (celebrateTimer) { clearTimeout(celebrateTimer); celebrateTimer = null; }
+    var cel = $('celebrate');
+    if (cel) { cel.hidden = true; cel.innerHTML = ''; }
+  }
+  function spawnCelebrate() {
+    hideCelebrate();
+    var cel = $('celebrate');
+    if (!cel) return;
+    var emojis = ['⚡', '🎉', '✨', '⭐', '🏆', '💫', '🎊', '🔥'];
+    for (var i = 0; i < 28; i++) {
+      var sp = document.createElement('span');
+      sp.textContent = emojis[i % emojis.length];
+      sp.style.left = (Math.random() * 96).toFixed(1) + '%';
+      sp.style.fontSize = (18 + Math.random() * 18).toFixed(0) + 'px';
+      sp.style.animationDelay = (Math.random() * 0.7).toFixed(2) + 's';
+      cel.appendChild(sp);
+    }
+    cel.hidden = false;
+    celebrateTimer = setTimeout(hideCelebrate, 4200);
+  }
+
+  function clearFx() {
+    fx.flash = [0, 0];
+    fx.rings = [];
+    fx.particles = [];
+    fx.floats = [];
+  }
+  function spawnFloat(p, text, kind) {
+    fx.floats.push({ p: p, text: text, kind: kind || 'good', age: 0, life: 1.1 });
+  }
+  function spawnBurst(p, count, bad) {
+    var palettes = bad
+      ? ['#ff5470', '#ff8a5b', '#ffd166']
+      : (p === 0 ? ['#22e3ff', '#3b82ff', '#a5f3ff', '#ffffff'] : ['#ff9a3d', '#ff3ea5', '#ffd166', '#ffffff']);
+    fx.rings.push({ p: p, age: 0, life: 0.55 });
+    var cx = p === 0 ? 0.25 : 0.75, cy = 0.52;
+    for (var i = 0; i < count; i++) {
+      var a = Math.random() * Math.PI * 2;
+      var sp = 0.18 + Math.random() * 0.42;
+      fx.particles.push({
+        x: cx + (Math.random() - 0.5) * 0.05,
+        y: cy + (Math.random() - 0.5) * 0.08,
+        vx: Math.cos(a) * sp,
+        vy: Math.sin(a) * sp * 0.75 - 0.12,
+        life: 0.5 + Math.random() * 0.5,
+        age: 0,
+        color: palettes[Math.floor(Math.random() * palettes.length)],
+        size: 3 + Math.random() * 5,
+        confetti: false
+      });
+    }
+  }
+  function spawnConfetti(count) {
+    var colors = ['#22e3ff', '#ff9a3d', '#ff3ea5', '#ffe14d', '#7cff6b', '#b388ff'];
+    for (var i = 0; i < count; i++) {
+      fx.particles.push({
+        x: Math.random(), y: -0.05 - Math.random() * 0.2,
+        vx: (Math.random() - 0.5) * 0.14,
+        vy: 0.32 + Math.random() * 0.4,
+        life: 1.8 + Math.random() * 1.6,
+        age: 0,
+        color: colors[Math.floor(Math.random() * colors.length)],
+        size: 4 + Math.random() * 6,
+        confetti: true
+      });
+    }
+  }
+  function stepFx(dt) {
+    for (var i = 0; i < 2; i++) if (fx.flash[i] > 0) fx.flash[i] = Math.max(0, fx.flash[i] - dt * 2.4);
+    for (var r = fx.rings.length - 1; r >= 0; r--) {
+      fx.rings[r].age += dt;
+      if (fx.rings[r].age >= fx.rings[r].life) fx.rings.splice(r, 1);
+    }
+    for (var k = fx.particles.length - 1; k >= 0; k--) {
+      var pt = fx.particles[k];
+      pt.age += dt;
+      if (pt.age >= pt.life) { fx.particles.splice(k, 1); continue; }
+      pt.x += pt.vx * dt;
+      pt.y += pt.vy * dt;
+      pt.vy += (pt.confetti ? 0.16 : 0.55) * dt;
+      pt.vx *= (1 - 0.9 * dt);
+    }
+    for (var f = fx.floats.length - 1; f >= 0; f--) {
+      fx.floats[f].age += dt;
+      if (fx.floats[f].age >= fx.floats[f].life) fx.floats.splice(f, 1);
+    }
+  }
+
+  // ============================================================
+  // 4. Arena canvas render
+  // ============================================================
+  var arenaCanvas = $('arenaCanvas');
+  var actx = arenaCanvas && arenaCanvas.getContext ? arenaCanvas.getContext('2d') : null;
+  var cw = 0, ch = 0, cdpr = 1;
+
+  function fitArenaCanvas() {
+    if (!arenaCanvas) return false;
+    var rect = arenaCanvas.getBoundingClientRect ? arenaCanvas.getBoundingClientRect() : null;
+    var w = rect && rect.width ? rect.width : (arenaCanvas.clientWidth || 0);
+    var h = rect && rect.height ? rect.height : (arenaCanvas.clientHeight || 0);
+    if (!w || !h) return false;
+    var dpr = Math.min(2, (typeof window !== 'undefined' && window.devicePixelRatio) ? window.devicePixelRatio : 1);
+    if (dpr <= 0) dpr = 1;
+    var pw = Math.round(w * dpr), ph = Math.round(h * dpr);
+    if (arenaCanvas.width !== pw || arenaCanvas.height !== ph) {
+      arenaCanvas.width = pw;
+      arenaCanvas.height = ph;
+    }
+    cw = w; ch = h; cdpr = dpr;
+    return true;
+  }
+
+  function drawSide(ctx, p, W, H, activity) {
+    var x0 = p === 0 ? 0 : W / 2;
+    var w = W / 2;
+    var c1 = p === 0 ? '34, 227, 255' : '255, 154, 61';
+    var c2 = p === 0 ? '47, 107, 255' : '255, 62, 165';
+    ctx.save();
+    var g = ctx.createLinearGradient(x0, 0, x0 + w, 0);
+    g.addColorStop(p === 0 ? 0 : 1, 'rgba(' + c1 + ',' + (0.15 + activity * 0.28).toFixed(3) + ')');
+    g.addColorStop(0.5, 'rgba(' + c2 + ',' + (0.05 + activity * 0.10).toFixed(3) + ')');
+    g.addColorStop(p === 0 ? 1 : 0, 'rgba(' + c1 + ',0)');
+    ctx.fillStyle = g;
+    ctx.fillRect(x0, 0, w, H);
+    var bg = ctx.createLinearGradient(0, H * 0.78, 0, H);
+    bg.addColorStop(0, 'rgba(' + c1 + ',0)');
+    bg.addColorStop(1, 'rgba(' + c1 + ',' + (0.10 + activity * 0.22).toFixed(3) + ')');
+    ctx.fillStyle = bg;
+    ctx.fillRect(x0, H * 0.78, w, H * 0.22);
+    ctx.restore();
+  }
+
+  function renderArena(now, dt) {
+    if (!actx || !arenaCanvas) return;
+    if (!fitArenaCanvas()) return;
+    var W = cw, H = ch;
+    var ctx = actx;
+    ctx.setTransform(cdpr, 0, 0, cdpr, 0, 0);
+    ctx.clearRect(0, 0, W, H);
+
+    var bg = ctx.createLinearGradient(0, 0, 0, H);
+    bg.addColorStop(0, '#070a16');
+    bg.addColorStop(0.55, '#0a0d20');
+    bg.addColorStop(1, '#05060e');
+    ctx.fillStyle = bg;
+    ctx.fillRect(0, 0, W, H);
+
+    var trig = SENS_TRIGGER[camSensitivity] || SENS_TRIGGER.normal;
+    var act = [
+      clamp(motion[0].raw / (trig * 1.5), 0, 1),
+      clamp(motion[1].raw / (trig * 1.5), 0, 1)
+    ];
+    if (mode === 'combo' && combo && running) {
+      act[combo.turn] = Math.min(1, act[combo.turn] + 0.45);
+    }
+    drawSide(ctx, 0, W, H, act[0]);
+    drawSide(ctx, 1, W, H, act[1]);
+
+    for (var fp = 0; fp < 2; fp++) {
+      if (fx.flash[fp] > 0.01) {
+        var fx0 = fp === 0 ? 0 : W / 2;
+        ctx.save();
+        ctx.globalAlpha = fx.flash[fp] * 0.22;
+        ctx.fillStyle = fp === 0 ? '#22e3ff' : '#ff9a3d';
+        ctx.fillRect(fx0, 0, W / 2, H);
+        ctx.restore();
+      }
+    }
+
+    // perspective neon grid
+    ctx.save();
+    ctx.strokeStyle = 'rgba(120, 170, 255, 0.09)';
+    ctx.lineWidth = 1;
+    var horizon = H * 0.36;
+    for (var gi = 1; gi <= 6; gi++) {
+      var gp = gi / 6;
+      var gy = horizon + (H - horizon) * gp * gp;
+      ctx.beginPath();
+      ctx.moveTo(0, gy);
+      ctx.lineTo(W, gy);
+      ctx.stroke();
+    }
+    for (var gj = -8; gj <= 8; gj++) {
+      ctx.beginPath();
+      ctx.moveTo(W / 2 + gj * (W * 0.035), horizon);
+      ctx.lineTo(W / 2 + gj * (W * 0.16), H);
+      ctx.stroke();
+    }
+    ctx.restore();
+
+    // center divider
+    ctx.save();
+    var dg = ctx.createLinearGradient(0, 0, 0, H);
+    dg.addColorStop(0, 'rgba(255,255,255,0)');
+    dg.addColorStop(0.2, 'rgba(180,220,255,0.35)');
+    dg.addColorStop(0.8, 'rgba(180,220,255,0.35)');
+    dg.addColorStop(1, 'rgba(255,255,255,0)');
+    ctx.strokeStyle = dg;
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.moveTo(W / 2, 0);
+    ctx.lineTo(W / 2, H);
+    ctx.stroke();
+    ctx.restore();
+
+    // rings
+    for (var r = 0; r < fx.rings.length; r++) {
+      var rg = fx.rings[r];
+      var rk = rg.age / rg.life;
+      var rcx = rg.p === 0 ? W * 0.25 : W * 0.75;
+      var rcy = H * 0.52;
+      ctx.save();
+      ctx.globalAlpha = clamp((1 - rk) * 0.85, 0, 1);
+      ctx.strokeStyle = rg.p === 0 ? '#22e3ff' : '#ff9a3d';
+      ctx.lineWidth = 4 * (1 - rk) + 1;
+      ctx.beginPath();
+      ctx.arc(rcx, rcy, Math.min(W, H) * (0.06 + 0.42 * rk), 0, Math.PI * 2);
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    // particles
+    for (var pi = 0; pi < fx.particles.length; pi++) {
+      var pt = fx.particles[pi];
+      var pl = pt.age / pt.life;
+      ctx.save();
+      ctx.globalAlpha = clamp(1 - pl, 0, 1);
+      ctx.fillStyle = pt.color;
+      if (pt.confetti) {
+        ctx.translate(pt.x * W, pt.y * H);
+        ctx.rotate(pt.age * 6 + pt.x * 10);
+        ctx.fillRect(-pt.size / 2, -pt.size / 4, pt.size, pt.size / 2);
+      } else {
+        ctx.beginPath();
+        ctx.arc(pt.x * W, pt.y * H, pt.size * (1 - pl * 0.5), 0, Math.PI * 2);
+        ctx.fill();
+      }
+      ctx.restore();
+    }
+
+    // floating texts
+    for (var fi = 0; fi < fx.floats.length; fi++) {
+      var fl = fx.floats[fi];
+      var fk = fl.age / fl.life;
+      var fcx = fl.p === 0 ? W * 0.24 : W * 0.76;
+      var fy = H * (0.46 - fk * 0.16);
+      var fs = Math.max(16, Math.min(W, H) * 0.075) * (1 + Math.sin(Math.min(1, fk * 3) * Math.PI) * 0.15);
+      ctx.save();
+      ctx.globalAlpha = clamp(1.2 - fk, 0, 1);
+      ctx.font = '900 ' + fs.toFixed(0) + 'px "Pretendard", "Apple SD Gothic Neo", "Noto Sans KR", sans-serif';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillStyle = fl.kind === 'bad' ? '#ff5470' : (fl.p === 0 ? '#a5f3ff' : '#ffd0a0');
+      ctx.fillText(fl.text, fcx, fy);
+      ctx.restore();
+    }
+  }
+
+  // ============================================================
+  // 5. Game state & shared UI
+  // ============================================================
+  var screen = 'home';       // home | stage
+  var mode = null;           // speed | cho | combo
+  var running = false;
+  var introOpen = false;
+  var resultOpen = false;
+  var lastTs = 0;
+  var comboChoice = { target: 20, diff: 'keep' };
+
+  var MODE_INFO = {
+    speed: {
+      emoji: '⚡', title: '스피드 리액션', tag: '순발력 + 억제 조절 · 10라운드 1:1',
+      desc: '⚡ 움직여! 가 뜨면 먼저 몸을 크게 움직인 쪽 +1!\n🧊 얼음! 멈춰! · 🔄 반대로! 움직이지 마! 가 뜨면 2초 동안 꼼짝 마세요 — 움직이면 −1!\n10라운드 뒤 승자와 반응속도·정확도 결과판이 나와요.'
+    },
+    cho: {
+      emoji: '🧠', title: '초성 모션 배틀', tag: '어휘 + 발화 + 순발력 · 1:1',
+      desc: '주제와 2글자 초성을 보고 2글자 단어를 크게 외치세요!\n먼저 팔을 크게 흔든 사람이 🔔 버저! (1P 또는 2P)\n치료사가 아래 ⭕ 정답 (+1) / ❌ 패스·다시 버튼으로 판정해요. 문제 수는 제한 없이 이어지고, 🏁 결과 보기로 마무리해요.'
+    },
+    combo: {
+      emoji: '🤝', title: '팀 콤보 미션', tag: '번갈아 하기 협동 60초',
+      desc: '60초 동안 👈 1P 차례! / 👉 2P 차례! 가 번갈아 켜져요.\n자기 차례 신호가 떴을 때 몸을 움직이면 콤보 +1!\n둘이 힘을 합쳐 목표 콤보를 달성하면 공동 클리어!'
+    }
+  };
+
+  function updateScoreUI() {
+    var s1 = 0, s2 = 0;
+    if (mode === 'speed' && speed) { s1 = speed.scores[0]; s2 = speed.scores[1]; }
+    else if (mode === 'cho' && cho) { s1 = cho.scores[0]; s2 = cho.scores[1]; }
+    else if (mode === 'combo' && combo) { s1 = combo.success[0]; s2 = combo.success[1]; }
+    if ($('p1Score')) $('p1Score').textContent = String(s1);
+    if ($('p2Score')) $('p2Score').textContent = String(s2);
+  }
+  function setSigBar(pct) {
+    var f = $('sigBarFill');
+    if (!f) return;
+    if (pct == null || pct < 0) pct = 0;
+    if (pct > 100) pct = 100;
+    f.style.width = pct.toFixed(0) + '%';
+  }
+  function setSignal(kind, kicker, main, sub, barPct) {
+    var card = $('signalCard');
+    if (card) card.setAttribute('data-kind', kind);
+    if ($('sigKicker')) $('sigKicker').textContent = kicker || '';
+    if ($('sigMain')) { $('sigMain').textContent = main || ''; $('sigMain').hidden = false; }
+    if ($('choTiles')) $('choTiles').hidden = true;
+    if ($('sigSub')) $('sigSub').textContent = sub || '';
+    setSigBar(barPct);
+  }
+  function setPState(p, text, cls) {
+    var e = $(p === 0 ? 'p1State' : 'p2State');
+    if (!e) return;
+    e.textContent = text;
+    e.className = 'hud-state' + (cls ? ' ' + cls : '');
+  }
+
+  function openMode(m) {
+    if (!MODE_INFO[m]) return;
+    mode = m;
+    running = false;
+    introOpen = true;
+    resultOpen = false;
+    screen = 'stage';
+    speed = null; cho = null; combo = null;
+    hideCelebrate();
+    clearFx();
+    $('homeScreen').classList.add('hidden');
+    $('stageScreen').classList.add('active');
+    var info = MODE_INFO[m];
+    $('stageEmoji').textContent = info.emoji;
+    $('stageTitle').textContent = info.title;
+    $('introEmoji').textContent = info.emoji;
+    $('introTitle').textContent = info.title;
+    $('introTag').textContent = info.tag;
+    $('introDesc').textContent = info.desc;
+    $('comboOptGroup').hidden = (m !== 'combo');
+    qsa('.seg-btn[data-target]').forEach(function (b) { b.classList.toggle('active', parseInt(b.dataset.target, 10) === comboChoice.target); });
+    qsa('.seg-btn[data-combomode]').forEach(function (b) { b.classList.toggle('active', b.dataset.combomode === comboChoice.diff); });
+    var isCho = (m === 'cho');
+    $('actionGroup').hidden = !isCho;
+    $('correctBtn').hidden = !isCho;
+    $('passBtn').hidden = !isCho;
+    $('hintBtn').hidden = !isCho;
+    $('finishBtn').hidden = !isCho;
+    $('introOverlay').hidden = false;
+    $('resultOverlay').hidden = true;
+    $('buzzBanner').hidden = true;
+    $('p1Hud').classList.remove('turn-on');
+    $('p2Hud').classList.remove('turn-on');
+    if ($('p1Score')) $('p1Score').textContent = '0';
+    if ($('p2Score')) $('p2Score').textContent = '0';
+    setPState(0, '대기', '');
+    setPState(1, '대기', '');
+    if (m === 'cho') {
+      $('signalCard').setAttribute('data-kind', 'cho');
+      $('sigKicker').textContent = '초성 모션 배틀';
+      $('sigMain').hidden = false;
+      $('sigMain').textContent = '🔔 버저 대기';
+      $('choTiles').hidden = true;
+      $('sigSub').textContent = '시작을 누르면 첫 문제가 나와요!';
+      setSigBar(0);
+      $('roundInfo').textContent = '준비';
+    } else if (m === 'speed') {
+      setSignal('ready', '스피드 리액션', '⚡ 10라운드 대결', '시작을 누르면 곧바로 첫 라운드!', 100);
+      $('roundInfo').textContent = 'ROUND 0 / 10';
+    } else {
+      $('signalCard').setAttribute('data-kind', 'ready');
+      $('sigKicker').textContent = '팀 콤보 미션';
+      $('sigMain').hidden = false;
+      $('sigMain').textContent = '🤝 60초 협동 미션';
+      $('choTiles').hidden = true;
+      $('sigSub').textContent = '목표 ' + comboChoice.target + '콤보 · ' + (comboChoice.diff === 'reset' ? '콤보 리셋 도전' : '콤보 유지 연습');
+      setSigBar(100);
+      $('roundInfo').textContent = '⏱ 60.0초';
+    }
+    updateStageHint();
+  }
+
+  function startGame() {
+    if (!mode) return;
+    unlockAudio();
+    hideCelebrate();
+    introOpen = false;
+    resultOpen = false;
+    $('introOverlay').hidden = true;
+    $('resultOverlay').hidden = true;
+    clearFx();
+    running = true;
+    if (mode === 'speed') startSpeed();
+    else if (mode === 'cho') startCho();
+    else if (mode === 'combo') startCombo();
+  }
+
+  function goHome() {
+    hideCelebrate();
+    running = false;
+    introOpen = false;
+    resultOpen = false;
+    speed = null; cho = null; combo = null;
+    mode = null;
+    screen = 'home';
+    clearFx();
+    $('stageScreen').classList.remove('active');
+    $('homeScreen').classList.remove('hidden');
+    $('introOverlay').hidden = true;
+    $('resultOverlay').hidden = true;
+    $('p1Hud').classList.remove('turn-on');
+    $('p2Hud').classList.remove('turn-on');
+    $('buzzBanner').hidden = true;
+    updateCustomList();
+  }
+
+  function showResult(opts) {
+    hideCelebrate();
+    introOpen = false;
+    resultOpen = true;
+    $('introOverlay').hidden = true;
+    $('resultOverlay').hidden = false;
+    $('resEmoji').textContent = opts.emoji || '🏆';
+    $('resTitle').textContent = opts.title || '';
+    $('resSub').textContent = opts.sub || '';
+    $('resScoreRow').hidden = (opts.scoreRow === false);
+    var blocks = opts.blocks || [];
+    $('resBlockSpeed').hidden = blocks.indexOf('speed') < 0;
+    $('resBlockCho').hidden = blocks.indexOf('cho') < 0;
+    $('resBlockCombo').hidden = blocks.indexOf('combo') < 0;
+  }
+
+  // ============================================================
+  // 6. Mode 1 — ⚡ 스피드 리액션
+  // ============================================================
+  var SPEED_SET_MIN = 1300, SPEED_SET_VAR = 900;
+  var SPEED_GRACE = 300, SPEED_ICE_GRACE = 320;
+  var SPEED_GO_LIMIT = 3000, SPEED_ICE_HOLD = 2000;
+  var speed = null;
+
+  function buildSpeedSequence() {
+    // 4 go, 3 ice, 3 reverse
+    var seq = ['go', 'ice', 'go', 'ice', 'go', 'reverse', 'go', 'reverse', 'ice', 'reverse'];
+    seq = shuffle(seq);
+    for (var pass = 0; pass < 40; pass++) {
+      var badIdx = -1;
+      for (var k = 2; k < seq.length; k++) {
+        if (seq[k] === seq[k - 1] && seq[k] === seq[k - 2]) { badIdx = k; break; }
+      }
+      if (badIdx < 0) break;
+      var swapIdx = -1;
+      for (var m = badIdx + 1; m < seq.length; m++) {
+        if (seq[m] !== seq[badIdx - 1] && !(m >= 2 && seq[m] === seq[m - 1] && seq[m - 1] === seq[m - 2])) { swapIdx = m; break; }
+      }
+      if (swapIdx < 0) {
+        for (var m2 = 0; m2 < badIdx; m2++) {
+          if (seq[m2] !== seq[badIdx] && (m2 === 0 || seq[m2 - 1] !== seq[badIdx])) { swapIdx = m2; break; }
+        }
+      }
+      if (swapIdx >= 0) {
+        var tt = seq[badIdx]; seq[badIdx] = seq[swapIdx]; seq[swapIdx] = tt;
+      } else {
+        seq = shuffle(seq);
+      }
+    }
+    if (seq[0] !== 'go') {
+      for (var q = 1; q < seq.length; q++) {
+        if (seq[q] === 'go') { seq[q] = seq[0]; seq[0] = 'go'; break; }
+      }
+    }
+    return seq;
+  }
+
+  function newSpeedStats() {
+    return [
+      { rt: [], good: 0, iceOk: 0, iceBreak: 0 },
+      { rt: [], good: 0, iceOk: 0, iceBreak: 0 }
+    ];
+  }
+
+  function startSpeed() {
+    speed = {
+      total: 10, round: 0,
+      sequence: buildSpeedSequence(),
+      phase: 'idle', phaseStart: nowMs(),
+      type: 'go',
+      scores: [0, 0],
+      stats: newSpeedStats(),
+      reacted: [false, false],
+      iceBroken: [false, false],
+      iceRounds: 0,
+      roundDuration: 0,
+      signalStart: 0,
+      resultLen: 1600,
+      silentResult: false,
+      warned: [false, false]
+    };
+    updateScoreUI();
+    beginSpeedRound();
+  }
+
+  function beginSpeedRound() {
+    var s = speed;
+    s.round++;
+    s.type = s.sequence[s.round - 1];
+    s.phase = 'set';
+    s.phaseStart = nowMs();
+    s.roundDuration = SPEED_SET_MIN + Math.random() * SPEED_SET_VAR;
+    s.reacted = [false, false];
+    s.iceBroken = [false, false];
+    s.silentResult = false;
+    s.warned = [false, false];
+    if (s.type !== 'go') s.iceRounds++;
+    $('roundInfo').textContent = 'ROUND ' + s.round + ' / ' + s.total;
+    setSignal('set', 'ROUND ' + s.round + ' / ' + s.total, '🎯 준비…', '아직이에요! 신호가 뜨면 움직여요', 100);
+    setPState(0, '대기', '');
+    setPState(1, '대기', '');
+    $('buzzBanner').hidden = true;
+    updateScoreUI();
+    SFX.set();
+  }
+
+  function showSpeedSignal(now) {
+    var s = speed;
+    s.phase = 'signal';
+    s.phaseStart = now;
+    s.signalStart = now;
+    var kicker = 'ROUND ' + s.round + ' / ' + s.total;
+    if (s.type === 'go') {
+      setSignal('go', kicker, '⚡ 움직여!', '먼저 몸을 크게 움직인 쪽이 +1!', 100);
+      SFX.go();
+    } else if (s.type === 'ice') {
+      setSignal('ice', kicker, '🧊 얼음! 멈춰!', '2초 동안 꼼짝 마세요! 움직이면 −1', 100);
+      SFX.ice();
+    } else {
+      setSignal('reverse', kicker, '🔄 반대로! 움직이지 마!', '글자를 잘 읽어 보세요. 2초 동안 참기!', 100);
+      SFX.reverse();
+    }
+    setPState(0, '집중!', '');
+    setPState(1, '집중!', '');
+  }
+
+  function breakIce(p) {
+    var s = speed;
+    if (s.iceBroken[p]) return;
+    s.iceBroken[p] = true;
+    s.stats[p].iceBreak++;
+    s.scores[p] = Math.max(0, s.scores[p] - 1);
+    setPState(p, '💥 얼음 깨짐! −1', 'bad');
+    spawnFloat(p, '−1', 'bad');
+    spawnBurst(p, 18, true);
+    fx.flash[p] = 1;
+    SFX.fail();
+    updateScoreUI();
+  }
+
+  function resolveGo(winners, elapsed, now) {
+    var s = speed;
+    s.phase = 'result';
+    s.phaseStart = now;
+    s.resultLen = 1600;
+    s.silentResult = false;
+    if (winners.length === 2) {
+      for (var i = 0; i < 2; i++) {
+        s.scores[i]++; s.stats[i].good++;
+        setPState(i, '⚡ 동시 반응!', 'good');
+        spawnFloat(i, '+1'); spawnBurst(i, 22); fx.flash[i] = 1;
+      }
+      setSignal('go', '동시 반응!', '⚡ 둘 다 +1!', '반응 ' + (elapsed / 1000).toFixed(2) + '초 — 놀라울 정도로 빨라요!', 100);
+      SFX.win();
+    } else if (winners.length === 1) {
+      var w = winners[0], l = 1 - w;
+      s.scores[w]++; s.stats[w].good++;
+      setPState(w, '⚡ 먼저! ' + (elapsed / 1000).toFixed(2) + '초', 'good');
+      setPState(l, '아쉬워요!', '');
+      spawnFloat(w, '+1'); spawnBurst(w, 26); fx.flash[w] = 1;
+      setSignal('go', 'ROUND ' + s.round + ' 반응 승리', '⚡ ' + pName(w) + ' +1!', '반응속도 ' + (elapsed / 1000).toFixed(2) + '초! 다음 라운드 준비!', 100);
+      SFX.win();
+    } else {
+      setSignal('set', 'ROUND ' + s.round + ' 무반응', '😅 아무도 안 움직였어요', '신호가 뜨면 바로 움직여 봐요!', 0);
+      setPState(0, '다음엔 도전!', '');
+      setPState(1, '다음엔 도전!', '');
+      SFX.miss();
+    }
+    updateScoreUI();
+  }
+
+  function resolveIce(allBroken, now) {
+    var s = speed;
+    s.phase = 'result';
+    s.phaseStart = now;
+    s.resultLen = 1700;
+    s.silentResult = true;
+    var heldNames = [], brokenNames = [];
+    for (var p = 0; p < 2; p++) {
+      if (!s.iceBroken[p]) {
+        s.scores[p]++; s.stats[p].good++; s.stats[p].iceOk++;
+        heldNames.push(pName(p));
+        setPState(p, '🧊 얼음 왕! +1', 'good');
+        spawnFloat(p, '+1'); spawnBurst(p, 20); fx.flash[p] = 1;
+      } else {
+        brokenNames.push(pName(p));
+      }
+    }
+    updateScoreUI();
+    if (heldNames.length === 2) {
+      setSignal('ice', '완벽한 참기!', '🧊 둘 다 얼음 왕! +1 +1', '2초를 꼼짝없이 버텼어요!', 100);
+      SFX.win();
+    } else if (heldNames.length === 1) {
+      setSignal(s.type, '얼음 성공!', '🧊 ' + heldNames[0] + ' +1!', brokenNames[0] + '는 얼음 깨짐 −1… 다음엔 꼭 참아 봐요!', 100);
+      SFX.win();
+    } else {
+      setSignal('set', '얼음 깨짐!', '💥 둘 다 얼음 깨짐! −1', '다음엔 2초 동안 꼼짝도 안 하기!', 0);
+      SFX.fail();
+    }
+  }
+
+  function updateSpeed(now) {
+    var s = speed;
+    if (!s) return;
+    var elapsed = now - s.phaseStart;
+
+    if (s.phase === 'set') {
+      if (elapsed >= 650) {
+        for (var p = 0; p < 2; p++) {
+          if (isMoving(p)) {
+            if (!s.warned[p]) {
+              s.warned[p] = true;
+              setPState(p, '✋ 아직! 가만히', 'warn');
+            }
+          } else if (s.warned[p]) {
+            s.warned[p] = false;
+            setPState(p, '대기', '');
+          }
+        }
+      }
+      setSigBar((1 - elapsed / s.roundDuration) * 100);
+      if (elapsed >= s.roundDuration) showSpeedSignal(now);
+      return;
+    }
+
+    if (s.phase === 'signal') {
+      if (s.type === 'go') {
+        setSigBar((1 - elapsed / SPEED_GO_LIMIT) * 100);
+        if (elapsed >= SPEED_GRACE) {
+          var newly = [];
+          for (var p2 = 0; p2 < 2; p2++) {
+            if (!s.reacted[p2] && isMoving(p2)) {
+              s.reacted[p2] = true;
+              s.stats[p2].rt.push(elapsed);
+              newly.push(p2);
+            }
+          }
+          if (newly.length > 0) resolveGo(newly, elapsed, now);
+          else if (elapsed >= SPEED_GO_LIMIT) resolveGo([], elapsed, now);
+        }
+      } else {
+        setSigBar((1 - elapsed / SPEED_ICE_HOLD) * 100);
+        if (elapsed >= SPEED_ICE_GRACE) {
+          for (var p3 = 0; p3 < 2; p3++) {
+            if (!s.iceBroken[p3] && isMoving(p3)) breakIce(p3);
+          }
+        }
+        var allBroken = s.iceBroken[0] && s.iceBroken[1];
+        if (allBroken || elapsed >= SPEED_ICE_HOLD) resolveIce(allBroken, now);
+      }
+      return;
+    }
+
+    if (s.phase === 'result') {
+      if (s.type === 'go' && !s.silentResult) {
+        var sigElapsed = now - s.signalStart;
+        if (sigElapsed <= SPEED_GO_LIMIT) {
+          for (var p4 = 0; p4 < 2; p4++) {
+            if (!s.reacted[p4] && isMoving(p4)) {
+              s.reacted[p4] = true;
+              s.stats[p4].rt.push(sigElapsed);
+            }
+          }
+        }
+      }
+      if (elapsed >= s.resultLen) {
+        if (s.round >= s.total) finishSpeed();
+        else beginSpeedRound();
+      }
+      return;
+    }
+  }
+
+  function triggerSpeed(p, now) {
+    var s = speed;
+    if (!s) return;
+    var elapsed = now - s.phaseStart;
+    if (s.phase === 'set') {
+      if (!s.warned[p]) {
+        s.warned[p] = true;
+        setPState(p, '✋ 아직! 가만히', 'warn');
+      }
+      SFX.miss();
+      return;
+    }
+    if (s.phase === 'signal') {
+      if (s.type === 'go') {
+        if (elapsed >= SPEED_GRACE && !s.reacted[p]) {
+          s.reacted[p] = true;
+          s.stats[p].rt.push(elapsed);
+          resolveGo([p], elapsed, now);
+        }
+      } else {
+        if (elapsed >= SPEED_ICE_GRACE && !s.iceBroken[p]) {
+          breakIce(p);
+          if (s.iceBroken[0] && s.iceBroken[1]) resolveIce(true, now);
+        }
+      }
+    }
+  }
+
+  function finishSpeed() {
+    var s = speed;
+    running = false;
+    var a = s.scores[0], b = s.scores[1];
+    var emoji, title, sub;
+    if (a > b) { emoji = '🏆'; title = '1P 승리!'; sub = a + ' : ' + b + ' — 순발력과 참기의 승리!'; }
+    else if (b > a) { emoji = '🏆'; title = '2P 승리!'; sub = a + ' : ' + b + ' — 순발력과 참기의 승리!'; }
+    else { emoji = '🤝'; title = '무승부!'; sub = a + ' : ' + b + ' — 정말 박빙이었어요!'; }
+    $('resP1').textContent = String(a);
+    $('resP2').textContent = String(b);
+    var rt1 = avg(s.stats[0].rt), rt2 = avg(s.stats[1].rt);
+    $('resSpeedRt1').textContent = rt1 == null ? '-' : (rt1 / 1000).toFixed(2) + '초';
+    $('resSpeedRt2').textContent = rt2 == null ? '-' : (rt2 / 1000).toFixed(2) + '초';
+    $('resSpeedAcc1').textContent = Math.round(s.stats[0].good / s.total * 100) + '%';
+    $('resSpeedAcc2').textContent = Math.round(s.stats[1].good / s.total * 100) + '%';
+    $('resSpeedIce1').textContent = s.stats[0].iceOk + ' / ' + s.iceRounds;
+    $('resSpeedIce2').textContent = s.stats[1].iceOk + ' / ' + s.iceRounds;
+    $('resSpeedBreak1').textContent = s.stats[0].iceBreak + '회';
+    $('resSpeedBreak2').textContent = s.stats[1].iceBreak + '회';
+    showResult({ emoji: emoji, title: title, sub: sub, blocks: ['speed'] });
+    if (a !== b) spawnCelebrate();
+  }
+
+  // ============================================================
+  // 7. Mode 2 — 🧠 초성 모션 배틀
+  // ============================================================
+  var CHO_BANK = [
+    // 학교 (8)
+    { t: '학교', c: 'ㅅㅈ', a: ['숙제'] },
+    { t: '학교', c: 'ㄱㅅ', a: ['교실', '급식'] },
+    { t: '학교', c: 'ㅊㄱ', a: ['친구'] },
+    { t: '학교', c: 'ㅅㅎ', a: ['시험', '수학', '사회'] },
+    { t: '학교', c: 'ㅊㅇ', a: ['체육'] },
+    { t: '학교', c: 'ㅁㅅ', a: ['미술'] },
+    { t: '학교', c: 'ㄱㅎ', a: ['과학'] },
+    { t: '학교', c: 'ㅊㅅ', a: ['책상'] },
+    // 음식 (10)
+    { t: '음식', c: 'ㄱㅊ', a: ['김치'] },
+    { t: '음식', c: 'ㄹㅁ', a: ['라면'] },
+    { t: '음식', c: 'ㅁㄷ', a: ['만두'] },
+    { t: '음식', c: 'ㅍㅈ', a: ['피자'] },
+    { t: '음식', c: 'ㅊㅋ', a: ['치킨'] },
+    { t: '음식', c: 'ㅅㄱ', a: ['사과'] },
+    { t: '음식', c: 'ㅍㄷ', a: ['포도'] },
+    { t: '음식', c: 'ㄸㄱ', a: ['딸기'] },
+    { t: '음식', c: 'ㅅㅂ', a: ['수박'] },
+    { t: '음식', c: 'ㅇㅇ', a: ['우유'] },
+    // 동물 (12)
+    { t: '동물', c: 'ㄱㄹ', a: ['고래', '기린'] },
+    { t: '동물', c: 'ㅌㄲ', a: ['토끼'] },
+    { t: '동물', c: 'ㅅㅈ', a: ['사자'] },
+    { t: '동물', c: 'ㅇㅇ', a: ['여우', '악어'] },
+    { t: '동물', c: 'ㄴㄷ', a: ['늑대'] },
+    { t: '동물', c: 'ㅍㄷ', a: ['팬더'] },
+    { t: '동물', c: 'ㄱㅂ', a: ['거북'] },
+    { t: '동물', c: 'ㅊㅅ', a: ['참새'] },
+    { t: '동물', c: 'ㄲㅊ', a: ['까치'] },
+    { t: '동물', c: 'ㅍㄱ', a: ['펭귄'] },
+    { t: '동물', c: 'ㅎㅁ', a: ['하마'] },
+    { t: '동물', c: 'ㅁㄱ', a: ['물개'] },
+    // 스포츠 (12)
+    { t: '스포츠', c: 'ㅊㄱ', a: ['축구'] },
+    { t: '스포츠', c: 'ㅇㄱ', a: ['야구', '양궁'] },
+    { t: '스포츠', c: 'ㄴㄱ', a: ['농구'] },
+    { t: '스포츠', c: 'ㅂㄱ', a: ['배구'] },
+    { t: '스포츠', c: 'ㅅㅇ', a: ['수영'] },
+    { t: '스포츠', c: 'ㅍㅅ', a: ['펜싱', '풋살'] },
+    { t: '스포츠', c: 'ㅂㅅ', a: ['복싱', '빙상'] },
+    { t: '스포츠', c: 'ㅇㄷ', a: ['유도'] },
+    { t: '스포츠', c: 'ㅆㄹ', a: ['씨름'] },
+    { t: '스포츠', c: 'ㅅㅋ', a: ['스키'] },
+    { t: '스포츠', c: 'ㅌㄱ', a: ['탁구'] },
+    { t: '스포츠', c: 'ㄱㅍ', a: ['골프'] },
+    // 취미·놀이 (14)
+    { t: '취미', c: 'ㄱㅇ', a: ['게임'] },
+    { t: '취미', c: 'ㄱㄹ', a: ['그림'] },
+    { t: '취미', c: 'ㄴㄹ', a: ['노래'] },
+    { t: '취미', c: 'ㅇㄱ', a: ['악기'] },
+    { t: '취미', c: 'ㄱㅌ', a: ['기타'] },
+    { t: '취미', c: 'ㅍㅈ', a: ['퍼즐'] },
+    { t: '취미', c: 'ㅂㄹ', a: ['블록'] },
+    { t: '취미', c: 'ㄹㄱ', a: ['레고'] },
+    { t: '취미', c: 'ㅋㄷ', a: ['코딩', '카드'] },
+    { t: '취미', c: 'ㅋㅍ', a: ['캠핑'] },
+    { t: '취미', c: 'ㅅㅈ', a: ['사진', '수집'] },
+    { t: '취미', c: 'ㅁㅅ', a: ['마술'] },
+    { t: '취미', c: 'ㅊㅅ', a: ['체스'] },
+    { t: '취미', c: 'ㅁㅎ', a: ['만화'] },
+    // 일상·가정 (14)
+    { t: '일상', c: 'ㅊㅅ', a: ['칫솔', '청소'] },
+    { t: '일상', c: 'ㅅㄱ', a: ['수건', '시계'] },
+    { t: '일상', c: 'ㅂㄱ', a: ['베개'] },
+    { t: '일상', c: 'ㅇㅂ', a: ['이불'] },
+    { t: '일상', c: 'ㄱㅇ', a: ['거울'] },
+    { t: '일상', c: 'ㄱㅂ', a: ['가방'] },
+    { t: '일상', c: 'ㅇㅅ', a: ['우산', '열쇠', '욕실'] },
+    { t: '일상', c: 'ㅅㅂ', a: ['신발'] },
+    { t: '일상', c: 'ㅇㅁ', a: ['양말'] },
+    { t: '일상', c: 'ㅁㅈ', a: ['모자'] },
+    { t: '일상', c: 'ㅇㄱ', a: ['안경', '일기'] },
+    { t: '일상', c: 'ㅈㄱ', a: ['지갑'] },
+    { t: '일상', c: 'ㅃㄹ', a: ['빨래'] },
+    { t: '일상', c: 'ㅇㄹ', a: ['알람'] },
+    // 자연 (16)
+    { t: '자연', c: 'ㅎㄴ', a: ['하늘'] },
+    { t: '자연', c: 'ㅂㄷ', a: ['바다'] },
+    { t: '자연', c: 'ㄱㄹ', a: ['구름'] },
+    { t: '자연', c: 'ㄴㅁ', a: ['나무'] },
+    { t: '자연', c: 'ㅂㄱ', a: ['번개'] },
+    { t: '자연', c: 'ㅊㄷ', a: ['천둥'] },
+    { t: '자연', c: 'ㅂㄹ', a: ['바람'] },
+    { t: '자연', c: 'ㄷㅍ', a: ['단풍'] },
+    { t: '자연', c: 'ㄴㅇ', a: ['낙엽'] },
+    { t: '자연', c: 'ㅆㅇ', a: ['씨앗'] },
+    { t: '자연', c: 'ㅇㅁ', a: ['열매'] },
+    { t: '자연', c: 'ㅅㅁ', a: ['사막'] },
+    { t: '자연', c: 'ㄷㄱ', a: ['동굴'] },
+    { t: '자연', c: 'ㅍㅍ', a: ['폭포'] },
+    { t: '자연', c: 'ㅌㅇ', a: ['태양'] },
+    { t: '자연', c: 'ㅇㅈ', a: ['우주'] }
+  ];
+  var CONSONANTS = 'ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ';
+  var customCho = [];
+  var cho = null;
+
+  function loadCustomCho() {
+    var list = readJSON(CHO_CUSTOM_KEY, []);
+    if (!Array.isArray(list)) list = [];
+    customCho = [];
+    for (var i = 0; i < list.length; i++) {
+      var it = list[i];
+      if (it && typeof it.t === 'string' && typeof it.c === 'string' && it.c.length === 2) {
+        var ok = true;
+        for (var j = 0; j < 2; j++) if (CONSONANTS.indexOf(it.c.charAt(j)) < 0) ok = false;
+        if (!ok) continue;
+        customCho.push({
+          t: String(it.t).slice(0, 10),
+          c: it.c,
+          a: Array.isArray(it.a) ? it.a.slice(0, 5) : [],
+          custom: true
+        });
+      }
+    }
+  }
+  function saveCustomCho() {
+    var out = [];
+    for (var i = 0; i < customCho.length; i++) out.push({ t: customCho[i].t, c: customCho[i].c, a: customCho[i].a });
+    writeJSON(CHO_CUSTOM_KEY, out);
+  }
+  function allChoPool() { return CHO_BANK.concat(customCho); }
+
+  function addCustomCho() {
+    var topic = ($('customTopicInput').value || '').trim();
+    var rawCho = ($('customChoInput').value || '').replace(/\s+/g, '');
+    var ansRaw = ($('customAnsInput').value || '').trim();
+    var hint = $('addChoHint');
+    if (!topic) { hint.textContent = '주제를 먼저 입력해 주세요. (예: 학교)'; hint.className = 'custom-hint error'; return; }
+    if (topic.length > 10) { hint.textContent = '주제는 10글자 이하로 넣어 주세요.'; hint.className = 'custom-hint error'; return; }
+    if (rawCho.length !== 2) { hint.textContent = '초성은 2글자로 넣어 주세요. (예: ㅅㅈ)'; hint.className = 'custom-hint error'; return; }
+    for (var i = 0; i < 2; i++) {
+      if (CONSONANTS.indexOf(rawCho.charAt(i)) < 0) {
+        hint.textContent = '초성은 한글 자음 2글자여야 해요. (예: ㅅㅈ)';
+        hint.className = 'custom-hint error';
+        return;
+      }
+    }
+    var poolAll = allChoPool();
+    for (var j = 0; j < poolAll.length; j++) {
+      if (poolAll[j].t === topic && poolAll[j].c === rawCho) {
+        hint.textContent = '같은 주제와 초성의 문제가 이미 있어요.';
+        hint.className = 'custom-hint error';
+        return;
+      }
+    }
+    if (customCho.length >= 30) {
+      hint.textContent = '직접 추가 문제는 30개까지 저장할 수 있어요.';
+      hint.className = 'custom-hint error';
+      return;
+    }
+    var answers = [];
+    if (ansRaw) {
+      var parts = ansRaw.split(/[,，\/]+/);
+      for (var k = 0; k < parts.length; k++) {
+        var w = parts[k].trim();
+        if (w) answers.push(w);
+      }
+      answers = answers.slice(0, 5);
+    }
+    customCho.push({ t: topic, c: rawCho, a: answers, custom: true });
+    saveCustomCho();
+    $('customTopicInput').value = '';
+    $('customChoInput').value = '';
+    $('customAnsInput').value = '';
+    hint.textContent = '추가했어요! 이제 초성 모션 배틀에서 나와요. [' + topic + '] ' + rawCho + (answers.length ? ' · 예: ' + answers.join(', ') : '');
+    hint.className = 'custom-hint ok';
+    updateCustomList();
+  }
+
+  function deleteCustomCho(idx) {
+    if (idx < 0 || idx >= customCho.length) return;
+    customCho.splice(idx, 1);
+    saveCustomCho();
+    updateCustomList();
+    var hint = $('addChoHint');
+    if (hint) { hint.textContent = '문제를 삭제했어요.'; hint.className = 'custom-hint'; }
+  }
+
+  function updateCustomList() {
+    var list = $('customList');
+    if (!list) return;
+    list.innerHTML = '';
+    var cnt = $('customCount');
+    if (cnt) cnt.textContent = '기본 ' + CHO_BANK.length + '문제 + 직접 추가 ' + customCho.length + '문제';
+    for (var i = 0; i < customCho.length; i++) {
+      (function (idx) {
+        var it = customCho[idx];
+        var row = document.createElement('div');
+        row.className = 'custom-item';
+        var txt = document.createElement('span');
+        txt.className = 'custom-item-text';
+        txt.textContent = '[' + it.t + '] ' + it.c + (it.a && it.a.length ? ' · 예: ' + it.a.join(', ') : '');
+        var del = document.createElement('button');
+        del.type = 'button';
+        del.className = 'custom-del';
+        del.textContent = '✕ 삭제';
+        del.setAttribute('data-idx', String(idx));
+        del.addEventListener('click', function () { deleteCustomCho(idx); });
+        row.appendChild(txt);
+        row.appendChild(del);
+        list.appendChild(row);
+      })(i);
+    }
+    if (!customCho.length) {
+      var empty = document.createElement('div');
+      empty.className = 'custom-empty';
+      empty.textContent = '아직 직접 추가한 문제가 없어요.';
+      list.appendChild(empty);
+    }
+  }
+
+  function startCho() {
+    cho = {
+      queue: shuffle(allChoPool()), qi: 0, current: null,
+      phase: 'ask', buzz: -1,
+      phaseStart: nowMs(), cardShownAt: nowMs(),
+      scores: [0, 0], buzzes: [0, 0], solved: [], hintOn: false
+    };
+    updateScoreUI();
+    nextChoCard();
+  }
+
+  function nextChoCard() {
+    var c = cho;
+    if (!c) return;
+    if (c.qi >= c.queue.length) { c.queue = shuffle(allChoPool()); c.qi = 0; }
+    c.current = c.queue[c.qi++];
+    c.phase = 'ask';
+    c.buzz = -1;
+    c.phaseStart = nowMs();
+    c.cardShownAt = c.phaseStart;
+    c.hintOn = false;
+    var item = c.current;
+    $('signalCard').setAttribute('data-kind', 'cho');
+    $('sigKicker').textContent = '주제 · ' + item.t;
+    $('sigMain').hidden = true;
+    $('sigMain').textContent = '';
+    $('choTiles').hidden = false;
+    $('choTile1').textContent = item.c.charAt(0);
+    $('choTile2').textContent = item.c.charAt(1);
+    $('sigSub').textContent = '2글자 단어를 크게 외치고, 팔을 흔들어 버저!';
+    setSigBar(0);
+    $('buzzBanner').hidden = true;
+    $('roundInfo').textContent = '문제 ' + (c.solved.length + 1) + '번째';
+    if ($('hintBtn')) $('hintBtn').textContent = '💡 힌트 보기';
+    setPState(0, '집중!', '');
+    setPState(1, '집중!', '');
+    SFX.pass();
+  }
+
+  function buzzCho(p) {
+    var c = cho;
+    if (!c || c.phase !== 'ask') return;
+    c.phase = 'buzzed';
+    c.buzz = p;
+    c.buzzes[p]++;
+    c.buzzAt = nowMs();
+    var banner = $('buzzBanner');
+    banner.hidden = false;
+    banner.textContent = '🔔 ' + pName(p) + ' 버저!';
+    banner.setAttribute('data-who', p === 0 ? 'p1' : 'p2');
+    $('sigSub').textContent = pName(p) + ' 차례! 답을 말해 보세요. (정답 ⭕ / 아니면 ❌)';
+    setPState(p, '🔔 버저!', 'good');
+    setPState(1 - p, '기다리기', '');
+    fx.flash[p] = 1;
+    spawnBurst(p, 16);
+    SFX.buzzer();
+  }
+
+  function updateCho(now) {
+    var c = cho;
+    if (!c || !c.current) return;
+    var elapsed = now - c.phaseStart;
+    if (c.phase === 'ask') {
+      for (var p = 0; p < 2; p++) {
+        if (elapsed >= 120 && isMoving(p)) { buzzCho(p); break; }
+      }
+    } else if (c.phase === 'correct') {
+      if (elapsed >= 1600) nextChoCard();
+    }
+  }
+
+  function triggerCho(p) {
+    var c = cho;
+    if (!c) return;
+    if (c.phase === 'ask') buzzCho(p);
+  }
+
+  function judgeCorrect() {
+    var c = cho;
+    if (!running || mode !== 'cho' || !c || c.phase !== 'buzzed') return;
+    var p = c.buzz;
+    c.scores[p]++;
+    c.solved.push({ who: p, t: c.current.t, c: c.current.c, a: c.current.a || [] });
+    c.phase = 'correct';
+    c.phaseStart = nowMs();
+    $('buzzBanner').hidden = true;
+    $('sigSub').textContent = '⭕ 정답! ' + pName(p) + ' +1 — 다음 문제로 넘어가요! (Enter)';
+    setPState(p, '⭕ 정답! +1', 'good');
+    setPState(1 - p, '아쉬워요!', '');
+    spawnFloat(p, '+1');
+    spawnBurst(p, 26);
+    fx.flash[p] = 1;
+    updateScoreUI();
+    SFX.correct();
+  }
+
+  function judgePass() {
+    var c = cho;
+    if (!running || mode !== 'cho' || !c) return;
+    if (c.phase === 'buzzed') {
+      c.phase = 'ask';
+      c.buzz = -1;
+      c.phaseStart = nowMs();
+      c.hintOn = false;
+      if ($('hintBtn')) $('hintBtn').textContent = '💡 힌트 보기';
+      $('buzzBanner').hidden = true;
+      $('sigSub').textContent = '다시 도전! 단어를 외치고 팔을 흔들어 버저!';
+      setPState(0, '집중!', '');
+      setPState(1, '집중!', '');
+      SFX.pass();
+    } else if (c.phase === 'ask') {
+      nextChoCard();
+    } else if (c.phase === 'correct') {
+      nextChoCard();
+    }
+  }
+
+  function toggleChoHint() {
+    var c = cho;
+    if (!running || mode !== 'cho' || !c || !c.current) return;
+    c.hintOn = !c.hintOn;
+    if (c.hintOn) {
+      var ex = (c.current.a || []).slice(0, 3).join(', ');
+      $('sigSub').textContent = ex ? '💡 힌트: ' + ex : '💡 힌트: 정해진 예시가 없어요. 자유롭게 판정해 주세요!';
+      if ($('hintBtn')) $('hintBtn').textContent = '🙈 힌트 숨기기';
+    } else {
+      if ($('hintBtn')) $('hintBtn').textContent = '💡 힌트 보기';
+      if (c.phase === 'ask') $('sigSub').textContent = '2글자 단어를 크게 외치고, 팔을 흔들어 버저!';
+      else if (c.phase === 'buzzed') $('sigSub').textContent = pName(c.buzz) + ' 차례! 답을 말해 보세요. (정답 ⭕ / 아니면 ❌)';
+    }
+  }
+
+  function finishCho() {
+    var c = cho;
+    if (mode !== 'cho' || !c || !running) return;
+    running = false;
+    var a = c.scores[0], b = c.scores[1];
+    var emoji, title, sub;
+    if (a > b) { emoji = '🏆'; title = '1P 승리!'; sub = '맞힌 단어 ' + a + '개 : ' + b + '개'; }
+    else if (b > a) { emoji = '🏆'; title = '2P 승리!'; sub = '맞힌 단어 ' + a + '개 : ' + b + '개'; }
+    else { emoji = '🤝'; title = '무승부!'; sub = '맞힌 단어 ' + a + '개 : ' + b + '개'; }
+    $('buzzBanner').hidden = true;
+    $('resP1').textContent = String(a);
+    $('resP2').textContent = String(b);
+    $('resChoSolved1').textContent = String(a);
+    $('resChoSolved2').textContent = String(b);
+    $('resChoBuzz1').textContent = String(c.buzzes[0]);
+    $('resChoBuzz2').textContent = String(c.buzzes[1]);
+    var list = $('resChoList');
+    list.innerHTML = '';
+    for (var i = 0; i < c.solved.length; i++) {
+      var it = c.solved[i];
+      var row = document.createElement('div');
+      row.className = 'res-list-item ' + (it.who === 0 ? 'p1' : 'p2');
+      var ex = (it.a || []).slice(0, 2).join(' · ');
+      row.textContent = (it.who === 0 ? '🔵 1P' : '🟠 2P') + ' · [' + it.t + '] ' + it.c + (ex ? ' → 예: ' + ex : '');
+      list.appendChild(row);
+    }
+    if (!c.solved.length) {
+      var empty = document.createElement('div');
+      empty.className = 'res-list-empty';
+      empty.textContent = '아직 맞힌 단어가 없어요.';
+      list.appendChild(empty);
+    }
+    showResult({ emoji: emoji, title: title, sub: sub, blocks: ['cho'] });
+    if (a !== b) spawnCelebrate();
+  }
+
+  // ============================================================
+  // 8. Mode 3 — 🤝 팀 콤보 미션
+  // ============================================================
+  var COMBO_TIME = 60000;
+  var COMBO_TURN_WINDOW = 1500;
+  var COMBO_HIT_PAUSE = 320;
+  var combo = null;
+
+  function startCombo() {
+    var now = nowMs();
+    combo = {
+      target: comboChoice.target,
+      diff: comboChoice.diff,
+      combo: 0, success: [0, 0], miss: 0, wrong: 0,
+      turn: 0, turnStart: now, turnWindow: COMBO_TURN_WINDOW,
+      startAt: now, endAt: now + COMBO_TIME,
+      phase: 'run', wrongWarned: false,
+      hitStart: 0
+    };
+    updateScoreUI();
+    setComboTurn(0, now, true);
+    $('buzzBanner').hidden = true;
+  }
+
+  function setComboTurn(turn, now, initial) {
+    var c = combo;
+    c.turn = turn;
+    c.turnStart = now;
+    c.wrongWarned = false;
+    $('signalCard').setAttribute('data-kind', turn === 0 ? 'turn-p1' : 'turn-p2');
+    $('sigKicker').textContent = '🔥 콤보 ' + c.combo + ' / 목표 ' + c.target;
+    $('sigMain').hidden = false;
+    $('choTiles').hidden = true;
+    $('sigMain').textContent = turn === 0 ? '👈 1P 차례!' : '👉 2P 차례!';
+    $('sigSub').textContent = turn === 0
+      ? '왼쪽 시안 진영에서 몸을 크게 움직여요! (2P는 기다리기)'
+      : '오른쪽 오렌지 진영에서 몸을 크게 움직여요! (1P는 기다리기)';
+    setSigBar(100);
+    $('p1Hud').classList.toggle('turn-on', turn === 0);
+    $('p2Hud').classList.toggle('turn-on', turn === 1);
+    setPState(turn, '👉 내 차례!', 'active');
+    setPState(1 - turn, '기다리기', '');
+    if (!initial) SFX.set();
+  }
+
+  function comboHit(now) {
+    var c = combo;
+    var p = c.turn;
+    c.combo++;
+    c.success[p]++;
+    var g = c.combo;
+    spawnFloat(p, '+1');
+    spawnBurst(p, 20);
+    fx.flash[p] = 1;
+    updateScoreUI();
+    SFX.combo(g);
+    setPState(p, '✅ 콤보 ' + g + '!', 'good');
+    $('sigKicker').textContent = '🔥 콤보 ' + g + ' / 목표 ' + c.target;
+    if (g >= c.target) { finishCombo(true); return; }
+    c.phase = 'hit';
+    c.hitStart = now;
+    $('sigMain').textContent = '✨ ' + pName(p) + ' 굿! +1';
+    $('sigSub').textContent = '콤보 ' + g + '! 이어서 ' + pName(1 - p) + ' 차례 준비…';
+    setSigBar(100);
+  }
+
+  function comboWrong(other) {
+    var c = combo;
+    if (c.wrongWarned) return;
+    c.wrongWarned = true;
+    c.wrong++;
+    var active = c.turn;
+    if (c.diff === 'reset' && c.combo > 0) {
+      c.combo = 0;
+      $('sigKicker').textContent = '🔥 콤보 0 / 목표 ' + c.target;
+    }
+    setPState(other, '✋ 아직 차례 아님!', 'bad');
+    if (c.diff === 'reset') {
+      $('sigSub').textContent = '✋ ' + pName(other) + ' 아직 차례가 아니에요! 콤보 리셋… 지금은 ' + pName(active) + ' 차례!';
+    } else {
+      $('sigSub').textContent = '✋ ' + pName(other) + '는 아직 차례가 아니에요! 지금은 ' + pName(active) + ' 차례!';
+    }
+    SFX.fail();
+  }
+
+  function updateCombo(now) {
+    var c = combo;
+    if (!c || c.phase === 'done') return;
+
+    if (now >= c.endAt) { finishCombo(false); return; }
+
+    var timeLeft = Math.max(0, (c.endAt - now) / 1000);
+    $('roundInfo').textContent = '⏱ ' + timeLeft.toFixed(1) + '초';
+
+    if (c.phase === 'hit') {
+      if (now - c.hitStart >= COMBO_HIT_PAUSE) {
+        c.phase = 'run';
+        if (now >= c.endAt) { finishCombo(false); return; }
+        setComboTurn(1 - c.turn, now, false);
+      }
+      return;
+    }
+
+    if (c.phase !== 'run') return;
+    var elapsed = now - c.turnStart;
+    var active = c.turn, other = 1 - active;
+
+    if (elapsed >= 120 && isMoving(active)) { comboHit(now); return; }
+    if (elapsed >= 420 && !c.wrongWarned && isMoving(other)) comboWrong(other);
+
+    setSigBar((1 - elapsed / c.turnWindow) * 100);
+
+    if (elapsed >= c.turnWindow) {
+      c.miss++;
+      if (c.diff === 'reset' && c.combo > 0) {
+        c.combo = 0;
+        $('sigKicker').textContent = '🔥 콤보 0 / 목표 ' + c.target;
+      }
+      SFX.miss();
+      setPState(active, '⏱ 늦었어요!', 'warn');
+      if (now >= c.endAt) { finishCombo(false); return; }
+      setComboTurn(1 - active, now, false);
+    }
+  }
+
+  function triggerCombo(p, now) {
+    var c = combo;
+    if (!c || c.phase !== 'run') return;
+    var elapsed = now - c.turnStart;
+    if (p === c.turn) {
+      if (elapsed >= 120) comboHit(now);
+    } else {
+      if (elapsed >= 420) comboWrong(p);
+    }
+  }
+
+  function finishCombo(cleared) {
+    var c = combo;
+    if (!c || c.phase === 'done') return;
+    c.phase = 'done';
+    running = false;
+    var timeLeft = Math.max(0, Math.ceil((c.endAt - nowMs()) / 1000));
+    $('resComboDone').textContent = String(c.combo);
+    $('resComboTarget').textContent = String(c.target);
+    $('resComboLeft').textContent = String(timeLeft);
+    $('resComboP1').textContent = String(c.success[0]);
+    $('resComboP2').textContent = String(c.success[1]);
+    $('resComboMiss').textContent = String(c.miss + c.wrong);
+    $('p1Hud').classList.remove('turn-on');
+    $('p2Hud').classList.remove('turn-on');
+    var emoji, title, sub;
+    if (cleared) {
+      emoji = '🎉'; title = '미션 클리어!';
+      sub = '목표 ' + c.target + '콤보 달성! 남은 시간 ' + timeLeft + '초';
+    } else {
+      var remain = Math.max(0, c.target - c.combo);
+      emoji = '⏰'; title = '시간 종료!';
+      sub = c.combo + '콤보 달성 — 목표까지 ' + remain + '콤보 남았어요!';
+    }
+    showResult({ emoji: emoji, title: title, sub: sub, blocks: ['combo'], scoreRow: false });
+    if (cleared) { spawnCelebrate(); spawnConfetti(90); SFX.comboWin(); }
+    else SFX.timeout();
+  }
+
+  // ============================================================
+  // 9. Input (touch pads, keyboard) & main loop
+  // ============================================================
+  function triggerPlayer(p, source) {
+    if (screen !== 'stage' || !running || !mode) return;
+    var now = nowMs();
+    if (mode === 'speed') triggerSpeed(p, now);
+    else if (mode === 'cho') triggerCho(p, now);
+    else if (mode === 'combo') triggerCombo(p, now);
+  }
+
+  function onKeyDown(e) {
+    if (e.target && (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA')) return;
+    var k = e.key;
+    if (k === 'a' || k === 'A' || k === 'ArrowLeft') {
+      if (screen === 'stage' && running) {
+        triggerPlayer(0, 'key');
+        if (e.preventDefault) e.preventDefault();
+      }
+      return;
+    }
+    if (k === 'l' || k === 'L' || k === 'ArrowRight') {
+      if (screen === 'stage' && running) {
+        triggerPlayer(1, 'key');
+        if (e.preventDefault) e.preventDefault();
+      }
+      return;
+    }
+    if (k === 'Enter') {
+      if (introOpen) { if (e.preventDefault) e.preventDefault(); startGame(); return; }
+      if (screen === 'stage' && running && mode === 'cho' && cho) {
+        if (cho.phase === 'buzzed') { if (e.preventDefault) e.preventDefault(); judgeCorrect(); return; }
+        if (cho.phase === 'correct') { if (e.preventDefault) e.preventDefault(); nextChoCard(); return; }
+      }
+      return;
+    }
+    if (k === 'x' || k === 'X' || k === 'Backspace') {
+      if (screen === 'stage' && running && mode === 'cho' && cho) {
+        if (e.preventDefault) e.preventDefault();
+        judgePass();
+      }
+      return;
+    }
+    if (k === 'o' || k === 'O') {
+      if (screen === 'stage' && running && mode === 'cho' && cho && cho.phase === 'buzzed') {
+        if (e.preventDefault) e.preventDefault();
+        judgeCorrect();
+      }
+    }
+  }
+
+  function bindEvents() {
+    $('homeBtn').addEventListener('click', function () { goHome(); });
+    $('restartBtn').addEventListener('click', function () { if (mode) openMode(mode); });
+    $('camBtn').addEventListener('click', function () { unlockAudio(); toggleCamera(); });
+    $('stageCamBtn').addEventListener('click', function () { unlockAudio(); toggleCamera(); });
+    $('soundBtn').addEventListener('click', function () { toggleSound(); });
+    qsa('.seg-btn[data-sens]').forEach(function (b) {
+      b.addEventListener('click', function () { setCamSensitivity(b.dataset.sens); });
+    });
+    qsa('.seg-btn[data-display]').forEach(function (b) {
+      b.addEventListener('click', function () { setCamDisplay(b.dataset.display); });
+    });
+    qsa('.mode-card').forEach(function (b) {
+      b.addEventListener('click', function () { unlockAudio(); openMode(b.dataset.mode); });
+    });
+    qsa('.seg-btn[data-target]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var t = parseInt(b.dataset.target, 10);
+        comboChoice.target = (t === 15 || t === 20 || t === 25) ? t : 20;
+        qsa('.seg-btn[data-target]').forEach(function (x) { x.classList.toggle('active', x === b); });
+        if (mode === 'combo' && introOpen) {
+          $('sigSub').textContent = '목표 ' + comboChoice.target + '콤보 · ' + (comboChoice.diff === 'reset' ? '콤보 리셋 도전' : '콤보 유지 연습');
+        }
+      });
+    });
+    qsa('.seg-btn[data-combomode]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        comboChoice.diff = b.dataset.combomode === 'reset' ? 'reset' : 'keep';
+        qsa('.seg-btn[data-combomode]').forEach(function (x) { x.classList.toggle('active', x === b); });
+        if (mode === 'combo' && introOpen) {
+          $('sigSub').textContent = '목표 ' + comboChoice.target + '콤보 · ' + (comboChoice.diff === 'reset' ? '콤보 리셋 도전' : '콤보 유지 연습');
+        }
+      });
+    });
+    $('startBtn').addEventListener('click', function () { startGame(); });
+    $('againBtn').addEventListener('click', function () { startGame(); });
+    $('homeBtn2').addEventListener('click', function () { goHome(); });
+    $('padP1').addEventListener('click', function () { triggerPlayer(0, 'touch'); });
+    $('padP2').addEventListener('click', function () { triggerPlayer(1, 'touch'); });
+    $('correctBtn').addEventListener('click', function () { judgeCorrect(); });
+    $('passBtn').addEventListener('click', function () { judgePass(); });
+    $('hintBtn').addEventListener('click', function () { toggleChoHint(); });
+    $('finishBtn').addEventListener('click', function () { finishCho(); });
+    $('addChoBtn').addEventListener('click', function () { addCustomCho(); });
+    $('customTopicInput').addEventListener('keydown', function (e) { if (e.key === 'Enter') addCustomCho(); });
+    $('customChoInput').addEventListener('keydown', function (e) { if (e.key === 'Enter') addCustomCho(); });
+    $('customAnsInput').addEventListener('keydown', function (e) { if (e.key === 'Enter') addCustomCho(); });
+    document.addEventListener('keydown', onKeyDown);
+    document.addEventListener('pointerdown', unlockAudio);
+  }
+
+  function loop(now) {
+    requestAnimationFrame(loop);
+    if (!lastTs) lastTs = now;
+    var dt = clamp((now - lastTs) / 1000, 0, 0.1);
+    lastTs = now;
+
+    if (cameraActive && camVideo && camVideo.readyState >= 2 && camVideo.videoWidth) {
+      if (!camLastTick) camLastTick = now;
+      if (now - camLastTick >= 1000 / CAM_FPS) {
+        var camDt = Math.min(0.25, (now - camLastTick) / 1000);
+        camLastTick = now;
+        analyzeCameraFrame(camDt);
+      }
+    }
+
+    if (running) {
+      if (mode === 'speed') updateSpeed(now);
+      else if (mode === 'cho') updateCho(now);
+      else if (mode === 'combo') updateCombo(now);
+    }
+
+    if (screen === 'stage') {
+      stepFx(dt);
+      renderArena(now, dt);
+    }
+  }
+
+  function init() {
+    loadCustomCho();
+    try {
+      if (localStorage.getItem(SOUND_KEY) === '0') soundEnabled = false;
+    } catch (e) {}
+    updateSoundBtn();
+    bindEvents();
+    syncCameraUI();
+    updateMetersUI();
+    updateCustomList();
+    updateScoreUI();
+    requestAnimationFrame(loop);
+  }
+
+  init();
+})();
+</script>
+</body>
+</html>
