@@ -1,6 +1,6 @@
 # 수업 게임·교구 모음 (GitHub Pages)
 
-수업에서 바로 열어 쓰는 웹 게임·교구 5종을 모아 둔 공개 사이트입니다.
+수업에서 바로 열어 쓰는 웹 게임·교구를 모아 둔 공개 사이트입니다.
 
 - `index.html` — 포털(저장소 루트: https://mijindami.github.io/)
 - `winter-motion/` — ⛄ 겨울 신체 놀이터 4종 모션게임
@@ -10,5 +10,6 @@
 - `kingkong/` — 🦍 한글 자음 킹콩게임
 - 🤫 쉿! 친구들이 와요 — 외부 링크 (@hirame.ki 제작): https://hirame-ki.github.io/shh/
 - 🍕 거대 음식 게임 — 외부 링크 (@kkookstory 제작): https://kkookstory189234.netlify.app/
+- `mind-vocab/` — 😊 마음 어휘 5단계 탐험 (학령기 어휘 치료 수업용)
 
 공개 저장소이므로 아동 이름·센터 내부 자료·개인 기록은 올리지 않습니다.

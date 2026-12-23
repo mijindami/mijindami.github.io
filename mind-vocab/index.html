@@ -1,0 +1,1826 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#FFF7E8">
+<meta name="description" content="상황·표정·낱말 짜임·비슷한 말과 반대말·관용 표현·감정 바구니까지, 학령기 어휘 치료 수업을 위한 마음 어휘 5단계 탐험 웹게임">
+<title>마음 어휘 5단계 탐험</title>
+<style>
+/*
+ * Look exploration — what this page could be:
+ * 1) A felt story-board with stitched pastel paper cards pinned on it.
+ * 2) A wooden expedition table with a cream map, dotted trail and compass.
+ * 3) A kid's sticker field-notebook: cream map paper, five coloured camp stops joined by a dotted
+ *    trail, chunky sticker cards and shiny star stickers for every cleared stage.
+ * Chosen: #3 — the sticker field-notebook map. Ground is warm cream map paper (#FFF7E8) with soft
+ * pastel glows at the corners. The home screen is the map itself: a dotted cream-brown trail runs
+ * past five coloured camp stops (one per stage) to a sun-yellow star. Stage cards are thick paper
+ * sticker tiles tinted in each stop's colour with a chunky press-down shadow. Jua carries the
+ * headings and card labels (round and friendly); Pretendard carries every sentence the child reads.
+ * Dark mode is the same map under a warm desk lamp: deep cocoa ground, cream ink, stage colours stay
+ * bright as printed stickers. No emoji stand in for icons — faces, blocks, baskets, dice and speaker
+ * are all drawn inline as SVG, so nothing is fetched from the network.
+ */
+:root {
+  --paper: #FFF7E8;
+  --paper-2: #FFF0D6;
+  --card: #FFFDF8;
+  --card-2: #FFF9EE;
+  --ink: #3A2A1C;
+  --ink-soft: #6B563F;
+  --line: #EAD9BD;
+  --line-strong: #CFB68D;
+  --topbar-bg: rgba(255, 247, 232, 0.97);
+  --coral-strong: #C24A36;
+  --yellow: #FFD35C;
+  --yellow-deep: #D99A00;
+  --yellow-soft: #FFF3CD;
+  --yellow-ink: #7A5200;
+  --primary: #23724A;
+  --primary-deep: #164C31;
+  --green: #2F8F5B;
+  --ok-soft: #DDF3E4;
+  --ok-line: #7FBF95;
+  --ok-ink: #145234;
+  --ok-shade: #A8D6B8;
+  --danger: #B3392B;
+  --danger-soft: #FDE3DF;
+  --danger-line: #E7A79E;
+  --focus: #1B6A9C;
+  --shadow: 0 5px 0 rgba(146, 98, 45, 0.16), 0 12px 24px rgba(120, 80, 30, 0.10);
+  --shadow-soft: 0 4px 0 rgba(146, 98, 45, 0.12), 0 8px 16px rgba(120, 80, 30, 0.08);
+}
+
+/* stage accents (camp stops on the map) */
+.c1 { --acc: #F2B233; --acc-ink: #7A5200; --acc-bg: #FFF3CD; --acc-line: #F0D58A; --acc-shade: #E8D49B; }
+.c2 { --acc: #4FB894; --acc-ink: #17614A; --acc-bg: #E1F5EE; --acc-line: #9FD9C6; --acc-shade: #B9E2D4; }
+.c3 { --acc: #4FA3DC; --acc-ink: #145584; --acc-bg: #E3F2FC; --acc-line: #A5D3F0; --acc-shade: #BCDFF3; }
+.c4 { --acc: #EF7362; --acc-ink: #9E3324; --acc-bg: #FFE6E0; --acc-line: #F4B3A8; --acc-shade: #F3C6BE; }
+.c5 { --acc: #9480DE; --acc-ink: #4B3596; --acc-bg: #EFE8FC; --acc-line: #C5B8F0; --acc-shade: #D3C9F2; }
+.c-random { --acc: #E2733B; --acc-ink: #8A3E12; --acc-bg: #FDE7D6; --acc-line: #F2B58C; --acc-shade: #F0C8A6; }
+
+/* emotion baskets */
+.cat-joy   { --b-fill: #FFE08A; --b-ink: #7A5200; --b-text: #7A5200; --b-line: #EBC56B; --b-shade: #E3CB8C; --dot: #E0A800; --sel-bg: #FFF3CD; }
+.cat-sad   { --b-fill: #A9D8F5; --b-ink: #145584; --b-text: #145584; --b-line: #8CC4E8; --b-shade: #A9CBE0; --dot: #2F8FCB; --sel-bg: #E3F2FC; }
+.cat-angry { --b-fill: #FFB0A5; --b-ink: #9E3324; --b-text: #9E3324; --b-line: #F09A8E; --b-shade: #E5B4AC; --dot: #E05B4A; --sel-bg: #FFE6E0; }
+.cat-worry { --b-fill: #CDBFF7; --b-ink: #4B3596; --b-text: #4B3596; --b-line: #B6A4EA; --b-shade: #C6BBE3; --dot: #7D66D0; --sel-bg: #EFE8FC; }
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #241C14;
+    --paper-2: #2E241A;
+    --card: #34281E;
+    --card-2: #3B2E22;
+    --ink: #FFF3E0;
+    --ink-soft: #D9C7AE;
+    --line: #54412F;
+    --line-strong: #7A6149;
+    --topbar-bg: rgba(36, 28, 20, 0.97);
+    --coral-strong: #FFB4A8;
+    --yellow-soft: #4A3B16;
+    --yellow-ink: #FFE08A;
+    --ok-soft: #1E3A2A;
+    --ok-line: #3F7A58;
+    --ok-ink: #CFF3DA;
+    --ok-shade: #12241A;
+    --danger: #FF9C8E;
+    --danger-soft: #44201C;
+    --danger-line: #8C4038;
+    --focus: #8CC8F0;
+    --shadow: 0 5px 0 rgba(0, 0, 0, 0.30), 0 12px 24px rgba(0, 0, 0, 0.28);
+    --shadow-soft: 0 4px 0 rgba(0, 0, 0, 0.26), 0 8px 16px rgba(0, 0, 0, 0.22);
+  }
+  .c1 { --acc-bg: #3E3316; --acc-line: #6E5A24; --acc-shade: #1C160A; --acc-ink: #FFE08A; }
+  .c2 { --acc-bg: #173A30; --acc-line: #2C6A58; --acc-shade: #0D1F19; --acc-ink: #9FE3CB; }
+  .c3 { --acc-bg: #152F45; --acc-line: #2C5A7E; --acc-shade: #0C1A26; --acc-ink: #A9D8F5; }
+  .c4 { --acc-bg: #42201D; --acc-line: #7A3F36; --acc-shade: #22100E; --acc-ink: #FFB4A8; }
+  .c5 { --acc-bg: #2C2350; --acc-line: #544590; --acc-shade: #16112B; --acc-ink: #CFC0FF; }
+  .c-random { --acc-bg: #43291A; --acc-line: #7A4C2C; --acc-shade: #23150D; --acc-ink: #FFC6A0; }
+  .cat-joy   { --b-text: #FFE08A; --b-line: #6E5A24; --b-shade: #1C160A; --sel-bg: #4A3B16; }
+  .cat-sad   { --b-text: #A9D8F5; --b-line: #2C5A7E; --b-shade: #0C1A26; --sel-bg: #152F45; }
+  .cat-angry { --b-text: #FFB4A8; --b-line: #7A3F36; --b-shade: #22100E; --sel-bg: #42201D; }
+  .cat-worry { --b-text: #CFC0FF; --b-line: #544590; --b-shade: #16112B; --sel-bg: #2C2350; }
+}
+
+* { box-sizing: border-box; }
+[hidden], .hidden { display: none !important; }
+html, body { margin: 0; padding: 0; min-height: 100%; }
+html { background: var(--paper); }
+body {
+  background:
+    radial-gradient(circle at 8% -4%, rgba(255, 211, 92, 0.30) 0, transparent 38%),
+    radial-gradient(circle at 102% 8%, rgba(79, 184, 148, 0.20) 0, transparent 34%),
+    radial-gradient(circle at 50% 108%, rgba(103, 183, 232, 0.18) 0, transparent 40%),
+    var(--paper);
+  background-attachment: fixed;
+  color: var(--ink);
+  font-family: Pretendard, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", system-ui, -apple-system, sans-serif;
+  font-size: 17px;
+  line-height: 1.5;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-text-size-adjust: 100%;
+}
+button { font-family: inherit; color: inherit; border: none; background: none; padding: 0; margin: 0; cursor: pointer; }
+button:focus-visible, summary:focus-visible, input:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+.ic { width: 20px; height: 20px; flex: 0 0 auto; display: inline-block; vertical-align: middle; }
+
+.app {
+  max-width: 940px;
+  margin: 0 auto;
+  padding-left: max(14px, env(safe-area-inset-left));
+  padding-right: max(14px, env(safe-area-inset-right));
+  padding-bottom: calc(36px + env(safe-area-inset-bottom));
+  min-height: 100vh;
+}
+
+/* ---------------- top bar ---------------- */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: calc(10px + env(safe-area-inset-top)) 2px 10px;
+  background: var(--topbar-bg);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--line);
+}
+.tb-btn {
+  min-height: 44px;
+  padding: 0 12px;
+  border-radius: 999px;
+  background: var(--card);
+  border: 1.5px solid var(--line-strong);
+  font-weight: 800;
+  font-size: 14px;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--ink);
+  white-space: nowrap;
+}
+.tb-btn:active { transform: translateY(1px); }
+.home-btn { display: none; }
+.app.in-game .home-btn { display: inline-flex; }
+.brand {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-family: Jua, Pretendard, sans-serif;
+  font-size: clamp(16px, 2.6vw, 20px);
+  color: var(--ink);
+  white-space: nowrap;
+  overflow: hidden;
+}
+.brand .mark { width: 30px; height: 30px; flex: 0 0 30px; }
+.brand-text { overflow: hidden; text-overflow: ellipsis; }
+.app.in-game .brand { display: none; }
+.tb-right { display: flex; align-items: center; gap: 8px; margin-left: auto; }
+.star-pill {
+  height: 44px;
+  padding: 0 12px 0 9px;
+  border-radius: 999px;
+  background: var(--yellow-soft);
+  border: 1.5px solid #EBC56B;
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  font-weight: 900;
+  font-size: 16px;
+  color: var(--yellow-ink);
+  font-variant-numeric: tabular-nums;
+}
+.star-pill svg { width: 24px; height: 24px; }
+.star-pill .star-max { font-size: 13px; font-weight: 800; opacity: 0.8; }
+.star-pill.bump { animation: bump 0.5s ease; }
+.sound-btn.off { background: var(--paper-2); color: var(--ink-soft); }
+.snd-text { font-size: 13.5px; }
+
+/* ---------------- screen / home ---------------- */
+.screen { padding-top: 6px; min-width: 0; }
+
+.hero { text-align: center; padding: 10px 0 4px; }
+.hero h1 {
+  font-family: Jua, Pretendard, sans-serif;
+  font-weight: 400;
+  font-size: clamp(31px, 7vw, 48px);
+  line-height: 1.12;
+  margin: 4px 0 8px;
+  letter-spacing: -0.01em;
+}
+.hero h1 .hl { color: var(--coral-strong); }
+.hero .sub {
+  margin: 0 auto 8px;
+  max-width: 540px;
+  color: var(--ink-soft);
+  font-size: clamp(15px, 2.5vw, 17.5px);
+  line-height: 1.6;
+}
+.hero-map { width: min(100%, 520px); height: auto; display: block; margin: 2px auto 0; }
+.hero-map .trail { stroke: var(--line-strong); }
+.hero-map .stop-ring { stroke: var(--card); }
+@media (min-width: 840px) {
+  .hero { display: grid; grid-template-columns: 1.05fr 0.95fr; align-items: center; text-align: left; gap: 18px; padding: 14px 6px 8px; }
+  .hero .sub { margin: 0; }
+  .hero-map { margin: 0; width: 100%; }
+}
+
+.sec-head { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; margin: 18px 4px 10px; flex-wrap: wrap; }
+.sec-head h2 { font-family: Jua, Pretendard, sans-serif; font-weight: 400; font-size: clamp(20px, 3vw, 24px); margin: 0; }
+.sec-head .hint { color: var(--ink-soft); font-size: 13.5px; font-weight: 600; }
+
+.stage-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 14px; }
+.stage-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  text-align: left;
+  background: var(--acc-bg);
+  border: 2px solid var(--acc-line);
+  border-radius: 24px;
+  padding: 15px 16px 13px;
+  min-height: 186px;
+  box-shadow: 0 5px 0 var(--acc-shade), 0 10px 20px rgba(120, 80, 30, 0.08);
+  color: var(--acc-ink);
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
+}
+.stage-card:hover { transform: translateY(-2px); }
+.stage-card:active { transform: translateY(2px); box-shadow: 0 2px 0 var(--acc-shade); }
+.stage-card .top { display: flex; align-items: center; gap: 10px; width: 100%; }
+.stage-card .num {
+  width: 42px; height: 42px; border-radius: 50%;
+  flex: 0 0 42px;
+  display: inline-flex; align-items: center; justify-content: center;
+  background: var(--acc);
+  color: #2E2014;
+  font-family: Jua, Pretendard, sans-serif;
+  font-size: 21px;
+  font-weight: 700;
+  box-shadow: inset 0 -2px 0 rgba(0, 0, 0, 0.12);
+}
+.stage-card .ic { margin-left: auto; width: 44px; height: 44px; flex: 0 0 44px; color: var(--acc-ink); }
+.stage-card .ic svg { width: 100%; height: 100%; display: block; }
+.stage-card .st-title { display: block; font-family: Jua, Pretendard, sans-serif; font-size: 20px; line-height: 1.25; color: var(--ink); margin-top: 2px; }
+.stage-card .desc { display: block; flex: 1; font-size: 14px; line-height: 1.5; color: var(--acc-ink); }
+.stage-card .foot { display: flex; align-items: center; justify-content: space-between; width: 100%; font-size: 14px; font-weight: 800; color: var(--acc-ink); margin-top: 2px; }
+.stage-card .star-row { display: inline-flex; align-items: center; gap: 3px; }
+.stage-card .star-row svg { width: 20px; height: 20px; }
+.stage-card.done { border-color: var(--acc); }
+
+.random-card {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  width: 100%;
+  margin-top: 14px;
+  padding: 14px 18px;
+  min-height: 84px;
+  border-radius: 24px;
+  border: 2.5px dashed var(--line-strong);
+  background: var(--card);
+  text-align: left;
+  box-shadow: var(--shadow-soft);
+  transition: transform 0.12s ease;
+}
+.random-card:hover { transform: translateY(-2px); }
+.random-card:active { transform: translateY(1px); }
+.random-card .ic { width: 46px; height: 46px; flex: 0 0 46px; color: var(--coral-strong); }
+.random-card .ic svg { width: 100%; height: 100%; display: block; }
+.random-card .rc-text { display: flex; flex-direction: column; min-width: 0; }
+.random-card .rc-title { font-family: Jua, Pretendard, sans-serif; font-size: 20px; color: var(--ink); line-height: 1.25; }
+.random-card .rc-sub { font-size: 13.5px; color: var(--ink-soft); margin-top: 2px; line-height: 1.45; }
+.random-card .go { margin-left: auto; font-weight: 900; color: var(--primary); white-space: nowrap; font-size: 15px; }
+@media (prefers-color-scheme: dark) {
+  .random-card .go { color: #8FE0B4; }
+}
+
+/* teacher panel */
+details.teacher { margin-top: 18px; background: var(--card); border: 1.5px solid var(--line); border-radius: 22px; overflow: hidden; }
+details.teacher summary {
+  list-style: none;
+  cursor: pointer;
+  padding: 13px 16px;
+  min-height: 52px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 800;
+  font-size: 16px;
+  color: var(--ink);
+}
+details.teacher summary::-webkit-details-marker { display: none; }
+details.teacher summary .tip-ic { display: inline-flex; color: var(--yellow-deep); }
+details.teacher summary .chev { margin-left: auto; width: 20px; height: 20px; transition: transform 0.15s ease; color: var(--ink-soft); }
+details.teacher[open] summary .chev { transform: rotate(180deg); }
+.teacher-body { padding: 2px 16px 16px; border-top: 1px solid var(--line); }
+.tip-list { margin: 12px 0 14px; padding-left: 20px; color: var(--ink-soft); font-size: 14.5px; line-height: 1.65; display: grid; gap: 6px; }
+.tip-list b { color: var(--ink); }
+.custom-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-bottom: 8px; }
+.custom-head h3 { font-family: Jua, Pretendard, sans-serif; font-weight: 400; font-size: 18px; margin: 0; }
+.btn-add {
+  min-height: 44px; padding: 0 14px; border-radius: 999px;
+  background: var(--primary); color: #fff;
+  font-weight: 800; font-size: 14.5px;
+  display: inline-flex; align-items: center; gap: 5px;
+  box-shadow: 0 3px 0 var(--primary-deep);
+}
+.btn-add:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--primary-deep); }
+.custom-list { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 8px; }
+.custom-list .custom-empty { color: var(--ink-soft); font-size: 14px; line-height: 1.55; padding: 10px 12px; border: 1.5px dashed var(--line-strong); border-radius: 14px; }
+.custom-item { display: flex; align-items: center; gap: 8px; background: var(--paper-2); border: 1px solid var(--line); border-radius: 14px; padding: 6px 6px 6px 12px; }
+.custom-item .custom-main { display: flex; flex-direction: column; min-width: 0; flex: 1; font-size: 14.5px; }
+.custom-item .custom-main b { font-weight: 800; }
+.custom-item .custom-main small { color: var(--ink-soft); font-size: 12.5px; line-height: 1.4; margin-top: 1px; }
+.custom-item .cat-tag {
+  align-self: flex-start;
+  margin-top: 3px;
+  display: inline-block;
+  padding: 1px 8px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  font-weight: 800;
+  background: var(--sel-bg);
+  color: var(--b-text);
+  border: 1px solid var(--b-line);
+}
+.icon-btn {
+  width: 44px; height: 44px;
+  flex: 0 0 44px;
+  display: inline-flex; align-items: center; justify-content: center;
+  border-radius: 50%;
+  color: var(--ink-soft);
+}
+.icon-btn:hover { background: var(--danger-soft); color: var(--danger); }
+.del-confirm { display: inline-flex; align-items: center; gap: 6px; flex: 0 0 auto; }
+.del-yes { min-height: 44px; padding: 0 10px; border-radius: 12px; background: var(--danger); color: #fff; font-weight: 800; font-size: 13px; }
+.del-no { min-height: 44px; padding: 0 10px; border-radius: 12px; background: var(--card); border: 1.5px solid var(--line-strong); font-weight: 800; font-size: 13px; }
+
+.foot-note { text-align: center; color: var(--ink-soft); font-size: 12.5px; margin: 18px 0 0; line-height: 1.65; }
+
+/* ---------------- play screen ---------------- */
+.play { max-width: 820px; margin: 0 auto; }
+.play-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: 4px 2px 10px; flex-wrap: wrap; }
+.play-title { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.play-title h2 { font-family: Jua, Pretendard, sans-serif; font-weight: 400; font-size: clamp(18px, 3.4vw, 24px); margin: 0; line-height: 1.25; }
+.chip {
+  display: inline-flex; align-items: center;
+  height: 30px; padding: 0 10px;
+  border-radius: 999px;
+  font-size: 12.5px; font-weight: 800;
+  background: var(--acc-bg);
+  color: var(--acc-ink);
+  border: 1.5px solid var(--acc-line);
+  white-space: nowrap;
+  flex: 0 0 auto;
+}
+.prog { display: flex; align-items: center; gap: 8px; flex: 0 0 auto; }
+.prog-text { font-size: 13px; font-weight: 800; color: var(--ink-soft); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.prog-bar { width: 104px; height: 10px; border-radius: 999px; background: var(--line); overflow: hidden; }
+.prog-bar i { display: block; height: 100%; border-radius: 999px; background: var(--acc); transition: width 0.25s ease; }
+
+.prompt-card {
+  background: var(--card);
+  border: 2px solid var(--acc-line);
+  border-radius: 26px;
+  padding: 16px 18px 14px;
+  box-shadow: var(--shadow-soft);
+  margin-bottom: 14px;
+}
+.prompt-kicker { display: flex; align-items: center; gap: 6px; font-size: 13.5px; font-weight: 800; color: var(--acc-ink); margin-bottom: 6px; line-height: 1.4; }
+.prompt-kicker .ic { width: 20px; height: 20px; }
+.prompt-text { margin: 0; font-size: clamp(19px, 3vw, 23px); line-height: 1.5; font-weight: 800; color: var(--ink); }
+.speak-btn {
+  margin-top: 12px;
+  min-height: 44px;
+  padding: 0 14px;
+  border-radius: 999px;
+  background: var(--acc-bg);
+  color: var(--acc-ink);
+  border: 1.5px solid var(--acc-line);
+  font-weight: 800;
+  font-size: 14.5px;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+.speak-btn:active { transform: scale(0.97); }
+.prompt-card.center .speak-btn { display: flex; width: fit-content; margin-left: auto; margin-right: auto; }
+
+.rel-display { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; padding: 4px 0 2px; }
+.rel-word {
+  font-family: Jua, Pretendard, sans-serif;
+  font-size: clamp(28px, 6vw, 40px);
+  line-height: 1.2;
+  background: var(--paper-2);
+  border: 2px solid var(--acc-line);
+  border-radius: 18px;
+  padding: 4px 16px;
+  color: var(--ink);
+}
+.rel-sign { font-family: Jua, Pretendard, sans-serif; font-size: clamp(30px, 6vw, 42px); color: var(--acc-ink); font-weight: 700; }
+.rel-blank {
+  font-family: Jua, Pretendard, sans-serif;
+  font-size: clamp(28px, 6vw, 40px);
+  width: 1.7em; height: 1.7em;
+  display: inline-flex; align-items: center; justify-content: center;
+  border: 3px dashed var(--acc-line);
+  border-radius: 18px;
+  color: var(--acc-ink);
+  background: var(--card-2);
+}
+
+.idiom-display { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 2px; }
+.idiom-art { width: min(100%, 216px); height: auto; display: block; }
+.idiom-word { font-family: Jua, Pretendard, sans-serif; font-size: clamp(27px, 5.6vw, 38px); line-height: 1.25; color: var(--ink); }
+
+.basket-word-card {
+  display: flex; flex-direction: column; align-items: center; text-align: center;
+  gap: 2px;
+  background: var(--card-2);
+  border: 2.5px dashed var(--acc-line);
+  border-radius: 22px;
+  padding: 12px 12px 10px;
+  margin-top: 10px;
+}
+.basket-word { font-family: Jua, Pretendard, sans-serif; font-size: clamp(30px, 7vw, 42px); line-height: 1.2; color: var(--ink); }
+.basket-word-sub { font-size: 14px; color: var(--ink-soft); font-weight: 700; }
+.basket-word-card .speak-btn { margin-top: 8px; }
+.our-tag {
+  display: inline-block;
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: var(--ok-soft);
+  color: var(--ok-ink);
+  border: 1px solid var(--ok-line);
+  font-size: 11.5px;
+  font-weight: 800;
+}
+
+.opt-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.opt-grid.long { grid-template-columns: minmax(0, 1fr); }
+.option {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 92px;
+  padding: 12px 10px;
+  background: var(--card);
+  border: 2px solid var(--line);
+  border-radius: 22px;
+  box-shadow: 0 4px 0 var(--line-strong);
+  font-size: 20px;
+  font-weight: 800;
+  color: var(--ink);
+  text-align: center;
+  line-height: 1.35;
+  transition: transform 0.1s ease, border-color 0.12s ease, background 0.12s ease;
+}
+.option:hover:not(:disabled) { border-color: var(--acc); transform: translateY(-1px); }
+.option:active:not(:disabled) { transform: translateY(2px); box-shadow: 0 2px 0 var(--line-strong); }
+.option:disabled, .basket-btn:disabled { cursor: default; color: inherit; }
+.option.face-opt { padding: 12px 8px 10px; min-height: 148px; }
+.option.face-opt .face-wrap { width: min(100%, 104px); display: block; }
+.option.face-opt .face-wrap svg { width: 100%; height: auto; display: block; }
+.option .opt-label { display: block; }
+.option.long-opt { align-items: flex-start; text-align: left; font-size: 17px; font-weight: 700; line-height: 1.45; padding: 14px 40px 14px 16px; min-height: 66px; }
+.option.tried { opacity: 0.6; border-color: var(--danger-line); background: var(--danger-soft); box-shadow: none; color: var(--danger); }
+.option.tried .opt-label { text-decoration: line-through; text-decoration-thickness: 2px; }
+.option.correct { border-color: var(--ok-line); background: var(--ok-soft); box-shadow: 0 4px 0 var(--ok-shade); animation: pop 0.35s ease; }
+.option.dim { opacity: 0.45; }
+.option .mark, .basket-btn .mark {
+  position: absolute; top: 8px; right: 8px;
+  width: 26px; height: 26px; border-radius: 50%;
+  display: none; align-items: center; justify-content: center;
+  color: #fff;
+}
+.option .mark svg, .basket-btn .mark svg { width: 16px; height: 16px; display: block; }
+.option.correct .mark, .basket-btn.correct .mark { display: inline-flex; background: var(--green); }
+.option.tried .mark, .basket-btn.tried .mark { display: inline-flex; background: var(--danger); }
+
+@media (min-width: 760px) {
+  .opt-grid.four { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .opt-grid.long { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+.basket-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+@media (min-width: 760px) { .basket-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.basket-btn {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  min-height: 134px;
+  padding: 12px 8px 10px;
+  background: var(--card);
+  border: 2.5px solid var(--b-line);
+  border-radius: 22px;
+  box-shadow: 0 5px 0 var(--b-shade);
+  transition: transform 0.1s ease;
+}
+.basket-btn:hover:not(:disabled) { transform: translateY(-2px); }
+.basket-btn:active:not(:disabled) { transform: translateY(2px); box-shadow: 0 3px 0 var(--b-shade); }
+.basket-btn svg.basket-svg { width: 66px; height: auto; display: block; }
+.basket-btn .basket-label { font-family: Jua, Pretendard, sans-serif; font-size: 20px; line-height: 1.2; color: var(--b-text); }
+.basket-btn .basket-count { font-size: 12px; font-weight: 800; color: var(--ink-soft); }
+.basket-btn.tried { opacity: 0.55; border-color: var(--danger-line); box-shadow: none; }
+.basket-btn.correct { border-color: var(--ok-line); background: var(--ok-soft); box-shadow: 0 5px 0 var(--ok-shade); animation: pop 0.35s ease; }
+.basket-btn.dim { opacity: 0.45; }
+
+.wrong-msg {
+  margin: 12px 4px 0;
+  color: var(--danger);
+  font-weight: 800;
+  font-size: 15.5px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  animation: shake 0.32s ease;
+}
+
+.feedback {
+  margin-top: 14px;
+  border-radius: 24px;
+  padding: 16px 16px 14px;
+  background: var(--ok-soft);
+  border: 2px solid var(--ok-line);
+  box-shadow: 0 5px 0 var(--ok-shade), 0 12px 22px rgba(40, 90, 50, 0.10);
+  animation: rise 0.28s ease;
+  scroll-margin-top: 84px;
+}
+.fb-head { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font-weight: 900; font-size: 18px; color: var(--ok-ink); }
+.fb-check { width: 26px; height: 26px; flex: 0 0 26px; color: var(--green); }
+.fb-word { background: var(--card); border-radius: 12px; padding: 2px 10px; border: 1.5px solid var(--ok-line); font-family: Jua, Pretendard, sans-serif; font-weight: 400; font-size: 21px; color: var(--ink); line-height: 1.35; }
+.fb-ex { margin: 10px 0 0; font-size: clamp(16px, 2.8vw, 19px); font-weight: 700; color: var(--ink); line-height: 1.5; }
+.fb-tip { margin: 6px 0 0; font-size: 14.5px; color: var(--ok-ink); line-height: 1.5; }
+.fb-actions { display: flex; gap: 10px; margin-top: 14px; flex-wrap: wrap; justify-content: flex-end; }
+
+.btn-primary {
+  min-height: 50px; padding: 0 20px; border-radius: 16px;
+  background: var(--primary); color: #fff;
+  font-weight: 900; font-size: 17px;
+  box-shadow: 0 4px 0 var(--primary-deep);
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+}
+.btn-primary:active { transform: translateY(2px); box-shadow: 0 2px 0 var(--primary-deep); }
+.btn-ghost {
+  min-height: 50px; padding: 0 16px; border-radius: 16px;
+  background: var(--card); border: 2px solid var(--line-strong);
+  font-weight: 800; font-size: 15px; color: var(--ink);
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+}
+.btn-ghost:active { transform: translateY(1px); }
+
+/* ---------------- result ---------------- */
+.result {
+  max-width: 620px;
+  margin: 8px auto 0;
+  text-align: center;
+  background: var(--card);
+  border: 2px solid var(--acc-line);
+  border-radius: 30px;
+  padding: 24px 18px 20px;
+  box-shadow: var(--shadow);
+}
+.result .big-star { width: 112px; height: 112px; margin: 0 auto 2px; display: block; animation: starBounce 0.7s cubic-bezier(0.2, 1.5, 0.4, 1); }
+.result h2 { font-family: Jua, Pretendard, sans-serif; font-weight: 400; font-size: clamp(26px, 5.2vw, 34px); margin: 6px 0 6px; line-height: 1.25; }
+.result .lead { font-size: 16px; color: var(--ink-soft); margin: 0 0 12px; line-height: 1.55; }
+.result-stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin: 12px 0 16px; }
+.result-stats .stat { background: var(--acc-bg); border: 1.5px solid var(--acc-line); border-radius: 18px; padding: 11px 8px; }
+.result-stats .stat b { display: block; font-family: Jua, Pretendard, sans-serif; font-weight: 400; font-size: 24px; color: var(--ink); line-height: 1.25; }
+.result-stats .stat span { font-size: 12.5px; color: var(--acc-ink); font-weight: 800; }
+.result-actions { display: flex; flex-direction: column; gap: 10px; }
+@media (min-width: 600px) { .result-actions { flex-direction: row; justify-content: center; flex-wrap: wrap; } }
+
+/* ---------------- modal ---------------- */
+.modal-backdrop {
+  position: fixed; inset: 0; z-index: 60;
+  background: rgba(40, 25, 10, 0.46);
+  display: flex; align-items: flex-end; justify-content: center;
+  padding: 12px;
+  padding-bottom: calc(12px + env(safe-area-inset-bottom));
+}
+@media (min-width: 560px) { .modal-backdrop { align-items: center; } }
+.modal {
+  width: min(100%, 460px);
+  max-height: 88vh;
+  overflow-y: auto;
+  background: var(--card);
+  border-radius: 26px;
+  padding: 20px 18px 18px;
+  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.28);
+}
+.modal h3 { font-family: Jua, Pretendard, sans-serif; font-weight: 400; font-size: 23px; margin: 0 0 4px; }
+.modal .modal-sub { font-size: 14px; color: var(--ink-soft); margin: 0 0 8px; line-height: 1.5; }
+.field-label { display: block; font-weight: 800; font-size: 14.5px; margin: 12px 0 6px; color: var(--ink); }
+.text-input {
+  width: 100%;
+  min-height: 48px;
+  padding: 10px 12px;
+  border-radius: 14px;
+  border: 2px solid var(--line-strong);
+  background: var(--paper);
+  color: var(--ink);
+  font-size: 17px;
+  font-family: inherit;
+}
+.text-input:focus { outline: none; border-color: var(--primary); box-shadow: 0 0 0 3px rgba(35, 114, 74, 0.22); }
+.cat-pick { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.cat-pick-btn {
+  min-height: 46px;
+  border-radius: 14px;
+  border: 2px solid var(--line-strong);
+  background: var(--card);
+  font-weight: 800;
+  font-size: 14.5px;
+  color: var(--ink);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+.cat-pick-btn .dot { width: 12px; height: 12px; border-radius: 50%; background: var(--dot); flex: 0 0 12px; }
+.cat-pick-btn.sel { border-color: var(--dot); background: var(--sel-bg); box-shadow: inset 0 0 0 1.5px var(--dot); }
+.form-error { color: var(--danger); font-size: 14px; font-weight: 700; min-height: 20px; margin: 8px 0 0; }
+.modal-actions { display: flex; gap: 10px; margin-top: 12px; }
+.modal-actions .btn-ghost { flex: 1; }
+.modal-actions .btn-primary { flex: 1.4; }
+
+/* ---------------- toast / confetti ---------------- */
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: calc(18px + env(safe-area-inset-bottom));
+  transform: translateX(-50%);
+  z-index: 80;
+  max-width: min(92vw, 460px);
+  background: #3A2A1C;
+  color: #FFF7E8;
+  padding: 11px 16px;
+  border-radius: 999px;
+  font-size: 14.5px;
+  font-weight: 700;
+  text-align: center;
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.3);
+  animation: rise 0.2s ease;
+}
+@media (prefers-color-scheme: dark) {
+  .toast { background: #FFF3E0; color: #2A1E12; }
+}
+.fx-layer { position: fixed; inset: 0; z-index: 55; pointer-events: none; overflow: hidden; }
+.confetti { position: absolute; top: -40px; animation: fall 2.1s ease-in forwards; }
+.star-pop { position: fixed; font-size: 22px; animation: popUp 1.1s ease-out forwards; }
+
+@keyframes bump { 0% { transform: scale(1); } 40% { transform: scale(1.18); } 100% { transform: scale(1); } }
+@keyframes pop { 0% { transform: scale(0.94); } 60% { transform: scale(1.04); } 100% { transform: scale(1); } }
+@keyframes shake { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-5px); } 50% { transform: translateX(4px); } 75% { transform: translateX(-3px); } }
+@keyframes rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes fall { 0% { transform: translateY(0) rotate(0deg); opacity: 1; } 100% { transform: translateY(110vh) rotate(360deg); opacity: 0.85; } }
+@keyframes popUp { 0% { transform: translateY(0) scale(0.8); opacity: 1; } 100% { transform: translateY(-70px) scale(1.2); opacity: 0; } }
+@keyframes starBounce { 0% { transform: scale(0.3) rotate(-18deg); opacity: 0; } 70% { transform: scale(1.08) rotate(4deg); opacity: 1; } 100% { transform: scale(1) rotate(0deg); } }
+
+@media (max-width: 380px) {
+  .option { font-size: 18px; }
+  .option.face-opt { min-height: 132px; }
+  .basket-btn { min-height: 122px; }
+  .basket-btn svg.basket-svg { width: 56px; }
+  .snd-text { display: none; }
+  .play-title h2 { font-size: 17px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+}
+</style>
+</head>
+<body>
+<div class="app" id="app">
+  <header class="topbar">
+    <button type="button" class="tb-btn home-btn" id="homeBtn" aria-label="탐험 지도로 돌아가기">
+      <svg viewBox="0 0 24 24" class="ic" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span>지도</span>
+    </button>
+    <div class="brand">
+      <svg viewBox="0 0 36 36" class="mark" aria-hidden="true"><path d="M18 31C6 22 4 15 8 11c3-3 8-2 10 2 2-4 7-5 10-2 4 4 2 11-10 20z" fill="#FF8FA3" stroke="#C2445A" stroke-width="2" stroke-linejoin="round"/><circle cx="14" cy="17" r="1.6" fill="#5B2A2A"/><circle cx="22" cy="17" r="1.6" fill="#5B2A2A"/><path d="M14.5 21q3.5 3 7 0" stroke="#5B2A2A" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg>
+      <span class="brand-text">마음 어휘 5단계 탐험</span>
+    </div>
+    <div class="tb-right">
+      <div class="star-pill" id="starPill" role="status" aria-label="모은 별">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5 1-4.7 4.6 1.1 6.5L12 17.5 6.2 20.6l1.1-6.5L2.6 9.5l6.5-1L12 2.6z" fill="#F5B82E" stroke="#B97900" stroke-width="1.8" stroke-linejoin="round"/></svg>
+        <b id="starCount">0</b><span class="star-max">/5</span>
+      </div>
+      <button type="button" class="tb-btn sound-btn" id="soundBtn" aria-pressed="true" aria-label="소리 켜짐, 눌러서 끄기"></button>
+    </div>
+  </header>
+
+  <main id="screen" class="screen" aria-live="off"></main>
+  <div id="fxLayer" class="fx-layer" aria-hidden="true"></div>
+  <div id="toast" class="toast hidden" role="status"></div>
+  <div id="modalRoot"></div>
+</div>
+
+<script>
+/* ------------------------------------------------------------------
+ * 마음 어휘 5단계 탐험 — 학습용 웹게임
+ * - 오리지널 게임: 5단계 어휘 학습 원리(배경지식 → 형태 → 어휘 관계 → 의미 확장 → 범주 분류)만 활용
+ * - 외부 요청 0건: 그림은 전부 인라인 SVG, 효과음은 Web Audio API, 읽어 주기는 speechSynthesis(ko-KR)
+ * - 저장은 localStorage(기기 안)에 항목별 키로만:
+ *   소리(mindvocab_sound_v1), 단계별 별(mindvocab_stage_v1_1 .. _5),
+ *   랜덤 최고 기록(mindvocab_random_best_v1), 우리 마음 단어(단어당 키 하나: mindvocab_custom_v1_<id>)
+ * ------------------------------------------------------------------ */
+var STORE_SOUND = 'mindvocab_sound_v1';
+var STORE_STAGE_PREFIX = 'mindvocab_stage_v1_';
+var STORE_CUSTOM_PREFIX = 'mindvocab_custom_v1_';
+var STORE_RANDOM_BEST = 'mindvocab_random_best_v1';
+
+var $ = function (id) { return document.getElementById(id); };
+var qsa = function (sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); };
+function esc(s) {
+  return String(s == null ? '' : s)
+    .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+}
+function shuffle(arr) {
+  var a = arr.slice();
+  for (var i = a.length - 1; i > 0; i--) {
+    var j = Math.floor(Math.random() * (i + 1));
+    var t = a[i]; a[i] = a[j]; a[j] = t;
+  }
+  return a;
+}
+function scrollTopSafe() { try { window.scrollTo(0, 0); } catch (e) {} }
+
+/* ---------------- storage (device only) ---------------- */
+function storeGet(k) { try { return window.localStorage.getItem(k); } catch (e) { return null; } }
+function storeSet(k, v) { try { window.localStorage.setItem(k, v); return true; } catch (e) { return false; } }
+function storeRemove(k) { try { window.localStorage.removeItem(k); } catch (e) {} }
+function storeKeys() {
+  var out = [];
+  try {
+    for (var i = 0; i < window.localStorage.length; i++) {
+      var k = window.localStorage.key(i);
+      if (k) out.push(k);
+    }
+  } catch (e) {}
+  return out;
+}
+
+/* ---------------- content data ---------------- */
+var EMOTIONS = {
+  happy: { label: '기쁘다' },
+  sad: { label: '슬프다' },
+  angry: { label: '화나다' },
+  scared: { label: '무섭다' },
+  surprise: { label: '놀라다' },
+  shy: { label: '부끄럽다' }
+};
+
+var STAGES = [
+  { num: 1, accent: 'c1', icon: 'face', title: '표정으로 마음 맞히기', desc: '짧은 이야기를 읽고 알맞은 표정 얼굴을 골라요.' },
+  { num: 2, accent: 'c2', icon: 'blocks', title: '낱말 짜임 조립소', desc: '-스럽다·-롭다·마음+동사, 뜻에 맞는 낱말을 골라요.' },
+  { num: 3, accent: 'c3', icon: 'arrows', title: '비슷한 말 · 반대말 대결', desc: '비슷한 말과 반대말 짝을 8문제로 맞혀요.' },
+  { num: 4, accent: 'c4', icon: 'magnify', title: '관용 표현 진짜 뜻 탐정', desc: '관용 표현의 진짜 뜻을 찾아내요. 그대로의 뜻은 함정!' },
+  { num: 5, accent: 'c5', icon: 'basket', title: '감정 바구니 분류 게임', desc: '마음 낱말 카드를 네 바구니에 쏙쏙 담아요.' }
+];
+
+var CATS = [
+  { id: 'joy', label: '기쁨', cls: 'cat-joy' },
+  { id: 'sad', label: '슬픔', cls: 'cat-sad' },
+  { id: 'angry', label: '화', cls: 'cat-angry' },
+  { id: 'worry', label: '걱정·긴장', cls: 'cat-worry' }
+];
+function catById(id) {
+  for (var i = 0; i < CATS.length; i++) if (CATS[i].id === id) return CATS[i];
+  return CATS[0];
+}
+
+var CAT_TIPS = {
+  joy: '기쁨 바구니에는 마음이 들뜨고 좋아지는 낱말이 모여요.',
+  sad: '슬픔 바구니에는 마음이 가라앉고 시무룩해지는 낱말이 모여요.',
+  angry: '화 바구니에는 속이 부글부글 끓고 화가 나는 낱말이 모여요.',
+  worry: '걱정·긴장 바구니에는 마음이 조마조마하고 조여 오는 낱말이 모여요.'
+};
+
+var STAGE1 = [
+  { id: 'f1', situation: '내일 소풍 가는 날이라 아침부터 계속 웃음이 나요.', answer: 'happy', options: ['happy', 'sad', 'angry', 'scared'], ex: '소풍 가는 날이라 정말 기쁘다.', tip: '기쁠 때는 입꼬리가 올라가고 눈이 웃어요.' },
+  { id: 'f2', situation: '아끼던 장난감을 잃어버려서 눈물이 났어요.', answer: 'sad', options: ['sad', 'happy', 'surprise', 'shy'], ex: '아끼던 장난감을 잃어버려서 슬프다.', tip: '슬플 때는 눈물이 나고 입꼬리가 내려가요.' },
+  { id: 'f3', situation: '동생이 내 그림을 망가뜨려서 얼굴이 빨개졌어요.', answer: 'angry', options: ['angry', 'scared', 'happy', 'sad'], ex: '동생이 그림을 망가뜨려서 화가 났다.', tip: '화날 때는 눈썹이 모이고 얼굴이 뜨거워져요.' },
+  { id: 'f4', situation: '어두운 복도에서 큰 그림자가 스윽 움직였어요.', answer: 'scared', options: ['scared', 'surprise', 'angry', 'shy'], ex: '어두운 복도의 그림자를 보고 무서웠다.', tip: '무서울 때는 눈이 커지고 식은땀이 나요.' },
+  { id: 'f5', situation: '열어 둔 선물 상자에서 풍선이 빵 하고 튀어나왔어요.', answer: 'surprise', options: ['surprise', 'happy', 'angry', 'scared'], ex: '선물 상자에서 풍선이 튀어나와서 놀랐다.', tip: '놀랄 때는 눈이 동그랗게 커지고 입이 작게 벌어져요.' },
+  { id: 'f6', situation: '친구들이 모두 나를 보고 있어서 얼굴이 빨개졌어요.', answer: 'shy', options: ['shy', 'happy', 'surprise', 'angry'], ex: '친구들이 나를 보고 있어서 부끄럽다.', tip: '부끄러울 때는 볼이 빨개지고 눈을 내리깔아요.' }
+];
+
+var STAGE2 = [
+  { id: 'b1', hint: '스스로 뿌듯해서 다른 사람에게도 보여 주고 싶은 마음', answer: '자랑스럽다', options: ['자랑스럽다', '부끄럽다', '외롭다', '괴롭다'], ex: '상을 받아서 정말 자랑스럽다.', tip: '짜임: 자랑 + 스럽다 — ‘-스럽다’는 ‘그런 느낌이 있다’는 뜻을 더해요.' },
+  { id: 'b2', hint: '얼굴이 빨개지고 남들이 나를 볼까 봐 숨고 싶은 마음', answer: '부끄럽다', options: ['부끄럽다', '자랑스럽다', '마음먹다', '마음놓다'], ex: '앞에 나와 발표하려니 부끄럽다.', tip: '‘부끄럽다’는 얼굴이 화끈거리고 숨고 싶은 마음을 한 낱말에 담았어요.' },
+  { id: 'b3', hint: '함께 놀 친구가 없어서 마음이 쓸쓸한 느낌', answer: '외롭다', options: ['외롭다', '괴롭다', '마음놓다', '자랑스럽다'], ex: '혼자 놀이터에 있으니 외롭다.', tip: '짜임: 외 + 롭다 — ‘-롭다’는 ‘그런 성질이 있다’는 뜻을 더해요.' },
+  { id: 'b4', hint: '마음이나 몸이 계속 아프고 힘든 느낌', answer: '괴롭다', options: ['괴롭다', '외롭다', '부끄럽다', '마음먹다'], ex: '배가 아파서 하루 종일 괴롭다.', tip: '짜임: 괴 + 롭다 — ‘괴롭다’도 ‘-롭다’로 끝나는 마음 낱말이에요.' },
+  { id: 'b5', hint: '무엇을 하기로 마음을 정하는 것', answer: '마음먹다', options: ['마음먹다', '마음놓다', '자랑스럽다', '외롭다'], ex: '오늘은 일찍 자겠다고 마음먹다.', tip: '짜임: 마음 + 먹다 — ‘마음’ 뒤에 동사를 붙여 ‘마음먹다’가 되었어요.' },
+  { id: 'b6', hint: '걱정이나 조바심을 내려놓고 편안하게 하는 것', answer: '마음놓다', options: ['마음놓다', '마음먹다', '괴롭다', '부끄럽다'], ex: '엄마가 왔다고 해서 마음놓다.', tip: '짜임: 마음 + 놓다 — ‘마음’ 뒤에 동사를 붙여 ‘마음놓다’가 되었어요.' }
+];
+
+var STAGE3 = [
+  { id: 'r1', type: 'opp', left: '기쁘다', answer: '슬프다', options: ['슬프다', '신나다', '반갑다', '즐겁다'], ex: '아끼던 인형을 잃어버려서 슬프다.', tip: '‘기쁘다’와 반대되는 마음은 ‘슬프다’예요.' },
+  { id: 'r2', type: 'sim', left: '즐겁다', answer: '신나다', options: ['신나다', '지루하다', '슬프다', '무섭다'], ex: '친구와 놀이터에서 뛰어놀아서 신나다.', tip: '‘즐겁다’와 비슷한 느낌을 가진 낱말은 ‘신나다’예요.' },
+  { id: 'r3', type: 'opp', left: '편안하다', answer: '불안하다', options: ['불안하다', '편하다', '조용하다', '느긋하다'], ex: '내일 발표가 있어서 마음이 불안하다.', tip: '‘편안하다’와 반대되는 마음은 ‘불안하다’예요.' },
+  { id: 'r4', type: 'sim', left: '서운하다', answer: '아쉽다', options: ['아쉽다', '고맙다', '기쁘다', '억울하다'], ex: '소풍이 취소되어서 아쉽다.', tip: '‘서운하다’와 비슷하게 ‘아쉽다’는 조금 모자라 아쉬운 마음을 나타내요.' },
+  { id: 'r5', type: 'sim', left: '뿌듯하다', answer: '자랑스럽다', options: ['자랑스럽다', '부끄럽다', '외롭다', '괴롭다'], ex: '숙제를 스스로 끝내서 자랑스럽다.', tip: '‘뿌듯하다’와 비슷한 마음은 ‘자랑스럽다’예요.' },
+  { id: 'r6', type: 'opp', left: '용감하다', answer: '겁이 많다', options: ['겁이 많다', '씩씩하다', '대담하다', '자신 있다'], ex: '작은 벌레를 보고도 겁이 많은 친구가 있다.', tip: '‘용감하다’와 반대되는 모습은 ‘겁이 많다’예요.' },
+  { id: 'r7', type: 'opp', left: '걱정되다', answer: '안심되다', options: ['안심되다', '기대되다', '궁금하다', '신나다'], ex: '엄마가 무사히 도착했다고 해서 안심되다.', tip: '‘걱정되다’와 반대되는 마음은 ‘안심되다’예요.' },
+  { id: 'r8', type: 'sim', left: '조마조마하다', answer: '초조하다', options: ['초조하다', '편안하다', '뿌듯하다', '반갑다'], ex: '발표 순서를 기다리며 초조하다.', tip: '‘조마조마하다’와 비슷하게 ‘초조하다’는 답답하고 마음이 조여 오는 느낌이에요.' }
+];
+
+var STAGE4 = [
+  { id: 'i1', idiom: '가슴이 뛰다', art: 'heart', answer: '설레고 기대되어 마음이 두근두근하다', options: ['설레고 기대되어 마음이 두근두근하다', '운동을 해서 심장이 빨리 뛴다', '무서워서 가슴을 두 손으로 가린다', '화가 나서 가슴이 뜨거워진다'], ex: '내일 소풍 생각에 가슴이 뛴다.', tip: '‘가슴이 뛰다’는 심장이 실제로 뛴다는 뜻이 아니라, 기대되고 설렌다는 뜻이에요.' },
+  { id: 'i2', idiom: '입이 귀에 걸리다', art: 'mouth', answer: '너무 기뻐서 입이 활짝 웃어 올라간다', options: ['너무 기뻐서 입이 활짝 웃어 올라간다', '입이 귀 옆까지 찢어져서 아프다', '귀가 커져서 입이 작아 보인다', '놀라서 입을 다물지 못한다'], ex: '칭찬을 들어서 입이 귀에 걸렸다.', tip: '‘입이 귀에 걸리다’는 입꼬리가 귀까지 올라갈 만큼 아주 기쁘다는 뜻이에요.' },
+  { id: 'i3', idiom: '콧대가 높다', art: 'nose', answer: '잘난 척하며 자기가 제일 대단하다고 생각한다', options: ['잘난 척하며 자기가 제일 대단하다고 생각한다', '코의 높이가 다른 사람보다 크다', '코가 막혀서 숨쉬기가 힘들다', '기분이 좋아서 코끝이 간질간질하다'], ex: '콧대가 높으면 친구 마음을 다치게 해요.', tip: '‘콧대가 높다’는 코가 높다는 뜻이 아니라, 스스로를 너무 대단하게 여긴다는 뜻이에요.' },
+  { id: 'i4', idiom: '마음이 무겁다', art: 'weight', answer: '걱정이나 슬픈 일이 있어 기분이 가라앉아 있다', options: ['걱정이나 슬픈 일이 있어 기분이 가라앉아 있다', '마음이 돌처럼 무거워서 들 수가 없다', '배가 불러서 몸이 무겁고 졸리다', '화가 나서 주먹이 무거워진다'], ex: '시험을 망쳐서 마음이 무겁다.', tip: '‘마음이 무겁다’는 기분이 가라앉고 답답하다는 뜻이에요.' },
+  { id: 'i5', idiom: '발이 넓다', art: 'feet', answer: '아는 사람이 많고 여러 곳에 친구가 많다', options: ['아는 사람이 많고 여러 곳에 친구가 많다', '신발을 사면 발이 아주 넓게 나온다', '걸음이 빨라서 어디든 멀리 간다', '운동을 많이 해서 발이 커졌다'], ex: '민수는 발이 넓어서 어느 동네에 가도 아는 친구가 있다.', tip: '‘발이 넓다’는 발이 크다는 뜻이 아니라, 아는 사람이 많다는 뜻이에요.' },
+  { id: 'i6', idiom: '손에 땀을 쥐다', art: 'hand', answer: '너무 긴장되거나 흥미진진해서 마음을 졸이다', options: ['너무 긴장되거나 흥미진진해서 마음을 졸이다', '땀이 난 손을 꽉 쥐고 있다', '손이 미끄러워서 물건을 자꾸 놓친다', '더워서 손에서 땀이 줄줄 난다'], ex: '축구 경기가 끝날 때까지 손에 땀을 쥐었다.', tip: '‘손에 땀을 쥐다’는 긴장되거나 아슬아슬해서 마음을 졸인다는 뜻이에요.' }
+];
+
+var STAGE5 = [
+  { word: '신나다', cat: 'joy', ex: '내일 소풍 가서 정말 신나다.' },
+  { word: '뿌듯하다', cat: 'joy', ex: '숙제를 다 해서 뿌듯하다.' },
+  { word: '반갑다', cat: 'joy', ex: '오랜만에 친구를 만나 반갑다.' },
+  { word: '서운하다', cat: 'sad', ex: '친구가 약속을 잊어서 서운하다.' },
+  { word: '우울하다', cat: 'sad', ex: '비 오는 날에는 마음이 우울하다.' },
+  { word: '아쉽다', cat: 'sad', ex: '놀이공원이 문을 닫아서 아쉽다.' },
+  { word: '짜증나다', cat: 'angry', ex: '버스가 늦게 와서 짜증나다.' },
+  { word: '억울하다', cat: 'angry', ex: '내가 안 했는데 혼나서 억울하다.' },
+  { word: '화가 치밀다', cat: 'angry', ex: '동생이 거짓말을 해서 화가 치밀다.' },
+  { word: '불안하다', cat: 'worry', ex: '내일 시험이 있어서 불안하다.' },
+  { word: '조마조마하다', cat: 'worry', ex: '경기 결과가 나올 때까지 조마조마하다.' },
+  { word: '초조하다', cat: 'worry', ex: '발표 차례가 가까워져서 초조하다.' }
+];
+
+/* ---------------- state ---------------- */
+var state = {
+  screen: 'home',
+  sound: true,
+  custom: [],
+  confirmDelId: null,
+  teacherOpen: false,
+  modalOpen: false,
+  addCat: 'joy',
+  run: null
+};
+
+var screenEl;
+var timers = [];
+function later(fn, ms) { var id = setTimeout(fn, ms); timers.push(id); return id; }
+
+function isStageCleared(n) { return storeGet(STORE_STAGE_PREFIX + n) === '1'; }
+function clearedCount() {
+  var n = 0;
+  for (var i = 1; i <= 5; i++) if (isStageCleared(i)) n++;
+  return n;
+}
+function stage5Pool() {
+  var base = STAGE5.map(function (w) { return { word: w.word, cat: w.cat, ex: w.ex, custom: false }; });
+  var ours = state.custom.map(function (c) {
+    return { word: c.word, cat: c.cat, ex: c.ex || (c.word + ' — 우리가 정한 마음 낱말이에요.'), custom: true };
+  });
+  return base.concat(ours);
+}
+
+function loadState() {
+  state.sound = storeGet(STORE_SOUND) !== 'off';
+  state.custom = [];
+  storeKeys().forEach(function (k) {
+    if (k.indexOf(STORE_CUSTOM_PREFIX) !== 0) return;
+    try {
+      var obj = JSON.parse(storeGet(k));
+      if (obj && obj.word) {
+        var id = k.slice(STORE_CUSTOM_PREFIX.length);
+        var cat = 'joy';
+        for (var i = 0; i < CATS.length; i++) if (CATS[i].id === obj.cat) cat = obj.cat;
+        state.custom.push({ id: id, word: String(obj.word), cat: cat, ex: String(obj.ex || ''), created: obj.created || 0 });
+      }
+    } catch (e) {}
+  });
+  state.custom.sort(function (a, b) { return (a.created || 0) - (b.created || 0); });
+}
+
+/* ---------------- sound & speech ---------------- */
+var AC = null;
+function unlockAudio() {
+  try {
+    if (!state.sound) return;
+    var Ctor = window.AudioContext || window.webkitAudioContext;
+    if (!Ctor) return;
+    if (!AC) AC = new Ctor();
+    if (AC.state === 'suspended' && AC.resume) { try { AC.resume(); } catch (e) {} }
+  } catch (e) { AC = null; }
+}
+function tone(freq, start, dur, type, vol) {
+  if (!state.sound) return;
+  try {
+    if (!AC) unlockAudio();
+    if (!AC || !AC.createOscillator || !AC.createGain) return;
+    var t0 = AC.currentTime + (start || 0);
+    var osc = AC.createOscillator();
+    var g = AC.createGain();
+    osc.type = type || 'sine';
+    osc.frequency.setValueAtTime(freq, t0);
+    g.gain.setValueAtTime(0.0001, t0);
+    g.gain.exponentialRampToValueAtTime(Math.max(0.02, vol || 0.14), t0 + 0.02);
+    g.gain.exponentialRampToValueAtTime(0.0001, t0 + (dur || 0.18));
+    osc.connect(g); g.connect(AC.destination);
+    osc.start(t0); osc.stop(t0 + (dur || 0.18) + 0.03);
+  } catch (e) {}
+}
+var SFX = {
+  tap: function () { tone(540, 0, 0.05, 'triangle', 0.08); },
+  correct: function () { tone(523.25, 0, 0.12, 'sine', 0.15); tone(659.25, 0.1, 0.12, 'sine', 0.15); tone(783.99, 0.2, 0.22, 'sine', 0.16); },
+  match: function () { tone(523.25, 0, 0.1, 'triangle', 0.13); tone(659.25, 0.08, 0.1, 'triangle', 0.13); tone(783.99, 0.16, 0.1, 'triangle', 0.13); tone(1046.5, 0.24, 0.22, 'triangle', 0.14); },
+  wrong: function () { tone(300, 0, 0.14, 'sine', 0.11); tone(235, 0.13, 0.2, 'sine', 0.10); },
+  win: function () {
+    var notes = [523.25, 659.25, 783.99, 1046.5, 783.99, 1046.5, 1318.5];
+    for (var i = 0; i < notes.length; i++) tone(notes[i], i * 0.12, i === notes.length - 1 ? 0.4 : 0.13, 'triangle', 0.13);
+  }
+};
+
+function ttsSupported() {
+  return typeof window !== 'undefined' && !!window.speechSynthesis && typeof SpeechSynthesisUtterance !== 'undefined';
+}
+function speakText(text) {
+  var s = String(text || '').trim();
+  if (!s) return false;
+  if (!state.sound) { showToast('소리를 켜면 읽어 줄 수 있어요.'); return false; }
+  if (!ttsSupported()) { showToast('이 기기에서는 읽어 주기를 쓸 수 없어요.'); return false; }
+  try {
+    var voices = window.speechSynthesis.getVoices ? window.speechSynthesis.getVoices() : [];
+    var koVoice = null;
+    for (var i = 0; i < voices.length; i++) {
+      var v = voices[i];
+      if (v && v.lang && String(v.lang).toLowerCase().indexOf('ko') === 0) { koVoice = v; break; }
+    }
+    if (voices.length && !koVoice) { showToast('이 기기에는 한국어 읽어 주기 목소리가 없어요.'); return false; }
+    window.speechSynthesis.cancel();
+    var u = new SpeechSynthesisUtterance(s);
+    u.lang = 'ko-KR';
+    u.rate = 0.88;
+    u.pitch = 1.06;
+    u.volume = 1;
+    if (koVoice) u.voice = koVoice;
+    window.speechSynthesis.speak(u);
+    return true;
+  } catch (e) { return false; }
+}
+function stopSpeech() {
+  try { if (typeof window !== 'undefined' && window.speechSynthesis && window.speechSynthesis.cancel) window.speechSynthesis.cancel(); } catch (e) {}
+}
+
+/* ---------------- SVG art ---------------- */
+var FACES = {
+  happy: {
+    inner: '<path d="M37 60 Q45 51 53 60" fill="none" stroke="#4A2C18" stroke-width="4.2" stroke-linecap="round"/>' +
+      '<path d="M67 60 Q75 51 83 60" fill="none" stroke="#4A2C18" stroke-width="4.2" stroke-linecap="round"/>' +
+      '<circle cx="34" cy="76" r="6.5" fill="#FF9E9E" opacity=".6"/><circle cx="86" cy="76" r="6.5" fill="#FF9E9E" opacity=".6"/>' +
+      '<path d="M42 77 Q60 100 78 77 Q60 86 42 77 Z" fill="#C94A3E" stroke="#7A3B2A" stroke-width="3" stroke-linejoin="round"/>'
+  },
+  sad: {
+    inner: '<path d="M36 51 Q44 45 52 49" fill="none" stroke="#4A2C18" stroke-width="3.6" stroke-linecap="round"/>' +
+      '<path d="M84 51 Q76 45 68 49" fill="none" stroke="#4A2C18" stroke-width="3.6" stroke-linecap="round"/>' +
+      '<ellipse cx="46" cy="63" rx="4" ry="5" fill="#3D2414"/><ellipse cx="74" cy="63" rx="4" ry="5" fill="#3D2414"/>' +
+      '<path d="M47 69 C40 79 41 85 47 85 C53 85 54 79 47 69 Z" fill="#6FB8EC"/>' +
+      '<path d="M46 93 Q60 81 74 93" fill="none" stroke="#7A3B2A" stroke-width="4.2" stroke-linecap="round"/>'
+  },
+  angry: {
+    inner: '<path d="M35 44 L53 53" fill="none" stroke="#4A2C18" stroke-width="5" stroke-linecap="round"/>' +
+      '<path d="M85 44 L67 53" fill="none" stroke="#4A2C18" stroke-width="5" stroke-linecap="round"/>' +
+      '<circle cx="46" cy="63" r="4.5" fill="#3D2414"/><circle cx="74" cy="63" r="4.5" fill="#3D2414"/>' +
+      '<path d="M44 90 Q60 78 76 90" fill="none" stroke="#7A3B2A" stroke-width="4.4" stroke-linecap="round"/>' +
+      '<circle cx="32" cy="74" r="6" fill="#FF8A80" opacity=".55"/><circle cx="88" cy="74" r="6" fill="#FF8A80" opacity=".55"/>' +
+      '<circle cx="101" cy="30" r="5.5" fill="#F26B5B" opacity=".85"/><circle cx="107" cy="40" r="4" fill="#F26B5B" opacity=".7"/>'
+  },
+  scared: {
+    inner: '<path d="M37 43 Q45 36 53 42" fill="none" stroke="#4A2C18" stroke-width="3.6" stroke-linecap="round"/>' +
+      '<path d="M83 43 Q75 36 67 42" fill="none" stroke="#4A2C18" stroke-width="3.6" stroke-linecap="round"/>' +
+      '<circle cx="45" cy="60" r="8.5" fill="#FFFFFF" stroke="#6B4423" stroke-width="2.4"/><circle cx="75" cy="60" r="8.5" fill="#FFFFFF" stroke="#6B4423" stroke-width="2.4"/>' +
+      '<circle cx="45" cy="61" r="3.2" fill="#2B1A0E"/><circle cx="75" cy="61" r="3.2" fill="#2B1A0E"/>' +
+      '<path d="M44 87 Q50 81 56 87 Q62 93 68 87 Q74 81 78 87" fill="none" stroke="#7A3B2A" stroke-width="4" stroke-linecap="round"/>' +
+      '<path d="M95 42 C89 51 90 57 95 57 C100 57 101 51 95 42 Z" fill="#6FB8EC"/>'
+  },
+  surprise: {
+    inner: '<path d="M37 40 Q45 33 53 40" fill="none" stroke="#4A2C18" stroke-width="3.6" stroke-linecap="round"/>' +
+      '<path d="M83 40 Q75 33 67 40" fill="none" stroke="#4A2C18" stroke-width="3.6" stroke-linecap="round"/>' +
+      '<circle cx="45" cy="59" r="8.5" fill="#FFFFFF" stroke="#6B4423" stroke-width="2.4"/><circle cx="75" cy="59" r="8.5" fill="#FFFFFF" stroke="#6B4423" stroke-width="2.4"/>' +
+      '<circle cx="45" cy="59" r="4" fill="#2B1A0E"/><circle cx="75" cy="59" r="4" fill="#2B1A0E"/>' +
+      '<ellipse cx="60" cy="86" rx="7.5" ry="9.5" fill="#8E3B2E" stroke="#5A2A18" stroke-width="2.5"/>' +
+      '<circle cx="33" cy="76" r="4.5" fill="#FF9E9E" opacity=".55"/><circle cx="87" cy="76" r="4.5" fill="#FF9E9E" opacity=".55"/>' +
+      '<path d="M99 27 L105 19 M105 35 L113 31 M102 43 L110 45" fill="none" stroke="#E8A21A" stroke-width="3.6" stroke-linecap="round"/>'
+  },
+  shy: {
+    inner: '<path d="M39 48 Q45 44 51 48" fill="none" stroke="#4A2C18" stroke-width="3.4" stroke-linecap="round"/>' +
+      '<path d="M69 48 Q75 44 81 48" fill="none" stroke="#4A2C18" stroke-width="3.4" stroke-linecap="round"/>' +
+      '<path d="M37 62 Q45 68 53 62" fill="none" stroke="#4A2C18" stroke-width="4" stroke-linecap="round"/>' +
+      '<path d="M67 62 Q75 68 83 62" fill="none" stroke="#4A2C18" stroke-width="4" stroke-linecap="round"/>' +
+      '<ellipse cx="33" cy="76" rx="10" ry="6.5" fill="#FF8F8F" opacity=".7"/><ellipse cx="87" cy="76" rx="10" ry="6.5" fill="#FF8F8F" opacity=".7"/>' +
+      '<path d="M52 87 Q56 91 60 87 Q64 91 68 87" fill="none" stroke="#7A3B2A" stroke-width="3.8" stroke-linecap="round"/>' +
+      '<ellipse cx="27" cy="90" rx="9" ry="7" fill="#FFD9A8" stroke="#8A5A34" stroke-width="2.4"/><ellipse cx="93" cy="90" rx="9" ry="7" fill="#FFD9A8" stroke="#8A5A34" stroke-width="2.4"/>'
+  }
+};
+function faceSvg(id) {
+  var f = FACES[id] || FACES.happy;
+  var label = (EMOTIONS[id] || EMOTIONS.happy).label;
+  return '<svg viewBox="0 0 120 120" role="img" aria-label="' + label + ' 표정">' +
+    '<circle cx="60" cy="60" r="55" fill="#FFF4E0"/>' +
+    '<circle cx="60" cy="63" r="42" fill="#FFD9A8" stroke="#8A5A34" stroke-width="3"/>' +
+    '<path d="M20 55 Q22 24 56 20 Q92 20 100 54 Q90 40 78 42 Q70 30 58 42 Q42 36 20 55 Z" fill="#5B3A24"/>' +
+    f.inner + '</svg>';
+}
+
+function starSvg(filled) {
+  return '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5 1-4.7 4.6 1.1 6.5L12 17.5 6.2 20.6l1.1-6.5L2.6 9.5l6.5-1L12 2.6z" fill="' + (filled ? '#F5B82E' : 'none') + '" stroke="' + (filled ? '#B97900' : '#B9A488') + '" stroke-width="1.8" stroke-linejoin="round"/></svg>';
+}
+function speakerSvg(on) {
+  return on
+    ? '<svg viewBox="0 0 24 24" class="ic" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path d="M16 8.5q2.5 3.5 0 7M18.5 6q4.5 6 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>'
+    : '<svg viewBox="0 0 24 24" class="ic" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path d="M16 9l5 6M21 9l-5 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>';
+}
+function checkSvg() { return '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>'; }
+function xSvg() { return '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7L7 17" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/></svg>'; }
+function checkBadgeSvg() { return '<svg viewBox="0 0 24 24" class="fb-check" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="currentColor"/><path d="M6.5 12.5l3.6 3.6L17.5 8" fill="none" stroke="#FFFFFF" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg>'; }
+function warnSvg() { return '<svg viewBox="0 0 24 24" class="ic" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M12 7v6M12 16.5v.5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>'; }
+function plusSvg() { return '<svg viewBox="0 0 24 24" class="ic" aria-hidden="true"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/></svg>'; }
+function trashSvg() { return '<svg viewBox="0 0 24 24" class="ic" aria-hidden="true"><path d="M5 7h14M10 7V5h4v2M8 7l1 12h6l1-12M10 11v5M14 11v5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>'; }
+function chevronSvg() { return '<svg viewBox="0 0 24 24" class="chev" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>'; }
+function tipIconSvg() { return '<svg viewBox="0 0 24 24" class="ic" aria-hidden="true"><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10 19h4M10.5 21h3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>'; }
+
+function stageIconSvg(kind) {
+  if (kind === 'face') {
+    return '<svg viewBox="0 0 48 48" class="ic" aria-hidden="true"><circle cx="24" cy="24" r="20" fill="#FFE7C2" stroke="currentColor" stroke-width="2.5"/><path d="M14 22q3-4 6 0M28 22q3-4 6 0" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><path d="M15 29q9 9 18 0" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/><circle cx="13" cy="28" r="2.6" fill="#FF9E9E" opacity=".8"/><circle cx="35" cy="28" r="2.6" fill="#FF9E9E" opacity=".8"/></svg>';
+  }
+  if (kind === 'blocks') {
+    return '<svg viewBox="0 0 48 48" class="ic" aria-hidden="true"><rect x="6" y="26" width="17" height="15" rx="4" fill="#FFFDF8" stroke="currentColor" stroke-width="2.5"/><rect x="25" y="26" width="17" height="15" rx="4" fill="currentColor" opacity=".22" stroke="currentColor" stroke-width="2.5"/><rect x="15" y="6" width="18" height="15" rx="4" fill="currentColor" opacity=".3" stroke="currentColor" stroke-width="2.5"/><path d="M24 10v7M20.5 13.5h7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>';
+  }
+  if (kind === 'arrows') {
+    return '<svg viewBox="0 0 48 48" class="ic" aria-hidden="true"><path d="M8 18h26M30 12l7 6-7 6" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M40 32H14M18 26l-7 6 7 6" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  }
+  if (kind === 'magnify') {
+    return '<svg viewBox="0 0 48 48" class="ic" aria-hidden="true"><circle cx="21" cy="21" r="13" fill="#FFFDF8" stroke="currentColor" stroke-width="3"/><path d="M31 31l11 11" fill="none" stroke="currentColor" stroke-width="4.2" stroke-linecap="round"/><path d="M21 27c-5-3-6-6-4-8 1.5-1.5 3.5-1 4 .5.5-1.5 2.5-2 4-.5 2 2 1 5-4 8z" fill="#FF8FA3"/></svg>';
+  }
+  if (kind === 'basket') {
+    return '<svg viewBox="0 0 48 48" class="ic" aria-hidden="true"><path d="M8 20h32l-3.5 16a4 4 0 0 1-4 3H15.5a4 4 0 0 1-4-3L8 20z" fill="currentColor" opacity=".22" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"/><path d="M16 20a8 8 0 0 1 16 0" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><path d="M24 28c-3.6-2.2-4.2-4.4-2.8-5.7 1-1 2.4-.7 2.8.4.4-1.1 1.8-1.4 2.8-.4 1.4 1.3.8 3.5-2.8 5.7z" fill="#FF8FA3"/></svg>';
+  }
+  return '<svg viewBox="0 0 48 48" class="ic" aria-hidden="true"><rect x="7" y="7" width="34" height="34" rx="8" fill="#FFFDF8" stroke="currentColor" stroke-width="2.8"/><circle cx="17" cy="17" r="2.7" fill="currentColor"/><circle cx="31" cy="17" r="2.7" fill="currentColor"/><circle cx="24" cy="24" r="2.7" fill="currentColor"/><circle cx="17" cy="31" r="2.7" fill="currentColor"/><circle cx="31" cy="31" r="2.7" fill="currentColor"/></svg>';
+}
+
+function basketSvg(catId) {
+  var sym = '';
+  if (catId === 'joy') {
+    sym = '<path d="M32 38q2.5-3 5 0M39 38q2.5-3 5 0" fill="none" stroke="var(--b-ink)" stroke-width="1.8" stroke-linecap="round"/><path d="M31.5 42.5Q36 47.5 40.5 42.5" fill="none" stroke="var(--b-ink)" stroke-width="2" stroke-linecap="round"/>';
+  } else if (catId === 'sad') {
+    sym = '<circle cx="33" cy="39" r="1.8" fill="var(--b-ink)"/><circle cx="40" cy="39" r="1.8" fill="var(--b-ink)"/><path d="M32 45Q36 41 40 45" fill="none" stroke="var(--b-ink)" stroke-width="2" stroke-linecap="round"/><path d="M33.5 42c-2 2.5-1.6 4 .4 4s2.4-1.5.4-4z" fill="#6FB8EC"/>';
+  } else if (catId === 'angry') {
+    sym = '<path d="M31 36l4 2M42 36l-4 2" fill="none" stroke="var(--b-ink)" stroke-width="1.8" stroke-linecap="round"/><circle cx="33" cy="40" r="1.7" fill="var(--b-ink)"/><circle cx="40" cy="40" r="1.7" fill="var(--b-ink)"/><path d="M32 45.5Q36 42 40 45.5" fill="none" stroke="var(--b-ink)" stroke-width="2" stroke-linecap="round"/>';
+  } else {
+    sym = '<circle cx="33" cy="39" r="1.8" fill="var(--b-ink)"/><circle cx="40" cy="39" r="1.8" fill="var(--b-ink)"/><path d="M32 43.5q2 2 4 0t4 0" fill="none" stroke="var(--b-ink)" stroke-width="1.8" stroke-linecap="round"/>';
+  }
+  return '<svg viewBox="0 0 72 64" class="basket-svg" aria-hidden="true">' +
+    '<path d="M9 26H63L58 51a7 7 0 0 1-7 6H21a7 7 0 0 1-7-6L9 26z" fill="var(--b-fill)" stroke="var(--b-ink)" stroke-width="3" stroke-linejoin="round"/>' +
+    '<path d="M19 26a17 17 0 0 1 34 0" fill="none" stroke="var(--b-ink)" stroke-width="3" stroke-linecap="round"/>' +
+    '<path d="M15 34H57" fill="none" stroke="var(--b-ink)" stroke-width="2" opacity=".22"/>' +
+    '<circle cx="36" cy="42" r="10" fill="#FFF7E8" stroke="var(--b-ink)" stroke-width="2"/>' +
+    sym + '</svg>';
+}
+
+var IDIOM_ART = {
+  heart: '<svg class="idiom-art" viewBox="0 0 200 100" aria-hidden="true"><path d="M100 82C58 58 48 36 64 26c14-9 30 0 36 10 6-10 22-19 36-10 16 10 6 32-36 56z" fill="#FF8FA3" stroke="#C2445A" stroke-width="3" stroke-linejoin="round"/><path d="M50 54h32l8-16 10 32 8-22 8 6h34" fill="none" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+  mouth: '<svg class="idiom-art" viewBox="0 0 200 100" aria-hidden="true"><circle cx="38" cy="52" r="13" fill="#FFD9A8" stroke="#8A5A34" stroke-width="3"/><circle cx="162" cy="52" r="13" fill="#FFD9A8" stroke="#8A5A34" stroke-width="3"/><path d="M52 46Q100 96 148 46Q100 60 52 46z" fill="#D9534F" stroke="#7A3B2A" stroke-width="3" stroke-linejoin="round"/><path d="M46 44Q100 102 154 44" fill="none" stroke="#7A3B2A" stroke-width="5" stroke-linecap="round"/><circle cx="64" cy="64" r="6.5" fill="#FF9E9E" opacity=".55"/><circle cx="136" cy="64" r="6.5" fill="#FF9E9E" opacity=".55"/></svg>',
+  nose: '<svg class="idiom-art" viewBox="0 0 200 100" aria-hidden="true"><circle cx="86" cy="52" r="34" fill="#FFD9A8" stroke="#8A5A34" stroke-width="3"/><path d="M54 42Q66 14 96 16Q118 18 121 40Q108 28 94 30Q76 28 54 42z" fill="#5B3A24"/><circle cx="76" cy="46" r="3.6" fill="#3D2414"/><circle cx="99" cy="46" r="3.6" fill="#3D2414"/><path d="M86 50Q91 42 96 50Q95 59 86 58" fill="#FFC79A" stroke="#8A5A34" stroke-width="2.5" stroke-linejoin="round"/><path d="M79 68Q88 72 96 66" fill="none" stroke="#7A3B2A" stroke-width="3" stroke-linecap="round"/><path d="M152 68V22M152 22l-10 12M152 22l10 12" fill="none" stroke="#EF7362" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="36" cy="38" r="4" fill="#D9BE92"/><circle cx="46" cy="60" r="3" fill="#D9BE92"/></svg>',
+  weight: '<svg class="idiom-art" viewBox="0 0 200 100" aria-hidden="true"><path d="M100 68C70 50 62 32 74 24c10-7 22 0 26 8 4-8 16-15 26-8 12 8 4 26-26 44z" fill="#9AA7C7" stroke="#55617F" stroke-width="3" stroke-linejoin="round"/><rect x="84" y="72" width="32" height="15" rx="4" fill="#55617F"/><path d="M56 28v40M56 68l-7-9M56 68l7-9" fill="none" stroke="#EF7362" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M144 28v40M144 68l-7-9M144 68l7-9" fill="none" stroke="#EF7362" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+  feet: '<svg class="idiom-art" viewBox="0 0 200 100" aria-hidden="true"><g transform="rotate(-10 54 54)"><ellipse cx="54" cy="54" rx="12" ry="19" fill="#FFD9A8" stroke="#8A5A34" stroke-width="3"/><circle cx="42" cy="34" r="4" fill="#FFD9A8" stroke="#8A5A34" stroke-width="2.4"/><circle cx="50" cy="30" r="4" fill="#FFD9A8" stroke="#8A5A34" stroke-width="2.4"/><circle cx="58" cy="30" r="4" fill="#FFD9A8" stroke="#8A5A34" stroke-width="2.4"/><circle cx="66" cy="34" r="4" fill="#FFD9A8" stroke="#8A5A34" stroke-width="2.4"/></g><g transform="rotate(10 146 54)"><ellipse cx="146" cy="54" rx="12" ry="19" fill="#FFD9A8" stroke="#8A5A34" stroke-width="3"/><circle cx="134" cy="34" r="4" fill="#FFD9A8" stroke="#8A5A34" stroke-width="2.4"/><circle cx="142" cy="30" r="4" fill="#FFD9A8" stroke="#8A5A34" stroke-width="2.4"/><circle cx="150" cy="30" r="4" fill="#FFD9A8" stroke="#8A5A34" stroke-width="2.4"/><circle cx="158" cy="34" r="4" fill="#FFD9A8" stroke="#8A5A34" stroke-width="2.4"/></g><path d="M80 52h40M90 42l-10 10 10 10M110 42l10 10-10 10" fill="none" stroke="#EF7362" stroke-width="4.6" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+  hand: '<svg class="idiom-art" viewBox="0 0 200 100" aria-hidden="true"><rect x="82" y="34" width="40" height="46" rx="15" fill="#FFD9A8" stroke="#8A5A34" stroke-width="3"/><path d="M90 50h24M90 60h24M90 70h24" fill="none" stroke="#C99B6E" stroke-width="2.6" stroke-linecap="round"/><ellipse cx="76" cy="60" rx="9" ry="12" fill="#FFD9A8" stroke="#8A5A34" stroke-width="3"/><path d="M55 28c-5 8-4 13 1 13s6-5-1-13z" fill="#6FB8EC"/><path d="M146 34c-5 8-4 13 1 13s6-5-1-13z" fill="#6FB8EC"/><path d="M62 70c-4 6-3 10 1 10s5-4-1-10z" fill="#6FB8EC"/><path d="M138 62c-4 6-3 10 1 10s5-4-1-10z" fill="#6FB8EC"/></svg>'
+};
+function idiomArtSvg(art) { return IDIOM_ART[art] || IDIOM_ART.heart; }
+
+function heroMapSvg() {
+  var stops = [
+    { x: 52, y: 108, c: '#F2B233', n: '1' },
+    { x: 148, y: 82, c: '#4FB894', n: '2' },
+    { x: 246, y: 114, c: '#4FA3DC', n: '3' },
+    { x: 342, y: 80, c: '#EF7362', n: '4' },
+    { x: 438, y: 100, c: '#9480DE', n: '5' }
+  ];
+  var s = '<svg class="hero-map" viewBox="0 0 520 160" role="img" aria-label="다섯 단계 탐험 지도">' +
+    '<circle cx="76" cy="26" r="12" fill="#FFD35C" opacity=".9"/>' +
+    '<path d="M76 6v6M76 40v6M56 26h6M90 26h6M62 12l4 4M90 40l4 4M90 12l-4 4M62 40l4-4" fill="none" stroke="#F2B233" stroke-width="3" stroke-linecap="round"/>' +
+    '<path d="M300 42c-9-6-12-11-9-15 2-2.6 6-2 9 1 3-3 7-3.6 9-1 3 4 0 9-9 15z" fill="#FF8FA3" opacity=".85"/>' +
+    '<circle cx="196" cy="26" r="4" fill="#4FB894" opacity=".7"/><circle cx="396" cy="30" r="5" fill="#9480DE" opacity=".6"/><circle cx="470" cy="124" r="4" fill="#4FA3DC" opacity=".7"/>' +
+    '<path class="trail" d="M52 108 Q100 64 148 82 T246 114 T342 80 T438 100 Q486 96 486 62" fill="none" stroke-width="5" stroke-linecap="round" stroke-dasharray="1 13"/>';
+  stops.forEach(function (st) {
+    s += '<circle class="stop-ring" cx="' + st.x + '" cy="' + st.y + '" r="17" fill="' + st.c + '" stroke-width="4"/>' +
+      '<text x="' + st.x + '" y="' + (st.y + 6) + '" text-anchor="middle" font-family="Jua, Pretendard, sans-serif" font-size="18" font-weight="700" fill="#2E2014">' + st.n + '</text>';
+  });
+  s += '<path d="M486 34l5.4 11 12.1 1.8-8.8 8.6 2.1 12.1L486 61.6l-10.8 5.9 2.1-12.1-8.8-8.6 12.1-1.8L486 34z" fill="#FFD35C" stroke="#D99A00" stroke-width="2.5" stroke-linejoin="round"/>' +
+    '</svg>';
+  return s;
+}
+
+/* ---------------- star UI / toast / fx ---------------- */
+function updateStarUI(bump) {
+  var el = $('starCount');
+  if (el) el.textContent = String(clearedCount());
+  if (bump) {
+    var pill = $('starPill');
+    if (pill) { pill.classList.remove('bump'); void pill.offsetWidth; pill.classList.add('bump'); }
+  }
+}
+var toastTimer = null;
+function showToast(msg) {
+  var t = $('toast');
+  if (!t) return;
+  t.textContent = msg;
+  t.classList.remove('hidden');
+  if (toastTimer) clearTimeout(toastTimer);
+  toastTimer = setTimeout(function () { t.classList.add('hidden'); }, 2300);
+}
+function spawnConfetti(count) {
+  var layer = $('fxLayer');
+  if (!layer) return;
+  var marks = ['⭐', '✨', '💛', '🌟', '🎉'];
+  for (var i = 0; i < count; i++) {
+    var sp = document.createElement('span');
+    sp.className = 'confetti';
+    sp.textContent = marks[Math.floor(Math.random() * marks.length)];
+    sp.style.left = (4 + Math.random() * 90).toFixed(1) + 'vw';
+    sp.style.fontSize = (18 + Math.floor(Math.random() * 16)) + 'px';
+    sp.style.animationDelay = (Math.random() * 0.25).toFixed(2) + 's';
+    layer.appendChild(sp);
+    (function (node) {
+      later(function () { if (node.parentNode) node.parentNode.removeChild(node); }, 2400);
+    })(sp);
+  }
+}
+
+/* ---------------- top bar ---------------- */
+function setTopMode(mode) {
+  var app = $('app');
+  if (!app) return;
+  if (mode === 'home') app.classList.remove('in-game');
+  else app.classList.add('in-game');
+}
+function updateSoundUI() {
+  var b = $('soundBtn');
+  if (!b) return;
+  b.classList.toggle('off', !state.sound);
+  b.setAttribute('aria-pressed', state.sound ? 'true' : 'false');
+  b.setAttribute('aria-label', state.sound ? '소리 켜짐, 눌러서 끄기' : '소리 꺼짐, 눌러서 켜기');
+  b.innerHTML = speakerSvg(state.sound) + '<span class="snd-text">' + (state.sound ? '소리 켬' : '소리 끔') + '</span>';
+}
+function toggleSound() {
+  state.sound = !state.sound;
+  storeSet(STORE_SOUND, state.sound ? 'on' : 'off');
+  if (!state.sound) stopSpeech();
+  updateSoundUI();
+  if (state.sound) SFX.tap();
+  showToast(state.sound ? '소리를 켰어요. 효과음과 읽어 주기가 나와요.' : '소리를 껐어요.');
+}
+
+/* ---------------- home ---------------- */
+function stageDesc(st) {
+  if (st.num === 5) {
+    var n = 12 + state.custom.length;
+    return '마음 낱말 카드 ' + n + '장을 네 바구니에 쏙쏙 담아요.' + (state.custom.length ? ' (우리 단어 ' + state.custom.length + '장 포함)' : '');
+  }
+  return st.desc;
+}
+function stageCardHtml(st) {
+  var done = isStageCleared(st.num);
+  return '<button type="button" class="stage-card ' + st.accent + (done ? ' done' : '') + '" data-action="open-stage" data-stage="' + st.num + '" aria-label="' + st.num + '단계 ' + esc(st.title) + (done ? ', 별 획득 완료' : '') + '">' +
+    '<span class="top"><span class="num">' + st.num + '</span><span class="ic">' + stageIconSvg(st.icon) + '</span></span>' +
+    '<span class="st-title">' + esc(st.title) + '</span>' +
+    '<span class="desc">' + esc(stageDesc(st)) + '</span>' +
+    '<span class="foot"><span class="star-row">' + starSvg(done) + (done ? '클리어!' : '도전하기') + '</span><span aria-hidden="true">→</span></span>' +
+  '</button>';
+}
+function randomCardHtml() {
+  var best = parseInt(storeGet(STORE_RANDOM_BEST) || '0', 10) || 0;
+  var sub = '다섯 단계에서 골고루 12문제에 도전해요!';
+  if (best > 0) sub = '다섯 단계에서 골고루 12문제 · 최고 기록 ' + best + ' / 12';
+  return '<button type="button" class="random-card" data-action="random">' +
+    '<span class="ic">' + stageIconSvg('dice') + '</span>' +
+    '<span class="rc-text"><span class="rc-title">전체 랜덤 도전</span><span class="rc-sub">' + esc(sub) + '</span></span>' +
+    '<span class="go">도전 →</span>' +
+  '</button>';
+}
+function teacherPanelHtml() {
+  var list;
+  if (!state.custom.length) {
+    list = '<li class="custom-empty">아직 추가한 마음 단어가 없어요. 아이에게 필요한 낱말을 넣어 보세요.</li>';
+  } else {
+    list = state.custom.map(function (c) {
+      var cat = catById(c.cat);
+      var confirming = state.confirmDelId === c.id;
+      var right = confirming
+        ? '<span class="del-confirm"><button type="button" class="del-yes" data-action="do-del" data-id="' + esc(c.id) + '">삭제할까요?</button><button type="button" class="del-no" data-action="cancel-del">취소</button></span>'
+        : '<button type="button" class="icon-btn" data-action="ask-del" data-id="' + esc(c.id) + '" aria-label="' + esc(c.word) + ' 삭제">' + trashSvg() + '</button>';
+      return '<li class="custom-item">' +
+        '<span class="custom-main"><b>' + esc(c.word) + '</b><span class="cat-tag ' + cat.cls + '">' + esc(cat.label) + '</span>' + (c.ex ? '<small>' + esc(c.ex) + '</small>' : '') + '</span>' +
+        right + '</li>';
+    }).join('');
+  }
+  return '<details class="teacher" id="teacherPanel">' +
+    '<summary><span class="tip-ic">' + tipIconSvg() + '</span>선생님 팁 · 우리 마음 단어 ' + chevronSvg() + '</summary>' +
+    '<div class="teacher-body">' +
+      '<ul class="tip-list">' +
+        '<li>1단계는 상황을 먼저 읽어 주고, 아이가 표정을 고른 뒤 “내 마음도 그런 적 있어?” 하고 경험을 이어 물어보면 좋아요.</li>' +
+        '<li>낱말을 누르기 전에 아이가 직접 소리 내어 읽게 해 보세요. 막힐 때만 <b>읽어 주기</b>를 눌러 주세요.</li>' +
+        '<li>4단계 관용 표현은 그대로의 뜻(직역)을 골라도 괜찮아요. 아이와 함께 웃으며 진짜 뜻과 비교해 보세요.</li>' +
+        '<li>오답을 골라도 바로 넘어가지 않고 다시 생각할 기회를 줘요. 첫 시도에 맞힌 수는 결과 화면에 보여요.</li>' +
+        '<li>5단계에 필요한 마음 낱말은 아래 <b>우리 마음 단어 추가</b>로 바구니에 더할 수 있어요.</li>' +
+      '</ul>' +
+      '<div class="custom-head"><h3>우리 마음 단어</h3><button type="button" class="btn-add" data-action="open-add">' + plusSvg() + ' 우리 마음 단어 추가</button></div>' +
+      '<ul class="custom-list">' + list + '</ul>' +
+    '</div>' +
+  '</details>';
+}
+function renderHome() {
+  var keepY = state.screen === 'home' ? (function () { try { return window.scrollY || 0; } catch (e) { return 0; } })() : 0;
+  var wasHome = state.screen === 'home';
+  state.screen = 'home';
+  setTopMode('home');
+  var html = '';
+  html += '<section class="hero">' +
+    '<div class="hero-copy">' +
+      '<h1><span class="hl">마음</span> 어휘 5단계 탐험</h1>' +
+      '<p class="sub">표정으로 마음을 읽고, 낱말을 조립하고, 비슷한 말·반대말·관용 표현·감정 바구니까지 — 다섯 단계를 차근차근 탐험하며 별을 모아요.</p>' +
+    '</div>' + heroMapSvg() +
+  '</section>';
+  html += '<div class="sec-head"><h2>탐험 지도</h2><span class="hint">단계를 깨면 별이 하나씩 쌓여요</span></div>';
+  html += '<div class="stage-grid">' + STAGES.map(stageCardHtml).join('') + '</div>';
+  html += randomCardHtml();
+  html += teacherPanelHtml();
+  html += '<p class="foot-note">저장한 별과 우리 마음 단어는 이 기기 안에만 저장돼요.<br>인터넷 연결 없이도 모두 열려요.</p>';
+  screenEl.innerHTML = html;
+  if (state.teacherOpen) { var tp = $('teacherPanel'); if (tp) tp.open = true; }
+  updateStarUI(false);
+  if (wasHome) { try { window.scrollTo(0, keepY); } catch (e) {} } else { scrollTopSafe(); }
+}
+
+/* ---------------- question builders ---------------- */
+function makeFaceQ(src) {
+  var opts = shuffle(src.options.map(function (key) {
+    return { face: key, label: EMOTIONS[key].label, correct: key === src.answer };
+  }));
+  return { kind: 'face', prompt: src.situation, speak: src.situation + ' 이럴 때 마음은 어때요?', options: opts, ex: src.ex, tip: src.tip || null };
+}
+function makeBuildQ(src) {
+  var opts = shuffle(src.options.map(function (w) { return { label: w, correct: w === src.answer }; }));
+  return { kind: 'build', prompt: src.hint, speak: src.hint + ' 이런 마음을 나타내는 낱말은 무엇일까요?', options: opts, ex: src.ex, tip: src.tip };
+}
+function makeRelationQ(src) {
+  var opts = shuffle(src.options.map(function (w) { return { label: w, correct: w === src.answer }; }));
+  var isOpp = src.type === 'opp';
+  return {
+    kind: 'relation', rel: src.type, word: src.left,
+    speak: src.left + (isOpp ? '의 반대말은 무엇일까요?' : '와 비슷한 말은 무엇일까요?'),
+    options: opts, ex: src.ex, tip: src.tip
+  };
+}
+function makeIdiomQ(src) {
+  var opts = shuffle(src.options.map(function (t) { return { label: t, correct: t === src.answer }; }));
+  return { kind: 'idiom', idiom: src.idiom, art: src.art, speak: src.idiom + ' 의 진짜 뜻은 무엇일까요?', options: opts, ex: src.ex, tip: src.tip };
+}
+function makeBasketQ(src) {
+  return { kind: 'basket', word: src.word, cat: src.cat, custom: !!src.custom, speak: src.word + ' 이 마음은 어느 바구니에 담을까요?', ex: src.ex, tip: CAT_TIPS[src.cat] };
+}
+function buildRandomQuestions() {
+  var qs = [];
+  shuffle(STAGE1).slice(0, 2).forEach(function (s) { qs.push(makeFaceQ(s)); });
+  shuffle(STAGE2).slice(0, 2).forEach(function (s) { qs.push(makeBuildQ(s)); });
+  shuffle(STAGE3).slice(0, 2).forEach(function (s) { qs.push(makeRelationQ(s)); });
+  shuffle(STAGE4).slice(0, 2).forEach(function (s) { qs.push(makeIdiomQ(s)); });
+  var pool = stage5Pool();
+  CATS.forEach(function (cat) {
+    var ofCat = pool.filter(function (w) { return w.cat === cat.id; });
+    if (ofCat.length) qs.push(makeBasketQ(shuffle(ofCat)[0]));
+  });
+  return shuffle(qs);
+}
+
+/* ---------------- game flow ---------------- */
+function clearFx() {
+  var layer = $('fxLayer');
+  if (layer) layer.innerHTML = '';
+}
+function startStage(n) {
+  stopSpeech();
+  clearFx();
+  var qs;
+  if (n === 1) qs = STAGE1.map(makeFaceQ);
+  else if (n === 2) qs = STAGE2.map(makeBuildQ);
+  else if (n === 3) qs = STAGE3.map(makeRelationQ);
+  else if (n === 4) qs = STAGE4.map(makeIdiomQ);
+  else qs = shuffle(stage5Pool()).map(makeBasketQ);
+  state.run = { type: 'stage', stage: n, questions: qs, idx: 0, solved: false, wrongOnCurrent: false, tried: [], triedCats: [], firstTry: 0, done: false };
+  state.screen = 'play';
+  renderPlay(false);
+  scrollTopSafe();
+}
+function startRandom() {
+  stopSpeech();
+  clearFx();
+  state.run = { type: 'random', stage: 'random', questions: buildRandomQuestions(), idx: 0, solved: false, wrongOnCurrent: false, tried: [], triedCats: [], firstTry: 0, done: false };
+  state.screen = 'play';
+  renderPlay(false);
+  scrollTopSafe();
+}
+function goHome() {
+  stopSpeech();
+  clearFx();
+  state.run = null;
+  state.modalOpen = false;
+  renderModal();
+  state.confirmDelId = null;
+  state.screen = 'home';
+  renderHome();
+  scrollTopSafe();
+}
+function runInfo(r) {
+  if (r.type === 'random') return { cls: 'c-random', chip: '전체 랜덤 도전', title: '다섯 단계 골고루 12문제' };
+  var st = STAGES[r.stage - 1];
+  return { cls: st.accent, chip: r.stage + '단계', title: st.title };
+}
+function basketCounts(r) {
+  var c = { joy: 0, sad: 0, angry: 0, worry: 0 };
+  for (var i = 0; i < r.questions.length; i++) {
+    var q = r.questions[i];
+    if (q.kind !== 'basket') continue;
+    if (i < r.idx || (i === r.idx && r.solved)) c[q.cat] = (c[q.cat] || 0) + 1;
+  }
+  return c;
+}
+function speakBtnHtml() {
+  return '<button type="button" class="speak-btn" data-action="speak-q" aria-label="문제 읽어 주기">' + speakerSvg(true) + '<span>읽어 주기</span></button>';
+}
+function promptHtml(q) {
+  var h = '<div class="prompt-card' + (q.kind === 'idiom' ? ' center' : '') + '">';
+  if (q.kind === 'face') {
+    h += '<div class="prompt-kicker">' + stageIconSvg('face') + '<span>이럴 때 마음은 어때요?</span></div>' +
+      '<p class="prompt-text">' + esc(q.prompt) + '</p>' + speakBtnHtml();
+  } else if (q.kind === 'build') {
+    h += '<div class="prompt-kicker">' + stageIconSvg('blocks') + '<span>낱말 조립소 · 뜻에 맞는 완성 낱말을 골라요</span></div>' +
+      '<p class="prompt-text">' + esc(q.prompt) + '</p>' + speakBtnHtml();
+  } else if (q.kind === 'relation') {
+    var isOpp = q.rel === 'opp';
+    h += '<div class="prompt-kicker">' + stageIconSvg('arrows') + '<span>' + (isOpp ? '반대말 대결 — 반대되는 마음은?' : '비슷한 말 대결 — 비슷한 마음은?') + '</span></div>' +
+      '<div class="rel-display">' +
+        '<span class="rel-word">' + esc(q.word) + '</span>' +
+        '<span class="rel-sign" aria-hidden="true">' + (isOpp ? '↔' : '≈') + '</span>' +
+        '<span class="rel-blank" aria-hidden="true">?</span>' +
+      '</div>' + speakBtnHtml();
+  } else if (q.kind === 'idiom') {
+    h += '<div class="prompt-kicker">' + stageIconSvg('magnify') + '<span>관용 표현 진짜 뜻 탐정</span></div>' +
+      '<div class="idiom-display">' + idiomArtSvg(q.art) + '<div class="idiom-word">' + esc(q.idiom) + '</div></div>' + speakBtnHtml();
+  } else if (q.kind === 'basket') {
+    h += '<div class="prompt-kicker">' + stageIconSvg('basket') + '<span>마음 낱말 카드를 알맞은 바구니에 쏙!</span></div>' +
+      '<div class="basket-word-card">' +
+        '<div class="basket-word">' + esc(q.word) + '</div>' +
+        (q.custom ? '<span class="our-tag">우리 단어</span>' : '') +
+        '<span class="basket-word-sub">이 낱말은 어느 바구니에 담을까요?</span>' +
+        speakBtnHtml() +
+      '</div>';
+  }
+  h += '</div>';
+  return h;
+}
+function optAria(q, opt) {
+  return q.kind === 'face' ? (opt.label + ' 표정') : opt.label;
+}
+function optionsHtml(q, r, solved) {
+  var cls = 'opt-grid';
+  if (q.kind === 'face') cls += ' four';
+  if (q.kind === 'idiom') cls += ' long';
+  var h = '<div class="' + cls + '">';
+  q.options.forEach(function (opt, i) {
+    var tried = r.tried.indexOf(i) !== -1;
+    var isCorrect = solved && opt.correct;
+    var isDim = solved && !opt.correct;
+    var c = 'option';
+    if (q.kind === 'face') c += ' face-opt';
+    if (q.kind === 'idiom') c += ' long-opt';
+    if (tried) c += ' tried';
+    if (isCorrect) c += ' correct';
+    if (isDim) c += ' dim';
+    var dis = solved || tried;
+    h += '<button type="button" class="' + c + '" data-action="answer" data-idx="' + i + '"' + (dis ? ' disabled' : '') + ' aria-label="' + esc(optAria(q, opt)) + '">' +
+      '<span class="mark" aria-hidden="true">' + (isCorrect ? checkSvg() : xSvg()) + '</span>';
+    if (q.kind === 'face') {
+      h += '<span class="face-wrap">' + faceSvg(opt.face) + '</span><span class="opt-label">' + esc(opt.label) + '</span>';
+    } else {
+      h += '<span class="opt-label">' + esc(opt.label) + '</span>';
+    }
+    h += '</button>';
+  });
+  h += '</div>';
+  return h;
+}
+function basketHtml(q, r, solved) {
+  var counts = basketCounts(r);
+  var h = '<div class="basket-grid">';
+  CATS.forEach(function (cat) {
+    var tried = r.triedCats.indexOf(cat.id) !== -1;
+    var isCorrect = solved && q.cat === cat.id;
+    var isDim = solved && q.cat !== cat.id;
+    var c = 'basket-btn ' + cat.cls;
+    if (tried) c += ' tried';
+    if (isCorrect) c += ' correct';
+    if (isDim) c += ' dim';
+    var dis = solved || tried;
+    h += '<button type="button" class="' + c + '" data-action="answer-basket" data-cat="' + cat.id + '"' + (dis ? ' disabled' : '') + ' aria-label="' + esc(cat.label) + ' 바구니에 담기">' +
+      '<span class="mark" aria-hidden="true">' + (isCorrect ? checkSvg() : xSvg()) + '</span>' +
+      basketSvg(cat.id) +
+      '<span class="basket-label">' + esc(cat.label) + '</span>' +
+      '<span class="basket-count">' + (counts[cat.id] || 0) + '장 담김</span>' +
+    '</button>';
+  });
+  h += '</div>';
+  return h;
+}
+function feedbackHtml(q, r, total) {
+  var isLast = r.idx >= total - 1;
+  var answerText = '';
+  if (q.kind === 'face') {
+    answerText = q.options.filter(function (o) { return o.correct; })[0].label + ' 표정';
+  } else if (q.kind === 'basket') {
+    answerText = '‘' + q.word + '’ → ' + catById(q.cat).label + ' 바구니';
+  } else {
+    answerText = q.options.filter(function (o) { return o.correct; })[0].label;
+  }
+  return '<div class="feedback" id="feedback" role="status" aria-live="polite">' +
+    '<div class="fb-head">' + checkBadgeSvg() + '<span>정답이에요!</span><span class="fb-word">' + esc(answerText) + '</span></div>' +
+    '<p class="fb-ex">' + esc(q.ex) + '</p>' +
+    (q.tip ? '<p class="fb-tip">' + esc(q.tip) + '</p>' : '') +
+    '<div class="fb-actions">' +
+      '<button type="button" class="btn-ghost" data-action="speak-ex">' + speakerSvg(true) + ' 예문 듣기</button>' +
+      '<button type="button" class="btn-primary" data-action="next">' + (isLast ? '결과 보기' : '다음 문제') + ' →</button>' +
+    '</div>' +
+  '</div>';
+}
+function renderPlay(scrollToFeedback) {
+  var r = state.run;
+  if (!r) { renderHome(); return; }
+  state.screen = 'play';
+  setTopMode('play');
+  var q = r.questions[r.idx];
+  var total = r.questions.length;
+  var info = runInfo(r);
+  var solved = r.solved;
+  var doneNow = r.idx + (solved ? 1 : 0);
+  var pct = Math.round((doneNow / total) * 100);
+  var h = '<div class="play ' + info.cls + '">';
+  h += '<div class="play-head">' +
+    '<div class="play-title"><span class="chip">' + esc(info.chip) + '</span><h2>' + esc(info.title) + '</h2></div>' +
+    '<div class="prog"><span class="prog-text" id="progText">' + (r.idx + 1) + ' / ' + total + '</span>' +
+    '<div class="prog-bar" role="progressbar" aria-valuemin="0" aria-valuemax="' + total + '" aria-valuenow="' + doneNow + '"><i style="width:' + pct + '%"></i></div></div>' +
+  '</div>';
+  h += promptHtml(q);
+  if (q.kind === 'basket') h += basketHtml(q, r, solved);
+  else h += optionsHtml(q, r, solved);
+  if (!solved && r.wrongOnCurrent) {
+    h += '<p class="wrong-msg" id="wrongMsg" role="status">' + warnSvg() + ' 아직이에요. 다시 한번 생각해 볼까요?</p>';
+  }
+  if (solved) h += feedbackHtml(q, r, total);
+  h += '</div>';
+  screenEl.innerHTML = h;
+  if (solved && scrollToFeedback) {
+    later(function () {
+      var fb = $('feedback');
+      if (fb && fb.scrollIntoView) {
+        try { fb.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); }
+        catch (e) { try { fb.scrollIntoView(false); } catch (e2) {} }
+      }
+    }, 50);
+  }
+}
+
+function answerOption(idx) {
+  var r = state.run;
+  if (!r) return;
+  var q = r.questions[r.idx];
+  if (!q || q.kind === 'basket' || r.solved) return;
+  if (r.tried.indexOf(idx) !== -1) return;
+  var opt = q.options[idx];
+  if (!opt) return;
+  if (opt.correct) {
+    r.solved = true;
+    if (!r.wrongOnCurrent) r.firstTry++;
+    SFX.correct();
+    renderPlay(true);
+  } else {
+    r.tried.push(idx);
+    r.wrongOnCurrent = true;
+    SFX.wrong();
+    renderPlay(false);
+  }
+}
+function answerBasket(catId) {
+  var r = state.run;
+  if (!r) return;
+  var q = r.questions[r.idx];
+  if (!q || q.kind !== 'basket' || r.solved) return;
+  if (r.triedCats.indexOf(catId) !== -1) return;
+  if (catId === q.cat) {
+    r.solved = true;
+    if (!r.wrongOnCurrent) r.firstTry++;
+    SFX.match();
+    renderPlay(true);
+  } else {
+    r.triedCats.push(catId);
+    r.wrongOnCurrent = true;
+    SFX.wrong();
+    renderPlay(false);
+  }
+}
+function nextQuestion() {
+  var r = state.run;
+  if (!r) return;
+  r.idx++;
+  if (r.idx >= r.questions.length) { finishRun(); return; }
+  r.solved = false;
+  r.wrongOnCurrent = false;
+  r.tried = [];
+  r.triedCats = [];
+  renderPlay(false);
+  scrollTopSafe();
+}
+function finishRun() {
+  var r = state.run;
+  r.done = true;
+  if (r.type === 'stage') {
+    var key = STORE_STAGE_PREFIX + r.stage;
+    r.newlyCleared = !isStageCleared(r.stage);
+    if (r.newlyCleared) { storeSet(key, '1'); updateStarUI(true); }
+    SFX.win();
+    spawnConfetti(26);
+  } else {
+    var best = parseInt(storeGet(STORE_RANDOM_BEST) || '0', 10) || 0;
+    r.prevBest = best;
+    r.newBest = r.firstTry > best;
+    if (r.newBest) storeSet(STORE_RANDOM_BEST, String(r.firstTry));
+    r.best = Math.max(best, r.firstTry);
+    SFX.win();
+    spawnConfetti(30);
+  }
+  state.screen = 'result';
+  renderResult();
+  scrollTopSafe();
+}
+function bigStarSvg() {
+  return '<svg class="big-star" viewBox="0 0 120 120" aria-hidden="true">' +
+    '<circle cx="60" cy="60" r="54" fill="var(--yellow-soft)"/>' +
+    '<path d="M60 22l10.8 22 24.2 3.5-17.5 17.1 4.1 24.2L60 77.2 38.4 88.8l4.1-24.2L25 47.5 49.2 44 60 22z" fill="#FFD35C" stroke="#D99A00" stroke-width="4" stroke-linejoin="round"/>' +
+    '<path d="M47 44l3 6M73 44l-3 6" fill="none" stroke="#FFF7E8" stroke-width="4" stroke-linecap="round"/>' +
+  '</svg>';
+}
+function renderResult() {
+  var r = state.run;
+  if (!r) { renderHome(); return; }
+  setTopMode('play');
+  var total = r.questions.length;
+  var ft = r.firstTry;
+  var cls = r.type === 'random' ? 'c-random' : STAGES[r.stage - 1].accent;
+  var h = '<div class="result ' + cls + '">' + bigStarSvg();
+  if (r.type === 'stage') {
+    var st = STAGES[r.stage - 1];
+    h += '<span class="chip">' + r.stage + '단계</span>' +
+      '<h2>' + r.stage + '단계 탐험 성공!</h2>' +
+      '<p class="lead">' + (r.newlyCleared ? '새 별을 얻었어요! 탐험 지도에 별이 하나 더 늘었어요.' : '이미 얻은 별이에요. 다시 도전해도 멋져요!') + '</p>' +
+      '<div class="result-stats">' +
+        '<div class="stat"><b>' + ft + ' / ' + total + '</b><span>첫 시도에 맞힌 문제</span></div>' +
+        '<div class="stat"><b>' + total + '문제</b><span>모두 해냈어요</span></div>' +
+      '</div>' +
+      '<div class="result-actions">' +
+        '<button type="button" class="btn-ghost" data-action="home">지도로</button>' +
+        '<button type="button" class="btn-primary" data-action="retry">다시 도전하기</button>' +
+        (r.stage < 5 ? '<button type="button" class="btn-primary" data-action="next-stage">' + (r.stage + 1) + '단계 도전 →</button>' : '') +
+      '</div>';
+  } else {
+    h += '<span class="chip">전체 랜덤 도전</span>' +
+      '<h2>전체 랜덤 탐험 성공!</h2>' +
+      '<p class="lead">' + (r.newBest ? '새 최고 기록이에요! 다섯 단계를 골고루 해냈어요.' : '다섯 단계를 골고루 해냈어요. 최고 기록은 ' + r.best + ' / ' + total + '이에요.') + '</p>' +
+      '<div class="result-stats">' +
+        '<div class="stat"><b>' + ft + ' / ' + total + '</b><span>첫 시도에 맞힌 문제</span></div>' +
+        '<div class="stat"><b>' + r.best + ' / ' + total + '</b><span>최고 기록' + (r.newBest ? ' (새로움!)' : '') + '</span></div>' +
+      '</div>' +
+      '<div class="result-actions">' +
+        '<button type="button" class="btn-ghost" data-action="home">지도로</button>' +
+        '<button type="button" class="btn-primary" data-action="retry">다시 도전하기</button>' +
+      '</div>';
+  }
+  h += '</div>';
+  screenEl.innerHTML = h;
+}
+function retryRun() {
+  var r = state.run;
+  if (!r) { renderHome(); return; }
+  if (r.type === 'stage') startStage(r.stage);
+  else startRandom();
+}
+
+/* ---------------- speech actions ---------------- */
+function speakQuestion() {
+  var r = state.run;
+  if (!r) return;
+  var q = r.questions[r.idx];
+  if (!q) return;
+  speakText(q.speak || q.prompt);
+}
+function speakExample() {
+  var r = state.run;
+  if (!r) return;
+  var q = r.questions[r.idx];
+  if (!q) return;
+  speakText(q.ex);
+}
+
+/* ---------------- modal / custom words ---------------- */
+function openAddModal() {
+  state.modalOpen = true;
+  state.addCat = 'joy';
+  renderModal();
+  later(function () { var el = $('addWord'); if (el) { try { el.focus(); } catch (e) {} } }, 60);
+}
+function closeModal() {
+  state.modalOpen = false;
+  renderModal();
+}
+function renderModal() {
+  var root = $('modalRoot');
+  if (!root) return;
+  if (!state.modalOpen) { root.innerHTML = ''; return; }
+  var picks = CATS.map(function (c) {
+    var sel = state.addCat === c.id;
+    return '<button type="button" class="cat-pick-btn ' + c.cls + (sel ? ' sel' : '') + '" data-action="pick-cat" data-cat="' + c.id + '" aria-pressed="' + (sel ? 'true' : 'false') + '"><span class="dot"></span>' + esc(c.label) + '</button>';
+  }).join('');
+  root.innerHTML = '<div class="modal-backdrop">' +
+    '<div class="modal" role="dialog" aria-modal="true" aria-labelledby="addTitle">' +
+      '<h3 id="addTitle">우리 마음 단어 추가</h3>' +
+      '<p class="modal-sub">수업에 필요한 마음 낱말을 넣으면 5단계 감정 바구니에 함께 나와요.</p>' +
+      '<label class="field-label" for="addWord">마음 낱말</label>' +
+      '<input class="text-input" id="addWord" type="text" maxlength="14" placeholder="예: 설레다" autocomplete="off">' +
+      '<span class="field-label">어느 바구니에 담을까요?</span>' +
+      '<div class="cat-pick" role="group" aria-label="바구니 고르기">' + picks + '</div>' +
+      '<label class="field-label" for="addEx">짧은 예문 (선택)</label>' +
+      '<input class="text-input" id="addEx" type="text" maxlength="50" placeholder="예: 내일 소풍이 기다려져서 설레다." autocomplete="off">' +
+      '<p class="form-error" id="addError" role="alert"></p>' +
+      '<div class="modal-actions">' +
+        '<button type="button" class="btn-ghost" data-action="close-modal">취소</button>' +
+        '<button type="button" class="btn-primary" data-action="save-custom">추가하기</button>' +
+      '</div>' +
+    '</div>' +
+  '</div>';
+}
+function pickCat(btn) {
+  var id = btn.getAttribute('data-cat');
+  for (var i = 0; i < CATS.length; i++) if (CATS[i].id === id) state.addCat = id;
+  qsa('.cat-pick-btn').forEach(function (b) {
+    var on = b.getAttribute('data-cat') === state.addCat;
+    b.classList.toggle('sel', on);
+    b.setAttribute('aria-pressed', on ? 'true' : 'false');
+  });
+}
+function saveCustom() {
+  var wordEl = $('addWord'), exEl = $('addEx'), err = $('addError');
+  var word = ((wordEl && wordEl.value) || '').trim().replace(/\s+/g, ' ');
+  if (!word) { if (err) err.textContent = '마음 낱말을 적어 주세요.'; if (wordEl) wordEl.focus(); return; }
+  var dup = stage5Pool().some(function (w) { return w.word === word; });
+  if (dup) { if (err) err.textContent = '이미 있는 낱말이에요. 다른 낱말을 적어 주세요.'; if (wordEl) wordEl.focus(); return; }
+  var ex = ((exEl && exEl.value) || '').trim().replace(/\s+/g, ' ');
+  var id = String(Date.now()) + '_' + Math.floor(Math.random() * 10000);
+  var obj = { word: word, cat: state.addCat, ex: ex, created: Date.now() };
+  if (!storeSet(STORE_CUSTOM_PREFIX + id, JSON.stringify(obj))) {
+    if (err) err.textContent = '저장하지 못했어요. 기기 저장 공간을 확인해 주세요.';
+    return;
+  }
+  state.custom.push({ id: id, word: word, cat: state.addCat, ex: ex, created: obj.created });
+  state.modalOpen = false;
+  renderModal();
+  state.teacherOpen = true;
+  renderHome();
+  showToast('우리 마음 단어에 넣었어요: ' + word);
+}
+function doDeleteCustom(id) {
+  if (!id) return;
+  storeRemove(STORE_CUSTOM_PREFIX + id);
+  state.custom = state.custom.filter(function (c) { return c.id !== id; });
+  state.confirmDelId = null;
+  renderHome();
+  showToast('우리 마음 단어에서 뺐어요.');
+}
+
+/* ---------------- events ---------------- */
+function onDocClick(e) {
+  var t = e.target && e.target.closest ? e.target.closest('[data-action]') : null;
+  if (!t) return;
+  var action = t.getAttribute('data-action');
+  switch (action) {
+    case 'open-stage':
+      unlockAudio(); SFX.tap();
+      startStage(parseInt(t.getAttribute('data-stage'), 10));
+      break;
+    case 'random':
+      unlockAudio(); SFX.tap();
+      startRandom();
+      break;
+    case 'open-add':
+      SFX.tap();
+      openAddModal();
+      break;
+    case 'close-modal':
+      closeModal();
+      break;
+    case 'pick-cat':
+      pickCat(t);
+      break;
+    case 'save-custom':
+      saveCustom();
+      if (state.modalOpen) { /* error shown */ }
+      break;
+    case 'ask-del':
+      state.confirmDelId = t.getAttribute('data-id');
+      renderHome();
+      break;
+    case 'cancel-del':
+      state.confirmDelId = null;
+      renderHome();
+      break;
+    case 'do-del':
+      doDeleteCustom(t.getAttribute('data-id'));
+      break;
+    case 'speak-q':
+      unlockAudio();
+      speakQuestion();
+      break;
+    case 'speak-ex':
+      unlockAudio();
+      speakExample();
+      break;
+    case 'answer':
+      unlockAudio();
+      answerOption(parseInt(t.getAttribute('data-idx'), 10));
+      break;
+    case 'answer-basket':
+      unlockAudio();
+      answerBasket(t.getAttribute('data-cat'));
+      break;
+    case 'next':
+      SFX.tap();
+      nextQuestion();
+      break;
+    case 'home':
+      SFX.tap();
+      goHome();
+      break;
+    case 'retry':
+      SFX.tap();
+      retryRun();
+      break;
+    case 'next-stage':
+      SFX.tap();
+      if (state.run && state.run.type === 'stage') startStage(state.run.stage + 1);
+      break;
+  }
+}
+
+function init() {
+  screenEl = $('screen');
+  loadState();
+  updateSoundUI();
+  updateStarUI(false);
+  state.screen = 'home';
+  renderHome();
+  document.addEventListener('click', onDocClick);
+  $('homeBtn').addEventListener('click', function () { SFX.tap(); goHome(); });
+  $('soundBtn').addEventListener('click', toggleSound);
+  $('modalRoot').addEventListener('click', function (e) {
+    if (e.target && e.target.classList && e.target.classList.contains('modal-backdrop')) closeModal();
+  });
+  screenEl.addEventListener('toggle', function (e) {
+    if (e.target && e.target.id === 'teacherPanel') state.teacherOpen = !!e.target.open;
+  }, true);
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && state.modalOpen) closeModal();
+  });
+  try { if (window.speechSynthesis && window.speechSynthesis.getVoices) window.speechSynthesis.getVoices(); } catch (e) {}
+}
+
+if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+else init();
+</script>
+</body>
+</html>
