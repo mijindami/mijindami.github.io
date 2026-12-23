@@ -597,8 +597,9 @@ details.teacher[open] summary .chev { transform: rotate(180deg); }
 .result h2 { font-family: Jua, Pretendard, sans-serif; font-weight: 400; font-size: clamp(26px, 5.2vw, 34px); margin: 6px 0 6px; line-height: 1.25; }
 .result .lead { font-size: 16px; color: var(--ink-soft); margin: 0 0 12px; line-height: 1.55; }
 .result-stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin: 12px 0 16px; }
+.result-stats.three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .result-stats .stat { background: var(--acc-bg); border: 1.5px solid var(--acc-line); border-radius: 18px; padding: 11px 8px; }
-.result-stats .stat b { display: block; font-family: Jua, Pretendard, sans-serif; font-weight: 400; font-size: 24px; color: var(--ink); line-height: 1.25; }
+.result-stats .stat b { display: block; font-family: Jua, Pretendard, sans-serif; font-weight: 400; font-size: clamp(19px, 4.4vw, 24px); color: var(--ink); line-height: 1.25; }
 .result-stats .stat span { font-size: 12.5px; color: var(--acc-ink); font-weight: 800; }
 .result-actions { display: flex; flex-direction: column; gap: 10px; }
 @media (min-width: 600px) { .result-actions { flex-direction: row; justify-content: center; flex-wrap: wrap; } }
@@ -1600,9 +1601,10 @@ function renderResult() {
     h += '<span class="chip">' + r.stage + '단계</span>' +
       '<h2>' + r.stage + '단계 탐험 성공!</h2>' +
       '<p class="lead">' + (r.newlyCleared ? '새 별을 얻었어요! 탐험 지도에 별이 하나 더 늘었어요.' : '이미 얻은 별이에요. 다시 도전해도 멋져요!') + '</p>' +
-      '<div class="result-stats">' +
-        '<div class="stat"><b>' + ft + ' / ' + total + '</b><span>첫 시도에 맞힌 문제</span></div>' +
+      '<div class="result-stats three">' +
+        '<div class="stat"><b>' + ft + ' / ' + total + '</b><span>첫 시도 정답</span></div>' +
         '<div class="stat"><b>' + total + '문제</b><span>모두 해냈어요</span></div>' +
+        '<div class="stat"><b>' + clearedCount() + ' / 5</b><span>모은 별</span></div>' +
       '</div>' +
       '<div class="result-actions">' +
         '<button type="button" class="btn-ghost" data-action="home">지도로</button>' +
