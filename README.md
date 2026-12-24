@@ -10,6 +10,7 @@
 - `kingkong/` — 🦍 한글 자음 킹콩게임
 - 🤫 쉿! 친구들이 와요 — 외부 링크 (@hirame.ki 제작): https://hirame-ki.github.io/shh/
 - 🍕 거대 음식 게임 — 외부 링크 (@kkookstory 제작): https://kkookstory189234.netlify.app/
+- 🚽 우리아이 배변노트 — 외부 링크 (Jihoon Lee · Hayoung Ma 제작, © 2026 Jihoon Lee, Hayoung Ma. All rights reserved.): https://potty-alrimi.vercel.app/
 - `mind-vocab/` — 😊 마음 어휘 5단계 탐험 (학령기 어휘 치료 수업용)
 
 공개 저장소이므로 아동 이름·센터 내부 자료·개인 기록은 올리지 않습니다.
