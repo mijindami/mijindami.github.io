@@ -697,8 +697,6 @@
 
     var head = el('div', 'seq-head');
     var h2 = el('h2');
-    var ico = el('span', 'seq-ico', seq.ico); ico.setAttribute('aria-hidden', 'true');
-    h2.appendChild(ico);
     h2.appendChild(document.createTextNode(seq.num + ' ' + seq.title));
     var meta = el('div', 'seq-meta', '이름 ______________   날짜 ______________');
     head.appendChild(h2); head.appendChild(meta);
@@ -738,7 +736,7 @@
     if (withAac) {
       var strip = el('div', 'aac-strip');
       var tt = el('div', 'aac-title');
-      tt.appendChild(document.createTextNode('수업 시간 나의 표현'));
+      tt.appendChild(document.createTextNode('수업 시간 나의 표현 '));
       tt.appendChild(el('small', '', '(AAC 상징)'));
       strip.appendChild(tt);
       var arow = el('div', 'aac-row');
