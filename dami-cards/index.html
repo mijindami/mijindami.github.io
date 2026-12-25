@@ -1,0 +1,995 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>🎨 다미 그림카드 제작소 · 1탄 일상·자조 24장</title>
+<meta name="description" content="일상·자조 그림상징 24장 — 검색하고 골라 담아 A4 크기·라벨을 골라 인쇄하는 수업용 그림카드 제작소">
+<style>
+  :root {
+    --bg: #F6F1E7;
+    --paper: #FFFDF8;
+    --ink: #2E2A24;
+    --muted: #6E6558;
+    --line: #E4DACA;
+    --accent: #E2733B;
+    --accent-soft: #FBE7D8;
+    --blue: #2F74D0;
+    --blue-soft: #EAF3FF;
+    --shadow: 0 6px 18px rgba(70, 52, 28, 0.10);
+  }
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    background:
+      radial-gradient(circle at 10% 0%, #FDEBD3 0, transparent 40%),
+      radial-gradient(circle at 100% 8%, #E4F0E6 0, transparent 36%),
+      var(--bg);
+    color: var(--ink);
+    font-family: "Pretendard", "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", system-ui, -apple-system, sans-serif;
+    min-height: 100vh;
+    -webkit-text-size-adjust: 100%;
+  }
+  button { font-family: inherit; }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 22px 18px 140px; }
+
+  /* ── header ── */
+  .topbar {
+    display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+    max-width: 1080px; margin: 0 auto; padding: 18px 18px 0;
+  }
+  .brand { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .brand h1 { margin: 0; font-size: clamp(22px, 4.6vw, 30px); font-weight: 800; letter-spacing: -0.02em; }
+  .pill {
+    display: inline-flex; align-items: center; padding: 4px 12px; border-radius: 999px;
+    background: var(--accent-soft); color: #A44A18; font-size: 13px; font-weight: 800;
+  }
+  .home {
+    display: inline-flex; align-items: center; gap: 4px; text-decoration: none;
+    color: var(--muted); font-weight: 700; font-size: 14px; padding: 8px 12px;
+    border: 1.5px solid var(--line); border-radius: 999px; background: var(--paper);
+  }
+  .home:hover { border-color: var(--accent); color: var(--accent); }
+
+  .intro { margin: 14px 4px 16px; color: var(--muted); font-size: 15px; line-height: 1.65; }
+  .intro b { color: var(--ink); }
+
+  /* ── tabs ── */
+  .tabs { display: flex; gap: 8px; overflow-x: auto; padding: 2px 2px 6px; margin: 0 -2px; scrollbar-width: thin; }
+  .tab {
+    flex: 0 0 auto; border: 1.5px solid var(--line); background: var(--paper); color: var(--muted);
+    padding: 9px 15px; border-radius: 999px; font-weight: 800; font-size: 14px; cursor: pointer; white-space: nowrap;
+    transition: background .15s, color .15s, border-color .15s;
+  }
+  .tab:hover { border-color: #D8B992; color: var(--ink); }
+  .tab[aria-selected="true"] { background: var(--accent); border-color: var(--accent); color: #fff; box-shadow: 0 4px 12px rgba(226, 115, 59, .25); }
+
+  /* ── search row ── */
+  .search-row { display: flex; gap: 10px; align-items: center; margin: 12px 0 16px; flex-wrap: wrap; }
+  .search-box {
+    flex: 1 1 260px; display: flex; align-items: center; gap: 8px; background: #fff;
+    border: 1.5px solid var(--line); border-radius: 14px; padding: 0 12px; min-height: 46px;
+  }
+  .search-box:focus-within { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(226, 115, 59, .14); }
+  .search-box input {
+    flex: 1; border: 0; outline: 0; background: transparent; font: inherit; font-size: 16px; padding: 11px 0; color: var(--ink);
+  }
+  .search-box input::placeholder { color: #A79C8B; }
+
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    border: 1.5px solid var(--line); background: #fff; color: var(--ink);
+    border-radius: 12px; padding: 10px 14px; font-weight: 800; font-size: 14px; cursor: pointer;
+    transition: transform .12s, border-color .12s, background .12s;
+  }
+  .btn:hover { border-color: #D8B992; }
+  .btn:active { transform: translateY(1px); }
+  .btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; box-shadow: 0 4px 12px rgba(226, 115, 59, .25); }
+  .btn.primary:hover { filter: brightness(1.04); }
+  .btn.ghost { background: var(--paper); }
+  .btn.active { background: var(--blue-soft); border-color: var(--blue); color: var(--blue); }
+  .btn.blue { background: var(--blue); border-color: var(--blue); color: #fff; }
+  .btn.big { width: 100%; padding: 14px 16px; font-size: 16px; border-radius: 14px; }
+  .btn:disabled { opacity: .45; cursor: not-allowed; }
+
+  /* ── card grid ── */
+  .card-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 14px; }
+  .pcard {
+    position: relative; display: flex; flex-direction: column; gap: 2px; text-align: center;
+    background: #fff; border: 2px solid var(--line); border-radius: 18px; padding: 10px 10px 10px;
+    cursor: pointer; color: inherit; font: inherit;
+    transition: transform .14s ease, box-shadow .14s ease, border-color .14s ease, background .14s ease;
+  }
+  .pcard:hover { transform: translateY(-2px); box-shadow: var(--shadow); border-color: #D9BFA0; }
+  .pcard .thumb { width: 100%; aspect-ratio: 1 / 1; display: grid; grid-template-rows: minmax(0, 1fr); }
+  .pcard .thumb img { width: 100%; height: 100%; object-fit: contain; display: block; }
+  .pcard .cat-tag { font-size: 11px; color: #9A8F7E; font-weight: 700; }
+  .pcard .name { font-size: 16px; font-weight: 800; line-height: 1.25; word-break: keep-all; padding-bottom: 2px; }
+  .pcard .check {
+    position: absolute; top: 8px; right: 8px; width: 30px; height: 30px; border-radius: 50%;
+    border: 2px solid #D8CDBC; background: #fff; display: flex; align-items: center; justify-content: center;
+    font-size: 17px; font-weight: 900; color: transparent; transition: all .14s;
+  }
+  .pcard .check::before { content: "✓"; }
+  .pcard[aria-checked="true"] { border-color: var(--blue); background: var(--blue-soft); box-shadow: 0 0 0 3px rgba(47, 116, 208, .16); }
+  .pcard[aria-checked="true"] .check { background: var(--blue); border-color: var(--blue); color: #fff; }
+  .pcard[aria-checked="true"] .cat-tag { color: #5A8BC9; }
+
+  .empty {
+    margin: 28px auto; max-width: 420px; text-align: center; color: var(--muted);
+    border: 1.5px dashed #D6C8B2; border-radius: 18px; padding: 26px 18px; background: var(--paper); font-weight: 700; line-height: 1.6;
+  }
+
+  /* ── basket bar ── */
+  .basket-bar {
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 60;
+    display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+    padding: 10px 16px calc(10px + env(safe-area-inset-bottom));
+    background: rgba(255, 253, 248, .96); backdrop-filter: blur(8px);
+    border-top: 1px solid var(--line); box-shadow: 0 -6px 18px rgba(70, 52, 28, .08);
+  }
+  body[data-tab="seq"] .basket-bar { display: none; }
+  body[data-tab="seq"] .search-row { display: none; }
+  body[data-tab="seq"] .wrap { padding-bottom: 60px; }
+  .basket-info { display: flex; align-items: center; gap: 8px; font-size: 15px; font-weight: 800; }
+  .basket-info .thumbs { display: flex; gap: 2px; }
+  .basket-info .thumbs img { width: 26px; height: 26px; object-fit: contain; border-radius: 6px; background: #fff; border: 1px solid var(--line); }
+  .basket-info small { font-weight: 700; color: var(--muted); font-size: 12px; }
+  .basket-btns { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+  @media (max-width: 560px) {
+    .basket-bar { padding-left: 12px; padding-right: 12px; }
+    .basket-btns { width: 100%; }
+    .basket-btns .btn { flex: 1 1 auto; }
+    .basket-btns .btn.primary { flex: 1 1 100%; order: -1; }
+  }
+
+  /* ── sequence tab ── */
+  .seq-toolbar {
+    display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap;
+    background: var(--paper); border: 1.5px solid var(--line); border-radius: 16px; padding: 12px 14px; margin-bottom: 16px;
+  }
+  .seq-toolbar .tip { color: var(--muted); font-size: 13px; font-weight: 600; }
+  .switch { display: inline-flex; align-items: center; gap: 8px; font-weight: 800; font-size: 14px; cursor: pointer; }
+  .switch input { width: 20px; height: 20px; accent-color: var(--accent); }
+  .seq-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(330px, 1fr)); gap: 18px; }
+  .seq-item { background: var(--paper); border: 1.5px solid var(--line); border-radius: 20px; padding: 14px; box-shadow: var(--shadow); display: flex; flex-direction: column; gap: 10px; }
+  .seq-item-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
+  .seq-item-head h3 { margin: 0 0 4px; font-size: 18px; font-weight: 800; letter-spacing: -0.01em; }
+  .seq-item-head p { margin: 0; font-size: 12.5px; color: var(--muted); line-height: 1.5; word-break: keep-all; }
+  .seq-item .fit-frame { border-radius: 10px; border: 1px solid var(--line); background: #E9E4DA; }
+
+  /* ── fit-frame: scaled A4 preview ── */
+  .fit-frame { width: 100%; overflow: hidden; }
+  .fit-frame .sheet-wrap { position: relative; width: calc(210mm * var(--z, 1)); height: calc(296.6mm * var(--z, 1)); margin: 0 auto; }
+  .fit-frame .sheet { position: absolute; top: 0; left: 0; transform: scale(var(--z, 1)); transform-origin: top left; box-shadow: 0 8px 24px rgba(40, 30, 15, .22); }
+
+  /* ── A4 sheet (common) ── */
+  .sheet {
+    width: 210mm; height: 296.6mm; background: #fff; color: #2E2A24; overflow: hidden; position: relative;
+    display: flex; flex-direction: column; padding: 8mm 8mm 5mm; box-sizing: border-box;
+    -webkit-print-color-adjust: exact; print-color-adjust: exact;
+  }
+  .sheet-foot { flex: 0 0 5.5mm; display: flex; justify-content: space-between; align-items: flex-end; font-size: 3.1mm; color: #9A9082; font-weight: 600; letter-spacing: 0; }
+  .sheet-foot .pageno { font-weight: 700; }
+
+  /* card sheet */
+  .sheet-grid { flex: 1 1 auto; min-height: 0; display: grid; grid-template-columns: repeat(var(--cols, 3), minmax(0, 1fr)); grid-template-rows: repeat(var(--rows, 3), minmax(0, 1fr)); gap: 2.6mm; }
+  .cell { display: flex; flex-direction: column; align-items: stretch; justify-content: center; min-height: 0; min-width: 0; padding: 1.6mm 1.4mm 1.4mm; border: 0.35mm dashed #B9AE9E; border-radius: 2.6mm; overflow: hidden; background: #fff; }
+  .card-sheet.nocut .cell { border-color: transparent; }
+  .cell-img { flex: 1 1 0; min-height: 0; display: grid; grid-template-rows: minmax(0, 1fr); }
+  .cell-img img { width: 100%; height: 100%; object-fit: contain; display: block; }
+  .cell-label { flex: 0 0 auto; text-align: center; font-weight: 800; line-height: 1.18; padding-top: 1.2mm; word-break: keep-all; overflow-wrap: anywhere; }
+  .card-sheet[data-size="big"] .cell-label { font-size: 6.6mm; }
+  .card-sheet[data-size="mid"] .cell-label { font-size: 5mm; }
+  .card-sheet[data-size="small"] .cell-label { font-size: 4.3mm; }
+
+  /* sequence sheet */
+  .seq-sheet { padding: 7mm 8mm 5.5mm; gap: 3.2mm; }
+  .seq-head { flex: 0 0 auto; display: flex; justify-content: space-between; align-items: flex-end; gap: 4mm; border-bottom: 0.55mm solid #E8DFD0; padding-bottom: 2.4mm; }
+  .seq-head h2 { margin: 0; font-size: 7.4mm; font-weight: 800; letter-spacing: -0.02em; line-height: 1.2; }
+  .seq-head h2 .seq-ico { margin-right: 1.2mm; }
+  .seq-meta { flex: 0 0 auto; font-size: 3.5mm; color: #6E6558; font-weight: 700; white-space: nowrap; padding-bottom: 1.2mm; }
+  .seq-rows { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; gap: 3mm; }
+  .seq-row { flex: 1 1 0; min-height: 0; display: flex; align-items: stretch; justify-content: center; }
+  .seq-card {
+    flex: 1 1 0; min-width: 0; display: flex; flex-direction: column;
+    border: 0.7mm solid var(--c, #D8B88C); border-radius: 5mm; padding: 2.4mm 2.6mm 2.4mm; background: #fff; overflow: hidden;
+  }
+  .seq-row.narrow .seq-card { flex: 0 0 calc((100% - 16mm) / 3); }
+  .seq-arrow { flex: 0 0 8mm; display: flex; align-items: center; justify-content: center; font-size: 6mm; font-weight: 900; color: #C98A4B; }
+  .row-down { flex: 0 0 auto; text-align: center; font-size: 5mm; line-height: 0.9; font-weight: 900; color: #C98A4B; margin: -1.4mm 0; }
+  .seq-top { flex: 0 0 auto; display: flex; justify-content: space-between; align-items: center; gap: 1mm; }
+  .seq-num {
+    width: 9mm; height: 9mm; border-radius: 50%; background: var(--c, #D8B88C); color: #4A3A22;
+    display: flex; align-items: center; justify-content: center; font-size: 5.4mm; font-weight: 900; line-height: 1;
+  }
+  .seq-check { display: inline-flex; align-items: center; gap: 1.2mm; font-size: 3.2mm; font-weight: 800; color: #5A5145; }
+  .seq-check .chk { display: block; width: 5mm; height: 5mm; border: 0.5mm solid #6B6355; border-radius: 1.2mm; background: #fff; }
+  .seq-img { flex: 1 1 0; min-height: 0; display: grid; grid-template-rows: minmax(0, 1fr); padding: 1.2mm 0 0.6mm; }
+  .seq-img img { width: 100%; height: 100%; object-fit: contain; display: block; }
+  .seq-label { flex: 0 0 auto; text-align: center; font-weight: 800; line-height: 1.2; word-break: keep-all; padding-top: 1mm; font-size: 5.1mm; }
+  .seq-sheet[data-count="4"] .seq-label { font-size: 6.2mm; }
+  .seq-sheet[data-count="4"] .seq-row.narrow .seq-card { flex: 1 1 0; }
+  .seq-sheet[data-count="4"] .seq-rows { flex-direction: column; }
+  .aac-strip { flex: 0 0 auto; border-top: 0.5mm dashed #C9BDA9; padding-top: 2.4mm; }
+  .aac-title { font-size: 4.2mm; font-weight: 800; margin-bottom: 1.8mm; }
+  .aac-title small { font-weight: 700; color: #6E6558; font-size: 3.3mm; margin-left: 1mm; }
+  .aac-row { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 2mm; }
+  .aac-cell { border: 0.55mm solid #4A4438; border-radius: 3mm; display: flex; flex-direction: column; align-items: center; gap: 0.8mm; padding: 1.4mm 0.8mm 1.3mm; background: #fff; }
+  .aac-img { width: 100%; height: 15mm; display: grid; grid-template-rows: minmax(0, 1fr); }
+  .aac-img img { width: 100%; height: 100%; object-fit: contain; }
+  .aac-cell span { font-size: 3.25mm; font-weight: 900; white-space: nowrap; letter-spacing: -0.02em; }
+
+  /* ── modal ── */
+  .modal { position: fixed; inset: 0; z-index: 1000; background: rgba(44, 34, 22, .52); display: flex; align-items: center; justify-content: center; padding: 18px; }
+  .modal-panel { width: min(1400px, 100%); height: min(940px, 100%); background: var(--paper); border-radius: 22px; box-shadow: 0 20px 60px rgba(30, 20, 10, .35); display: flex; flex-direction: column; overflow: hidden; }
+  .modal-head { flex: 0 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 12px 16px; border-bottom: 1px solid var(--line); }
+  .modal-head h2 { margin: 0; font-size: 19px; font-weight: 800; letter-spacing: -0.01em; }
+  .modal-head-actions { display: flex; align-items: center; gap: 10px; }
+  .modal-head-actions span { font-size: 13px; color: var(--muted); font-weight: 700; }
+  .close { width: 36px; height: 36px; border-radius: 50%; border: 1.5px solid var(--line); background: #fff; font-size: 16px; font-weight: 800; cursor: pointer; color: var(--ink); }
+  .modal-body { flex: 1 1 auto; min-height: 0; display: flex; }
+  .panel { width: 372px; flex: 0 0 372px; overflow-y: auto; padding: 14px 16px 20px; border-right: 1px solid var(--line); display: flex; flex-direction: column; gap: 14px; }
+  .panel h3 { margin: 0 0 8px; font-size: 13.5px; font-weight: 800; color: var(--muted); letter-spacing: 0; }
+  .seg { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+  .seg button { border: 1.5px solid var(--line); background: #fff; border-radius: 12px; padding: 8px 4px; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 2px; color: var(--ink); }
+  .seg button b { font-size: 13.5px; font-weight: 800; }
+  .seg button span { font-size: 11px; color: var(--muted); font-weight: 700; }
+  .seg button[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-soft); }
+  .seg button[aria-pressed="true"] b { color: #A44A18; }
+  .opts { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }
+  .opt { display: flex; align-items: center; gap: 7px; border: 1.5px solid var(--line); border-radius: 11px; padding: 8px 10px; font-weight: 800; font-size: 13.5px; cursor: pointer; background: #fff; }
+  .opt input { width: 18px; height: 18px; accent-color: var(--accent); margin: 0; }
+  .basket-list { display: flex; flex-direction: column; gap: 6px; }
+  .basket-item { display: flex; align-items: center; gap: 6px; background: #fff; border: 1.5px solid var(--line); border-radius: 12px; padding: 5px 6px; }
+  .basket-item img { width: 36px; height: 36px; object-fit: contain; flex: 0 0 36px; border-radius: 8px; background: #fff; }
+  .basket-item .lbl-input { flex: 1 1 auto; min-width: 0; border: 1.5px solid transparent; background: #FBF7EF; border-radius: 8px; padding: 7px 8px; font: inherit; font-size: 14px; font-weight: 800; color: var(--ink); }
+  .basket-item .lbl-input:focus { outline: none; border-color: var(--accent); background: #fff; }
+  .basket-item .lbl-input.custom { border-color: var(--blue); background: var(--blue-soft); }
+  .icon-btn { flex: 0 0 auto; width: 30px; height: 30px; border-radius: 9px; border: 1.5px solid var(--line); background: #fff; cursor: pointer; font-size: 13px; font-weight: 800; color: var(--muted); padding: 0; }
+  .icon-btn:hover { border-color: #D8B992; color: var(--ink); }
+  .icon-btn:disabled { opacity: .3; }
+  .list-empty { font-size: 13px; color: var(--muted); font-weight: 700; border: 1.5px dashed #D6C8B2; border-radius: 12px; padding: 14px; text-align: center; line-height: 1.5; }
+  .list-btns { display: flex; gap: 6px; }
+  .list-btns .btn { flex: 1; padding: 8px 8px; font-size: 13px; }
+  .tip { margin: 0; font-size: 12.5px; line-height: 1.6; color: var(--muted); font-weight: 600; }
+  .tip b { color: var(--ink); }
+  .preview-col { flex: 1 1 auto; min-width: 0; overflow-y: auto; background: #E9E4DA; padding: 18px; }
+  .preview-host { display: flex; flex-direction: column; gap: 18px; }
+  .preview-empty { max-width: 420px; margin: 40px auto; background: var(--paper); border: 1.5px dashed #CDBFA8; border-radius: 18px; padding: 28px 20px; text-align: center; color: var(--muted); font-weight: 700; line-height: 1.65; }
+
+  @media (max-width: 860px) {
+    .modal { padding: 0; }
+    .modal-panel { height: 100%; border-radius: 0; }
+    .modal-body { flex-direction: column; overflow-y: auto; }
+    .panel { width: 100%; flex: none; overflow: visible; border-right: none; border-bottom: 1px solid var(--line); }
+    .preview-col { overflow: visible; padding: 12px; }
+  }
+  @media (max-width: 480px) {
+    .card-grid { grid-template-columns: repeat(auto-fill, minmax(132px, 1fr)); gap: 10px; }
+    .pcard .name { font-size: 14.5px; }
+    .seq-grid { grid-template-columns: 1fr; }
+  }
+
+  /* ── print ── */
+  @page { size: A4 portrait; margin: 0; }
+  #printRoot { display: none; }
+  @media print {
+    html, body { margin: 0 !important; padding: 0 !important; background: #fff !important; }
+    body > *:not(#printRoot) { display: none !important; }
+    #printRoot { display: block !important; }
+    #printRoot .sheet { box-shadow: none !important; transform: none !important; margin: 0 !important; break-after: page; page-break-after: always; }
+    #printRoot .sheet:last-child { break-after: auto; page-break-after: auto; }
+    * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+  }
+</style>
+</head>
+<body data-tab="all">
+
+<div id="app">
+  <header class="topbar">
+    <div class="brand">
+      <h1>🎨 다미 그림카드 제작소</h1>
+      <span class="pill">1탄 · 일상·자조 24장</span>
+    </div>
+    <a class="home" href="../">← 수업 게임·교구 모음</a>
+  </header>
+
+  <main class="wrap">
+    <p class="intro">
+      <b>일상·자조 그림상징 24장</b>이에요. 그림을 눌러 골라 담고, 크기·글자·가위선을 골라 <b>A4로 바로 인쇄</b>하세요.
+      순서 활동표 탭에서는 24장 그림으로 만든 <b>4가지 루틴</b>을 AAC 표현과 함께 인쇄할 수 있어요.
+      <br><small>그림은 오리지널 수채화·색연필풍 일러스트 · 고른 카드와 라벨은 이 기기에만 저장돼요.</small>
+    </p>
+
+    <nav class="tabs" id="tabs" role="tablist" aria-label="그림카드 분류">
+      <button class="tab" role="tab" data-tab="all" aria-selected="true">전체 (24)</button>
+      <button class="tab" role="tab" data-tab="wash" aria-selected="false">씻기·위생 (6)</button>
+      <button class="tab" role="tab" data-tab="toilet" aria-selected="false">화장실 (6)</button>
+      <button class="tab" role="tab" data-tab="clothes" aria-selected="false">옷·신발 (6)</button>
+      <button class="tab" role="tab" data-tab="meal" aria-selected="false">식사·정리 (6)</button>
+      <button class="tab" role="tab" data-tab="seq" aria-selected="false">순서 활동표</button>
+    </nav>
+
+    <div class="search-row" id="searchRow">
+      <div class="search-box">
+        <span aria-hidden="true">🔍</span>
+        <input id="search" type="search" placeholder="그림카드 검색 (예: 양치, 바지, 정리)" autocomplete="off" aria-label="그림카드 검색">
+      </div>
+      <button class="btn ghost" id="onlySelBtn" type="button">내 선택 보기 (0)</button>
+    </div>
+
+    <section id="cardView" class="view">
+      <div id="cardGrid" class="card-grid"></div>
+      <div id="emptyState" class="empty" hidden></div>
+    </section>
+
+    <section id="seqView" class="view" hidden>
+      <div class="seq-toolbar">
+        <label class="switch"><input type="checkbox" id="aacToggle" checked> 수업 표현 AAC <span class="tip">(하단 6칸 상징)</span></label>
+        <button class="btn blue" id="printAllSeq" type="button">🖨️ 순서 활동표 4장 한 번에 A4 인쇄</button>
+      </div>
+      <div id="seqGrid" class="seq-grid"></div>
+    </section>
+  </main>
+
+  <div class="basket-bar" id="basketBar">
+    <div class="basket-info">
+      <span aria-hidden="true">🛒</span>
+      <span>고른 그림카드 <strong id="selCount">0장</strong></span>
+      <span class="thumbs" id="selThumbs" aria-hidden="true"></span>
+    </div>
+    <div class="basket-btns">
+      <button class="btn ghost" id="selAllBtn" type="button">전체 담기</button>
+      <button class="btn ghost" id="clearBtn" type="button">바구니 비우기</button>
+      <button class="btn primary" id="openPreviewBtn" type="button">🖨️ 인쇄 미리보기</button>
+    </div>
+  </div>
+</div>
+
+<div id="modal" class="modal" hidden>
+  <div class="modal-panel" role="dialog" aria-modal="true" aria-label="A4 인쇄 미리보기">
+    <div class="modal-head">
+      <h2>🖨️ A4 인쇄 미리보기</h2>
+      <div class="modal-head-actions">
+        <span id="previewSummary"></span>
+        <button class="close" id="closeModal" type="button" aria-label="닫기">✕</button>
+      </div>
+    </div>
+    <div class="modal-body">
+      <aside class="panel">
+        <div>
+          <h3>카드 크기</h3>
+          <div class="seg" id="sizeSeg" role="group" aria-label="카드 크기">
+            <button type="button" data-size="big" aria-pressed="false"><b>큰 카드</b><span>2×2 · 4칸/장</span></button>
+            <button type="button" data-size="mid" aria-pressed="true"><b>보통</b><span>3×3 · 9칸/장</span></button>
+            <button type="button" data-size="small" aria-pressed="false"><b>작은 카드</b><span>3×4 · 12칸/장</span></button>
+          </div>
+        </div>
+        <div>
+          <h3>인쇄 옵션</h3>
+          <div class="opts">
+            <label class="opt"><input type="checkbox" id="optLabel" checked> 글자 보이기</label>
+            <label class="opt"><input type="checkbox" id="optCut" checked> 가위선</label>
+            <label class="opt"><input type="checkbox" id="optPage" checked> 쪽 번호</label>
+          </div>
+        </div>
+        <div>
+          <h3>고른 그림카드 <span id="listCount"></span> · 라벨 고치기</h3>
+          <div class="basket-list" id="basketList"></div>
+          <div class="list-btns" style="margin-top:8px">
+            <button class="btn ghost" id="modalAllBtn" type="button">전체 담기</button>
+            <button class="btn ghost" id="modalClearBtn" type="button">바구니 비우기</button>
+          </div>
+        </div>
+        <button class="btn primary big" id="printBtn" type="button">🖨️ A4 인쇄 / PDF 저장</button>
+        <p class="tip">인쇄 창에서 <b>여백 없음</b>, <b>배경 그래픽</b>을 켜면 가장 깔끔해요. PDF로 저장하려면 대상을 <b>‘PDF로 저장’</b>으로 골라요.</p>
+      </aside>
+      <div class="preview-col" id="previewCol">
+        <div id="previewHost" class="preview-host"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="printRoot"></div>
+
+<script>
+(function () {
+  'use strict';
+
+  /* ─────────────── data ─────────────── */
+  var CATS = {
+    wash:    { label: '씻기·위생' },
+    toilet:  { label: '화장실' },
+    clothes: { label: '옷·신발' },
+    meal:    { label: '식사·정리' }
+  };
+
+  var CARDS = [
+    { id: 'c01', name: '손 씻기',        cat: 'wash',    kw: '손 씻기 씻다 비누 물 거품' },
+    { id: 'c02', name: '세수하기',       cat: 'wash',    kw: '세수 얼굴 물 닦기' },
+    { id: 'c03', name: '양치하기',       cat: 'wash',    kw: '양치 칫솔 치약 이닦기' },
+    { id: 'c04', name: '머리 감기',      cat: 'wash',    kw: '머리 감기 샴푸' },
+    { id: 'c05', name: '수건으로 닦기',  cat: 'wash',    kw: '수건 닦기 얼굴 손' },
+    { id: 'c06', name: '로션 바르기',    cat: 'wash',    kw: '로션 크림 바르기' },
+    { id: 'c07', name: '바지 내리기',    cat: 'toilet',  kw: '바지 내리기 화장실 옷' },
+    { id: 'c08', name: '변기에 앉기',    cat: 'toilet',  kw: '변기 앉기 쉬 응가 화장실' },
+    { id: 'c09', name: '휴지로 닦기',    cat: 'toilet',  kw: '휴지 닦기 화장실' },
+    { id: 'c10', name: '휴지 버리기',    cat: 'toilet',  kw: '휴지 버리기 휴지통 화장실' },
+    { id: 'c11', name: '물 내리기',      cat: 'toilet',  kw: '물 내리기 변기 버튼 화장실' },
+    { id: 'c12', name: '바지 올리기',    cat: 'toilet',  kw: '바지 올리기 화장실 옷' },
+    { id: 'c13', name: '티셔츠 입기',    cat: 'clothes', kw: '티셔츠 입기 옷 상의' },
+    { id: 'c14', name: '바지 입기',      cat: 'clothes', kw: '바지 입기 옷 하의' },
+    { id: 'c15', name: '양말 신기',      cat: 'clothes', kw: '양말 신기' },
+    { id: 'c16', name: '신발 신기',      cat: 'clothes', kw: '신발 신기 운동화' },
+    { id: 'c17', name: '지퍼 올리기',    cat: 'clothes', kw: '지퍼 올리기 잠그기 옷' },
+    { id: 'c18', name: '옷 벗기',        cat: 'clothes', kw: '옷 벗기 스웨터' },
+    { id: 'c19', name: '숟가락 먹기',    cat: 'meal',    kw: '숟가락 먹기 밥 식사' },
+    { id: 'c20', name: '컵으로 마시기',  cat: 'meal',    kw: '컵 마시기 물 우유 음료' },
+    { id: 'c21', name: '입 닦기',        cat: 'meal',    kw: '입 닦기 냅킨 휴지' },
+    { id: 'c22', name: '그릇 정리하기',  cat: 'meal',    kw: '그릇 정리 설거지 식사' },
+    { id: 'c23', name: '장난감 정리하기', cat: 'meal',   kw: '장난감 정리 정돈' },
+    { id: 'c24', name: '가방 챙기기',    cat: 'meal',    kw: '가방 챙기기 외출 준비' }
+  ];
+  var CARD_BY_ID = {};
+  CARDS.forEach(function (c) { CARD_BY_ID[c.id] = c; });
+
+  var SIZES = {
+    big:   { cols: 2, rows: 2, per: 4,  name: '큰 카드' },
+    mid:   { cols: 3, rows: 3, per: 9,  name: '보통' },
+    small: { cols: 3, rows: 4, per: 12, name: '작은 카드' }
+  };
+
+  var SEQ_CARD_COLORS = ['#D8B88C', '#F2D36B', '#A9D18E', '#E8A6BD'];
+
+  var SEQS = [
+    { id: 'toilet6', num: '①', ico: '🚽', title: '화장실 이용 6단계', steps: ['c07', 'c08', 'c09', 'c10', 'c11', 'c12'] },
+    { id: 'out4',    num: '②', ico: '🎒', title: '외출 준비 4단계',   steps: ['c14', 'c15', 'c16', 'c24'] },
+    { id: 'meal4',   num: '③', ico: '🍚', title: '식사 마치고 정리하기 4단계', steps: ['c19', 'c20', 'c21', 'c22'] },
+    { id: 'wash5',   num: '④', ico: '🛁', title: '씻기 루틴 5단계', steps: ['c04', 'c02', 'c03', 'c05', 'c06'] }
+  ];
+  var SEQ_BY_ID = {};
+  SEQS.forEach(function (s) { SEQ_BY_ID[s.id] = s; });
+
+  var AAC = [
+    { img: 'aac_help.webp', label: '도와주세요' },
+    { img: 'aac_more.webp', label: '더 해요' },
+    { img: 'aac_done.webp', label: '다 했어요' },
+    { img: 'aac_wait.webp', label: '기다려요' },
+    { img: 'aac_like.webp', label: '좋아요' },
+    { img: 'aac_stop.webp', label: '그만할래요' }
+  ];
+
+  /* ─────────────── state ─────────────── */
+  var STORAGE_KEY = 'damiCards.v1';
+  var state = {
+    selected: [],
+    labels: {},
+    size: 'mid',
+    showLabel: true,
+    cutlines: true,
+    pageNum: true,
+    aac: true,
+    tab: 'all',
+    query: '',
+    onlySelected: false
+  };
+
+  function loadState() {
+    try {
+      var raw = localStorage.getItem(STORAGE_KEY);
+      if (!raw) return;
+      var s = JSON.parse(raw);
+      if (Array.isArray(s.selected)) state.selected = s.selected.filter(function (id) { return CARD_BY_ID[id]; });
+      if (s.labels && typeof s.labels === 'object') {
+        Object.keys(s.labels).forEach(function (k) {
+          if (CARD_BY_ID[k] && typeof s.labels[k] === 'string') state.labels[k] = s.labels[k].slice(0, 20);
+        });
+      }
+      if (s.size && SIZES[s.size]) state.size = s.size;
+      if (typeof s.showLabel === 'boolean') state.showLabel = s.showLabel;
+      if (typeof s.cutlines === 'boolean') state.cutlines = s.cutlines;
+      if (typeof s.pageNum === 'boolean') state.pageNum = s.pageNum;
+      if (typeof s.aac === 'boolean') state.aac = s.aac;
+    } catch (e) { /* ignore */ }
+  }
+  function saveState() {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify({
+        selected: state.selected, labels: state.labels, size: state.size,
+        showLabel: state.showLabel, cutlines: state.cutlines, pageNum: state.pageNum, aac: state.aac
+      }));
+    } catch (e) { /* ignore */ }
+  }
+
+  function labelOf(id) {
+    var t = state.labels[id];
+    return (t && t.trim()) ? t : CARD_BY_ID[id].name;
+  }
+  function isSelected(id) { return state.selected.indexOf(id) !== -1; }
+  function selectedCards() {
+    return state.selected.map(function (id) { return CARD_BY_ID[id]; }).filter(Boolean);
+  }
+
+  /* ─────────────── dom helpers ─────────────── */
+  function $(sel, root) { return (root || document).querySelector(sel); }
+  function $all(sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); }
+  function el(tag, cls, text) {
+    var n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (text != null) n.textContent = text;
+    return n;
+  }
+  function img(src, alt) {
+    var im = document.createElement('img');
+    im.src = src; im.alt = alt || ''; im.decoding = 'async'; im.draggable = false;
+    return im;
+  }
+
+  /* ─────────────── card grid ─────────────── */
+  var tabsEl = $('#tabs');
+  var gridEl = $('#cardGrid');
+  var emptyEl = $('#emptyState');
+  var searchEl = $('#search');
+  var onlySelBtn = $('#onlySelBtn');
+  var cardView = $('#cardView');
+  var seqView = $('#seqView');
+
+  function visibleCards() {
+    var q = state.query.replace(/\s+/g, '').toLowerCase();
+    return CARDS.filter(function (c) {
+      if (state.tab !== 'all' && state.tab !== 'seq' && c.cat !== state.tab) return false;
+      if (state.onlySelected && !isSelected(c.id)) return false;
+      if (!q) return true;
+      var hay = (c.name + CATS[c.cat].label + c.kw).replace(/\s+/g, '').toLowerCase();
+      return hay.indexOf(q) !== -1;
+    });
+  }
+
+  function renderGrid() {
+    var list = visibleCards();
+    gridEl.innerHTML = '';
+    list.forEach(function (c) {
+      var b = el('button', 'pcard');
+      b.type = 'button';
+      b.setAttribute('role', 'checkbox');
+      b.setAttribute('aria-checked', isSelected(c.id) ? 'true' : 'false');
+      b.dataset.id = c.id;
+      var chk = el('span', 'check'); chk.setAttribute('aria-hidden', 'true');
+      var th = el('div', 'thumb');
+      th.appendChild(img('img/' + c.id + '.webp', c.name));
+      var tag = el('div', 'cat-tag', CATS[c.cat].label);
+      var nm = el('div', 'name', labelOf(c.id));
+      b.appendChild(chk); b.appendChild(th); b.appendChild(tag); b.appendChild(nm);
+      gridEl.appendChild(b);
+    });
+    if (!list.length) {
+      emptyEl.hidden = false;
+      if (state.onlySelected && !state.selected.length) {
+        emptyEl.textContent = '아직 담은 그림카드가 없어요. 그림을 눌러 골라 담아 보세요.';
+      } else if (state.query) {
+        emptyEl.textContent = '🔍 “‘' + state.query + '”에 맞는 그림카드가 없어요.';
+      } else {
+        emptyEl.textContent = '보여 줄 그림카드가 없어요.';
+      }
+    } else {
+      emptyEl.hidden = true;
+    }
+  }
+
+  function updateBasket() {
+    var n = state.selected.length;
+    $('#selCount').textContent = n + '장';
+    var thumbs = $('#selThumbs');
+    thumbs.innerHTML = '';
+    state.selected.slice(0, 4).forEach(function (id) {
+      thumbs.appendChild(img('img/' + id + '.webp', ''));
+    });
+    if (n > 4) thumbs.appendChild(el('small', '', '+' + (n - 4)));
+    onlySelBtn.textContent = (state.onlySelected ? '전체 보기 (24)' : '내 선택 보기 (' + n + ')');
+    onlySelBtn.classList.toggle('active', state.onlySelected);
+  }
+
+  function setTab(tab) {
+    state.tab = tab;
+    document.body.dataset.tab = tab;
+    $all('.tab', tabsEl).forEach(function (t) {
+      t.setAttribute('aria-selected', t.dataset.tab === tab ? 'true' : 'false');
+    });
+    var isSeq = tab === 'seq';
+    cardView.hidden = isSeq;
+    seqView.hidden = !isSeq;
+    if (isSeq) {
+      renderSeqView();
+    } else {
+      renderGrid();
+    }
+  }
+
+  tabsEl.addEventListener('click', function (e) {
+    var t = e.target.closest('.tab');
+    if (t) setTab(t.dataset.tab);
+  });
+
+  gridEl.addEventListener('click', function (e) {
+    var b = e.target.closest('.pcard');
+    if (!b) return;
+    var id = b.dataset.id;
+    var i = state.selected.indexOf(id);
+    if (i === -1) state.selected.push(id); else state.selected.splice(i, 1);
+    saveState();
+    renderGrid();
+    updateBasket();
+  });
+
+  searchEl.addEventListener('input', function () {
+    state.query = searchEl.value;
+    renderGrid();
+  });
+
+  onlySelBtn.addEventListener('click', function () {
+    state.onlySelected = !state.onlySelected;
+    renderGrid();
+    updateBasket();
+  });
+
+  $('#selAllBtn').addEventListener('click', function () {
+    state.selected = CARDS.map(function (c) { return c.id; });
+    saveState(); renderGrid(); updateBasket();
+    if (!modalEl.hidden) { renderBasketList(); renderPreview(); }
+  });
+  $('#clearBtn').addEventListener('click', function () {
+    state.selected = [];
+    saveState(); renderGrid(); updateBasket();
+    if (!modalEl.hidden) { renderBasketList(); renderPreview(); }
+  });
+  $('#openPreviewBtn').addEventListener('click', openModal);
+
+  /* ─────────────── sheet builders ─────────────── */
+  function buildCardSheets(cards, opts) {
+    var cfg = SIZES[opts.size];
+    var per = cfg.per;
+    var total = Math.max(1, Math.ceil(cards.length / per));
+    var sheets = [];
+    for (var p = 0; p < total; p++) {
+      var chunk = cards.slice(p * per, p * per + per);
+      var sheet = el('div', 'sheet card-sheet');
+      sheet.dataset.size = opts.size;
+      sheet.style.setProperty('--cols', cfg.cols);
+      sheet.style.setProperty('--rows', cfg.rows);
+      if (!opts.cutlines) sheet.classList.add('nocut');
+      var grid = el('div', 'sheet-grid');
+      chunk.forEach(function (c) {
+        var cell = el('div', 'cell');
+        var ib = el('div', 'cell-img');
+        ib.appendChild(img('img/' + c.id + '.webp', c.name));
+        cell.appendChild(ib);
+        if (opts.showLabel) cell.appendChild(el('div', 'cell-label', labelOf(c.id)));
+        grid.appendChild(cell);
+      });
+      var foot = el('div', 'sheet-foot');
+      foot.appendChild(el('span', '', '다미 그림카드 제작소 · 1탄 일상·자조'));
+      var pn = el('span', 'pageno', (p + 1) + ' / ' + total);
+      if (!opts.pageNum) pn.style.visibility = 'hidden';
+      foot.appendChild(pn);
+      sheet.appendChild(grid);
+      sheet.appendChild(foot);
+      sheets.push(sheet);
+    }
+    return sheets;
+  }
+
+  function splitRows(n) {
+    if (n === 4) return [2, 2];
+    if (n === 5) return [3, 2];
+    if (n === 6) return [3, 3];
+    return [n];
+  }
+
+  function buildSeqSheet(seq, withAac) {
+    var steps = seq.steps.map(function (id) { return CARD_BY_ID[id]; });
+    var sheet = el('div', 'sheet seq-sheet');
+    sheet.dataset.count = steps.length;
+
+    var head = el('div', 'seq-head');
+    var h2 = el('h2');
+    var ico = el('span', 'seq-ico', seq.ico); ico.setAttribute('aria-hidden', 'true');
+    h2.appendChild(ico);
+    h2.appendChild(document.createTextNode(seq.num + ' ' + seq.title));
+    var meta = el('div', 'seq-meta', '이름 ______________   날짜 ______________');
+    head.appendChild(h2); head.appendChild(meta);
+
+    var rows = el('div', 'seq-rows');
+    var rowSizes = splitRows(steps.length);
+    var idx = 0;
+    rowSizes.forEach(function (cnt, rIdx) {
+      var row = el('div', 'seq-row' + (cnt < 3 && steps.length !== 4 ? ' narrow' : ''));
+      var k = cnt;
+      if (steps.length === 4) k = 2;
+      for (var i = 0; i < k; i++) {
+        var c = steps[idx];
+        var card = el('div', 'seq-card');
+        card.style.setProperty('--c', SEQ_CARD_COLORS[(idx) % SEQ_CARD_COLORS.length]);
+        var top = el('div', 'seq-top');
+        top.appendChild(el('div', 'seq-num', String(idx + 1)));
+        var chk = el('div', 'seq-check');
+        chk.appendChild(el('span', 'chk'));
+        chk.appendChild(document.createTextNode('완료'));
+        top.appendChild(chk);
+        var ib = el('div', 'seq-img');
+        ib.appendChild(img('img/' + c.id + '.webp', c.name));
+        var lb = el('div', 'seq-label', c.name);
+        card.appendChild(top); card.appendChild(ib); card.appendChild(lb);
+        row.appendChild(card);
+        idx++;
+        if (i < k - 1) row.appendChild(el('div', 'seq-arrow', '→'));
+      }
+      rows.appendChild(row);
+      if (rIdx < rowSizes.length - 1) rows.appendChild(el('div', 'row-down', '↓'));
+    });
+
+    sheet.appendChild(head);
+    sheet.appendChild(rows);
+
+    if (withAac) {
+      var strip = el('div', 'aac-strip');
+      var tt = el('div', 'aac-title');
+      tt.appendChild(document.createTextNode('수업 시간 나의 표현'));
+      tt.appendChild(el('small', '', '(AAC 상징)'));
+      strip.appendChild(tt);
+      var arow = el('div', 'aac-row');
+      AAC.forEach(function (a) {
+        var cell = el('div', 'aac-cell');
+        var ib2 = el('div', 'aac-img');
+        ib2.appendChild(img('img/' + a.img, a.label));
+        cell.appendChild(ib2);
+        cell.appendChild(el('span', '', a.label));
+        arow.appendChild(cell);
+      });
+      strip.appendChild(arow);
+      sheet.appendChild(strip);
+    }
+    return sheet;
+  }
+
+  /* ─────────────── fit (scaled preview) ─────────────── */
+  var MM = 96 / 25.4; // px per mm at 96dpi
+  function fitAll() {
+    $all('.fit-frame').forEach(function (frame) {
+      var w = frame.clientWidth;
+      if (!w) return;
+      var z = w / (210 * MM);
+      frame.style.setProperty('--z', z.toFixed(4));
+    });
+  }
+  var resizeTimer = null;
+  window.addEventListener('resize', function () {
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(fitAll, 80);
+  });
+
+  function makeFitFrame(sheet) {
+    var frame = el('div', 'fit-frame');
+    var wrap = el('div', 'sheet-wrap');
+    wrap.appendChild(sheet);
+    frame.appendChild(wrap);
+    return frame;
+  }
+
+  /* ─────────────── modal / preview ─────────────── */
+  var modalEl = $('#modal');
+  var listEl = $('#basketList');
+  var previewHost = $('#previewHost');
+
+  function openModal() {
+    modalEl.hidden = false;
+    document.body.style.overflow = 'hidden';
+    renderModal();
+  }
+  function closeModal() {
+    modalEl.hidden = true;
+    document.body.style.overflow = '';
+  }
+  $('#closeModal').addEventListener('click', closeModal);
+  modalEl.addEventListener('click', function (e) { if (e.target === modalEl) closeModal(); });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && !modalEl.hidden) closeModal();
+  });
+
+  function renderModal() {
+    syncSeg();
+    $('#optLabel').checked = state.showLabel;
+    $('#optCut').checked = state.cutlines;
+    $('#optPage').checked = state.pageNum;
+    renderBasketList();
+    renderPreview();
+  }
+
+  function syncSeg() {
+    $all('#sizeSeg button').forEach(function (b) {
+      b.setAttribute('aria-pressed', b.dataset.size === state.size ? 'true' : 'false');
+    });
+  }
+
+  function renderBasketList() {
+    var cards = selectedCards();
+    $('#listCount').textContent = '(' + cards.length + '장)';
+    listEl.innerHTML = '';
+    if (!cards.length) {
+      listEl.appendChild(el('div', 'list-empty', '아직 담은 카드가 없어요. ‘전체 담기’를 누르거나 카드를 골라 주세요.'));
+      updatePreviewSummary();
+      return;
+    }
+    cards.forEach(function (c) {
+      var row = el('div', 'basket-item');
+      row.dataset.id = c.id;
+      row.appendChild(img('img/' + c.id + '.webp', ''));
+      var inp = document.createElement('input');
+      inp.className = 'lbl-input' + (state.labels[c.id] ? ' custom' : '');
+      inp.value = labelOf(c.id);
+      inp.dataset.id = c.id;
+      inp.maxLength = 16;
+      inp.setAttribute('aria-label', c.name + ' 라벨 고치기');
+      inp.placeholder = c.name;
+      row.appendChild(inp);
+      var reset = el('button', 'icon-btn', '↺');
+      reset.type = 'button'; reset.dataset.reset = c.id; reset.title = '원래 이름으로';
+      reset.disabled = !state.labels[c.id];
+      row.appendChild(reset);
+      var rm = el('button', 'icon-btn', '✕');
+      rm.type = 'button'; rm.dataset.remove = c.id; rm.title = '빼기';
+      row.appendChild(rm);
+      listEl.appendChild(row);
+    });
+    updatePreviewSummary();
+  }
+
+  var labelTimer = null;
+  listEl.addEventListener('input', function (e) {
+    var inp = e.target.closest('.lbl-input');
+    if (!inp) return;
+    var id = inp.dataset.id;
+    var v = inp.value.trim().slice(0, 16);
+    if (!v || v === CARD_BY_ID[id].name) delete state.labels[id]; else state.labels[id] = v;
+    inp.classList.toggle('custom', !!state.labels[id]);
+    var resetBtn = listEl.querySelector('[data-reset="' + id + '"]');
+    if (resetBtn) resetBtn.disabled = !state.labels[id];
+    saveState();
+    renderGrid();
+    clearTimeout(labelTimer);
+    labelTimer = setTimeout(renderPreview, 160);
+  });
+  listEl.addEventListener('click', function (e) {
+    var r = e.target.closest('[data-reset]');
+    if (r) {
+      var id = r.dataset.reset;
+      delete state.labels[id];
+      saveState();
+      renderBasketList(); renderPreview(); renderGrid();
+      return;
+    }
+    var x = e.target.closest('[data-remove]');
+    if (x) {
+      var rid = x.dataset.remove;
+      state.selected = state.selected.filter(function (i) { return i !== rid; });
+      saveState();
+      renderGrid(); updateBasket(); renderBasketList(); renderPreview();
+    }
+  });
+
+  $('#sizeSeg').addEventListener('click', function (e) {
+    var b = e.target.closest('button[data-size]');
+    if (!b) return;
+    state.size = b.dataset.size;
+    saveState(); syncSeg(); renderPreview();
+  });
+  $('#optLabel').addEventListener('change', function (e) { state.showLabel = e.target.checked; saveState(); renderPreview(); });
+  $('#optCut').addEventListener('change', function (e) { state.cutlines = e.target.checked; saveState(); renderPreview(); });
+  $('#optPage').addEventListener('change', function (e) { state.pageNum = e.target.checked; saveState(); renderPreview(); });
+
+  $('#modalAllBtn').addEventListener('click', function () {
+    state.selected = CARDS.map(function (c) { return c.id; });
+    saveState(); renderGrid(); updateBasket(); renderBasketList(); renderPreview();
+  });
+  $('#modalClearBtn').addEventListener('click', function () {
+    state.selected = [];
+    saveState(); renderGrid(); updateBasket(); renderBasketList(); renderPreview();
+  });
+
+  function updatePreviewSummary() {
+    var cards = selectedCards();
+    var cfg = SIZES[state.size];
+    var pages = Math.ceil(cards.length / cfg.per);
+    var s = $('#previewSummary');
+    if (!cards.length) { s.textContent = '고른 카드 없음'; return; }
+    s.textContent = cards.length + '장 · ' + cfg.name + ' (' + cfg.cols + '×' + cfg.rows + ') · A4 ' + pages + '쪽';
+  }
+
+  function renderPreview() {
+    updatePreviewSummary();
+    previewHost.innerHTML = '';
+    var cards = selectedCards();
+    var printBtn = $('#printBtn');
+    if (!cards.length) {
+      printBtn.disabled = true;
+      previewHost.appendChild(el('div', 'preview-empty', '담은 그림카드가 없어요.\n왼쪽에서 ‘전체 담기’를 누르거나, 미리보기를 닫고 카드를 골라 주세요.'));
+      return;
+    }
+    printBtn.disabled = false;
+    var sheets = buildCardSheets(cards, state);
+    sheets.forEach(function (sh) { previewHost.appendChild(makeFitFrame(sh)); });
+    requestAnimationFrame(fitAll);
+  }
+
+  $('#printBtn').addEventListener('click', function () {
+    var cards = selectedCards();
+    if (!cards.length) return;
+    var root = $('#printRoot');
+    root.innerHTML = '';
+    buildCardSheets(cards, state).forEach(function (sh) { root.appendChild(sh); });
+    window.print();
+  });
+
+  /* ─────────────── sequence view ─────────────── */
+  var seqGrid = $('#seqGrid');
+  var aacToggle = $('#aacToggle');
+
+  function renderSeqView() {
+    aacToggle.checked = state.aac;
+    seqGrid.innerHTML = '';
+    SEQS.forEach(function (seq) {
+      var item = el('article', 'seq-item');
+      var head = el('div', 'seq-item-head');
+      var box = el('div');
+      box.appendChild(el('h3', '', seq.ico + ' ' + seq.num + ' ' + seq.title));
+      box.appendChild(el('p', '', seq.steps.map(function (id) { return CARD_BY_ID[id].name; }).join(' → ')));
+      head.appendChild(box);
+      var btn = el('button', 'btn primary', '🖨️ A4 인쇄');
+      btn.type = 'button';
+      btn.dataset.printSeq = seq.id;
+      head.appendChild(btn);
+      item.appendChild(head);
+      var sheet = buildSeqSheet(seq, state.aac);
+      item.appendChild(makeFitFrame(sheet));
+      seqGrid.appendChild(item);
+    });
+    requestAnimationFrame(fitAll);
+  }
+
+  aacToggle.addEventListener('change', function () {
+    state.aac = aacToggle.checked;
+    saveState();
+    renderSeqView();
+  });
+
+  seqGrid.addEventListener('click', function (e) {
+    var b = e.target.closest('[data-print-seq]');
+    if (!b) return;
+    var seq = SEQ_BY_ID[b.dataset.printSeq];
+    if (!seq) return;
+    var root = $('#printRoot');
+    root.innerHTML = '';
+    root.appendChild(buildSeqSheet(seq, state.aac));
+    window.print();
+  });
+
+  $('#printAllSeq').addEventListener('click', function () {
+    var root = $('#printRoot');
+    root.innerHTML = '';
+    SEQS.forEach(function (seq) { root.appendChild(buildSeqSheet(seq, state.aac)); });
+    window.print();
+  });
+
+  /* ─────────────── boot ─────────────── */
+  loadState();
+  onlySelBtn.textContent = '내 선택 보기 (0)';
+  renderGrid();
+  updateBasket();
+  setTab('all');
+  window.addEventListener('load', fitAll);
+})();
+</script>
+</body>
+</html>

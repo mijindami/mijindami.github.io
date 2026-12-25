@@ -13,5 +13,6 @@
 - 🚽 우리아이 배변노트 — 외부 링크 (Jihoon Lee · Hayoung Ma 제작, © 2026 Jihoon Lee, Hayoung Ma. All rights reserved.): https://potty-alrimi.vercel.app/
 - 🃏 온 그림카드 제작소 — 외부 링크 (ON FCT LAB 제작, 무료 그림상징 검색·인쇄): https://symbol.onfctlab.com/#/c/community
 - `mind-vocab/` — 😊 마음 어휘 5단계 탐험 (학령기 어휘 치료 수업용)
+- `dami-cards/` — 🎨 다미 그림카드 제작소 1탄: 일상·자조 그림상징 24장 (검색·골라담기·A4 인쇄·순서 활동표)
 
 공개 저장소이므로 아동 이름·센터 내부 자료·개인 기록은 올리지 않습니다.
