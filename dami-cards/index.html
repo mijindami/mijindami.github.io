@@ -624,6 +624,7 @@
     $all('[data-badge="count"]').forEach(function (x) { x.textContent = n + '장'; });
     var only = document.getElementById('catOnlySelBtn'); if (only) only.textContent = (ui.onlySelected ? '전체 보기' : '내 선택만 보기') + ' (' + n + ')';
     var mc = document.getElementById('myCount'); if (mc) mc.textContent = n + '장';
+    var sm = document.getElementById('sideMyCount'); if (sm) sm.textContent = n;
     var src = document.getElementById('pSource');
     if (src) { var o = src.querySelector('option[value="mine"]'); if (o) o.textContent = '내 모음 (' + n + '장)'; }
     var st = document.getElementById('pSeqTarget');
@@ -748,7 +749,7 @@
         '<div class="side-sep">수업 표현</div>' + row('aac', '표현 AAC', AACS.length) +
       '</div>' +
       '<div class="side-card side-links"><a href="#/seq">🪜 순서 활동표 (' + SEQS.length + ')</a>' +
-        '<a href="#/my">🛒 내 모음 (' + state.selected.length + '장)</a><a href="#/print">🖨️ 인쇄 설정</a></div>' +
+        '<a href="#/my">🛒 내 모음 (<span id="sideMyCount">' + state.selected.length + '</span>장)</a><a href="#/print">🖨️ 인쇄 설정</a></div>' +
     '</aside>';
   }
 
@@ -972,9 +973,9 @@
     dlgList = (lastList && lastList.length) ? lastList.slice() : [id];
     dlgIdx = dlgList.indexOf(id);
     if (dlgIdx < 0) { dlgList.push(id); dlgIdx = dlgList.length - 1; }
-    updateDialog();
     dlgEl.hidden = false;
     document.body.style.overflow = 'hidden';
+    updateDialog();
   }
   function closeDialog() {
     if (!dlgEl || dlgEl.hidden) return;
@@ -1126,8 +1127,7 @@
   function buildBoardSheets(cards, editable) {
     if (!cards.length) return [];
     var spec = getBoardSpec();
-    var expanded = [];
-    cards.forEach(function (c) { for (var k = 0; k < state.copies; k++) expanded.push(c); });
+    var expanded = cards.slice();
     var colorIdx = {};
     cards.forEach(function (c, i) { if (colorIdx[c.id] == null) colorIdx[c.id] = i; });
     var totalPages = Math.max(1, Math.ceil(expanded.length / spec.per));
@@ -1143,13 +1143,21 @@
       board.style.gridTemplateColumns = 'repeat(' + spec.cols + ', ' + fmt(spec.S) + 'mm)';
       board.style.gridAutoRows = fmt(spec.S) + 'mm';
       board.style.width = fmt(spec.cols * spec.S) + 'mm';
+      var totalCells = Math.ceil(chunk.length / spec.cols) * spec.cols;
       chunk.forEach(function (c, i) {
         var cell = makeCell(c, spec, editable, colorFor(c, colorIdx), true);
         cell.classList.add('bcell');
-        if (i % spec.cols === spec.cols - 1 || i === chunk.length - 1) cell.classList.add('br-none');
-        if (i + spec.cols >= chunk.length) cell.classList.add('bb-none');
+        if (i % spec.cols === spec.cols - 1) cell.classList.add('br-none');
+        if (i >= totalCells - spec.cols) cell.classList.add('bb-none');
         board.appendChild(cell);
       });
+      for (var bi = chunk.length; bi < totalCells; bi++) {
+        var blank = el('div', 'pcell bcell blank');
+        blank.style.background = '#fff';
+        if (bi % spec.cols === spec.cols - 1) blank.classList.add('br-none');
+        if (bi >= totalCells - spec.cols) blank.classList.add('bb-none');
+        board.appendChild(blank);
+      }
       wrap.appendChild(board);
       sheet.appendChild(wrap);
       sheet.appendChild(makeFoot('그림: 다미 그림카드 제작소 · 의사소통판', p + 1, totalPages));
@@ -1467,7 +1475,7 @@
     if (!res.sheets.length) return '';
     if (res.kind === 'sequence') return res.seq.steps.length + '단계 · 종이 ' + res.sheets.length + '장';
     var spec = res.kind === 'board' ? getBoardSpec() : getCardSpec();
-    var total = res.cards.length * state.copies;
+    var total = res.kind === 'board' ? res.cards.length : res.cards.length * state.copies;
     return '한 장에 ' + spec.cols + '×' + spec.rows + ' = ' + spec.per + '개 · 모두 ' + total + '개 · 종이 ' + res.sheets.length + '장';
   }
 
