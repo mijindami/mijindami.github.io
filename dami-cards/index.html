@@ -632,7 +632,8 @@
       return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m];
     });
   }
-  function imgSrc(c) { return 'img/' + (c.img || (c.id + '.webp')); }
+  var ASSET_V = '3';
+  function imgSrc(c) { return 'img/' + (c.img || (c.id + '.webp')) + '?v=' + ASSET_V; }
   function heroBadgeHtml(c) {
     var h = heroOf(c);
     if (!h) return '';
