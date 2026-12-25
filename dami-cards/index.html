@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>🎨 다미 그림카드 제작소 · 1탄 일상·자조 24장</title>
+<title>🎨 다미 그림카드 제작소 · 일상·자조 남자아이·여자아이 24장 + 화장실 소변·대변 카드</title>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🎨</text></svg>">
 <meta name="description" content="일상·자조 그림상징 24장 + 수업 표현 AAC 6종 — 검색하고 골라 담아 크기·라벨·순서표를 골라 A4로 인쇄하는 수업용 그림카드 제작소">
 <style id="pageStyle">@page { size: A4 portrait; margin: 0; }</style>
@@ -51,7 +51,17 @@
   .nav .cnt { display: inline-flex; align-items: center; justify-content: center; min-width: 20px; height: 20px; padding: 0 5px; border-radius: 999px; background: var(--accent); color: #fff; font-size: 11.5px; font-weight: 900; }
   .home-link { display: inline-flex; align-items: center; gap: 4px; text-decoration: none; color: var(--muted); font-weight: 700; font-size: 13px; padding: 8px 11px; border: 1.5px solid var(--line); border-radius: 999px; background: var(--paper); white-space: nowrap; }
   .home-link:hover { border-color: var(--accent); color: var(--accent); }
-  @media (max-width: 720px) { .brand { font-size: 14px; } .home-link { display: none; } }
+  .hero-toggle { display: inline-flex; align-items: center; gap: 3px; padding: 3px; border: 1.5px solid var(--line); border-radius: 999px; background: #FBF7EF; flex: 0 0 auto; }
+  .hero-toggle .ht-label { font-size: 12px; font-weight: 800; color: var(--muted); padding: 0 3px 0 8px; white-space: nowrap; }
+  .hero-toggle button { border: 0; background: transparent; border-radius: 999px; padding: 7px 10px; font-weight: 800; font-size: 13px; color: var(--muted); cursor: pointer; white-space: nowrap; }
+  .hero-toggle button[aria-pressed="true"] { background: var(--accent); color: #fff; box-shadow: 0 2px 8px rgba(226, 115, 59, .28); }
+  .hero-pick { display: inline-flex; margin: 0 0 14px; background: rgba(255, 255, 255, .8); border-color: #E9D4B9; }
+  .hero-pick button { font-size: 14.5px; padding: 9px 16px; }
+  .hero-tag { font-size: 13px; color: var(--muted); font-weight: 800; margin-left: 6px; }
+  .hero-badge { display: inline-flex; align-items: center; justify-content: center; width: 24px; height: 24px; border-radius: 50%; font-size: 13px; background: #FFF1DE; border: 1px solid #EAD6B7; box-sizing: border-box; }
+  .pcard .hero-badge { position: absolute; top: 8px; left: 8px; z-index: 2; }
+  .my-hero { position: absolute; top: 6px; right: 6px; width: 24px; height: 24px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 13px; background: #FFF1DE; border: 1px solid #EAD6B7; box-sizing: border-box; }
+  @media (max-width: 720px) { .brand { font-size: 14px; } .home-link { display: none; } .hero-toggle .ht-label { display: none; } .hero-toggle button { padding: 6px 8px; font-size: 12px; } }
 
   /* ── buttons / controls ── */
   .btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; border: 1.5px solid var(--line); background: #fff; color: var(--ink); border-radius: 12px; padding: 10px 14px; font-weight: 800; font-size: 14px; cursor: pointer; text-decoration: none; transition: transform .12s, border-color .12s, background .12s; }
@@ -345,6 +355,11 @@
       <a href="#/print" data-route="print">인쇄</a>
       <a href="#/about" data-route="about">사용 안내</a>
     </nav>
+    <div class="hero-toggle" role="group" aria-label="그림 주인공 선택">
+      <span class="ht-label">주인공</span>
+      <button type="button" data-hero="boy" aria-pressed="false">👦 남자아이</button>
+      <button type="button" data-hero="girl" aria-pressed="false">👧 여자아이</button>
+    </div>
     <a class="home-link" href="../">← 수업 게임·교구 모음</a>
   </div>
 </header>
@@ -352,7 +367,7 @@
 <main id="view" class="wrap"></main>
 
 <footer class="site-foot">
-  <p><b>다미 그림카드 제작소</b> · 1탄 일상·자조 24장 · 오리지널 수채화·색연필풍 그림 · 수업·가정용 무료</p>
+  <p><b>다미 그림카드 제작소</b> · 일상·자조 남자아이·여자아이 24장 + 화장실 소변·대변 카드 · 오리지널 수채화·색연필풍 그림 · 수업·가정용 무료</p>
   <p><a href="#/about">이용 안내</a> · <a href="../">수업 게임·교구 모음</a></p>
 </footer>
 
@@ -389,7 +404,12 @@
     aac:     { label: '표현 AAC' }
   };
   var CAT_ORDER = ['wash', 'toilet', 'clothes', 'meal'];
-  var CAT_THUMB = { wash: 'c01', toilet: 'c08', clothes: 'c13', meal: 'c19' };
+  var HEROES = {
+    boy:  { label: '남자아이', ico: '👦', thumb: { wash: 'c01', toilet: 'c08', clothes: 'c13', meal: 'c19' },
+            featured: ['c01', 'c08', 'c13', 'c19', 'c03', 'c11', 'c16', 'c23'] },
+    girl: { label: '여자아이', ico: '👧', thumb: { wash: 'g_c01', toilet: 'g_c08', clothes: 'g_c13', meal: 'g_c19' },
+            featured: ['g_c01', 'g_c08', 'g_c13', 'g_c19', 'g_c03', 'g_c11', 'g_c16', 'g_c23'] }
+  };
 
   var CARDS = [
     { id: 'c01', name: '손 씻기',        cat: 'wash',    kw: '손 씻기 씻다 비누 물 거품' },
@@ -425,7 +445,50 @@
     { id: 'a05', name: '좋아요',     cat: 'aac', kw: '좋아요 좋다', img: 'aac_like.webp' },
     { id: 'a06', name: '그만할래요', cat: 'aac', kw: '그만할래요 그만 멈춰요', img: 'aac_stop.webp' }
   ];
-  var ALL = CARDS.concat(AACS);
+  /* 2탄 여자아이 주인공 24장 (남자아이 c01~c24와 1:1 대응) */
+  var GIRL_CARDS = [
+    { id: 'g_c01', name: '손 씻기',        cat: 'wash',    h: 'girl', kw: '손 씻기 씻다 비누 물 거품' },
+    { id: 'g_c02', name: '세수하기',       cat: 'wash',    h: 'girl', kw: '세수 얼굴 물 닦기' },
+    { id: 'g_c03', name: '양치하기',       cat: 'wash',    h: 'girl', kw: '양치 칫솔 치약 이닦기' },
+    { id: 'g_c04', name: '머리 감기',      cat: 'wash',    h: 'girl', kw: '머리 감기 샴푸' },
+    { id: 'g_c05', name: '수건으로 닦기',  cat: 'wash',    h: 'girl', kw: '수건 닦기 얼굴 손' },
+    { id: 'g_c06', name: '로션 바르기',    cat: 'wash',    h: 'girl', kw: '로션 크림 바르기' },
+    { id: 'g_c07', name: '바지 내리기',    cat: 'toilet',  h: 'girl', kw: '바지 내리기 화장실 옷' },
+    { id: 'g_c08', name: '변기에 앉기',    cat: 'toilet',  h: 'girl', kw: '변기 앉기 쉬 응가 화장실' },
+    { id: 'g_c09', name: '휴지로 닦기',    cat: 'toilet',  h: 'girl', kw: '휴지 닦기 화장실' },
+    { id: 'g_c10', name: '휴지 버리기',    cat: 'toilet',  h: 'girl', kw: '휴지 버리기 휴지통 화장실' },
+    { id: 'g_c11', name: '물 내리기',      cat: 'toilet',  h: 'girl', kw: '물 내리기 변기 버튼 화장실' },
+    { id: 'g_c12', name: '바지 올리기',    cat: 'toilet',  h: 'girl', kw: '바지 올리기 화장실 옷' },
+    { id: 'g_c13', name: '티셔츠 입기',    cat: 'clothes', h: 'girl', kw: '티셔츠 입기 옷 상의' },
+    { id: 'g_c14', name: '바지 입기',      cat: 'clothes', h: 'girl', kw: '바지 입기 옷 하의' },
+    { id: 'g_c15', name: '양말 신기',      cat: 'clothes', h: 'girl', kw: '양말 신기' },
+    { id: 'g_c16', name: '신발 신기',      cat: 'clothes', h: 'girl', kw: '신발 신기 운동화' },
+    { id: 'g_c17', name: '지퍼 올리기',    cat: 'clothes', h: 'girl', kw: '지퍼 올리기 잠그기 옷' },
+    { id: 'g_c18', name: '옷 벗기',        cat: 'clothes', h: 'girl', kw: '옷 벗기 스웨터' },
+    { id: 'g_c19', name: '숟가락 먹기',    cat: 'meal',    h: 'girl', kw: '숟가락 먹기 밥 식사' },
+    { id: 'g_c20', name: '컵으로 마시기',  cat: 'meal',    h: 'girl', kw: '컵 마시기 물 우유 음료' },
+    { id: 'g_c21', name: '입 닦기',        cat: 'meal',    h: 'girl', kw: '입 닦기 냅킨 휴지' },
+    { id: 'g_c22', name: '그릇 정리하기',  cat: 'meal',    h: 'girl', kw: '그릇 정리 설거지 식사' },
+    { id: 'g_c23', name: '장난감 정리하기', cat: 'meal',   h: 'girl', kw: '장난감 정리 정돈' },
+    { id: 'g_c24', name: '가방 챙기기',    cat: 'meal',    h: 'girl', kw: '가방 챙기기 외출 준비' }
+  ];
+  /* 화장실 소변·대변 구분 전용 카드 */
+  var BOY_TOILET = [
+    { id: 'b_t01', name: '뚜껑 올리기',   cat: 'toilet', h: 'boy',  kw: '뚜껑 올리기 변기 화장실 소변 대변' },
+    { id: 'b_t02', name: '변기 앞에 서기', cat: 'toilet', h: 'boy',  kw: '변기 앞에 서기 서다 화장실 소변' },
+    { id: 'b_t03', name: '소변 보기',     cat: 'toilet', h: 'boy',  kw: '소변 보기 쉬 오줌 서서 화장실' },
+    { id: 'b_t04', name: '뚜껑 닫기',     cat: 'toilet', h: 'boy',  kw: '뚜껑 닫기 변기 화장실' },
+    { id: 'b_t05', name: '대변 보기',     cat: 'toilet', h: 'boy',  kw: '대변 보기 응가 똥 화장실' }
+  ];
+  var GIRL_TOILET = [
+    { id: 'g_t01', name: '소변 보기',     cat: 'toilet', h: 'girl', kw: '소변 보기 쉬 오줌 화장실' },
+    { id: 'g_t02', name: '대변 보기',     cat: 'toilet', h: 'girl', kw: '대변 보기 응가 똥 화장실' },
+    { id: 'g_t03', name: '휴지 뜯기',     cat: 'toilet', h: 'girl', kw: '휴지 뜯기 화장실 종이' },
+    { id: 'g_t04', name: '뚜껑 닫기',     cat: 'toilet', h: 'girl', kw: '뚜껑 닫기 변기 화장실' }
+  ];
+  var BOY_POOL = CARDS.concat(BOY_TOILET);
+  var GIRL_POOL = GIRL_CARDS.concat(GIRL_TOILET);
+  var ALL = BOY_POOL.concat(GIRL_POOL, AACS);
   var CARD_BY_ID = {};
   ALL.forEach(function (c) { CARD_BY_ID[c.id] = c; });
 
@@ -436,30 +499,47 @@
   };
   var PASTEL = ['#FFF1DE', '#E6F1FF', '#E7F6E9', '#FFF5C9', '#FFEAF1', '#EFEAFF'];
   var HOME_FEATURED = ['c01', 'c08', 'c13', 'c19', 'c03', 'c11', 'c16', 'c23'];
-  var SEARCH_CHIPS = ['양치', '화장실', '손 씻기', '신발', '정리', '도와주세요'];
+  var SEARCH_CHIPS = ['양치', '화장실', '소변', '대변', '손 씻기', '신발', '정리', '도와주세요'];
 
   var SEQ_CARD_COLORS = ['#D8B88C', '#F2D36B', '#A9D18E', '#E8A6BD'];
   var SEQS = [
-    { id: 'toilet6', num: '①', ico: '🚽', title: '화장실 이용 6단계', steps: ['c07', 'c08', 'c09', 'c10', 'c11', 'c12'] },
-    { id: 'out4',    num: '②', ico: '🎒', title: '외출 준비 4단계',   steps: ['c14', 'c15', 'c16', 'c24'] },
-    { id: 'meal4',   num: '③', ico: '🍚', title: '식사 마치고 정리하기 4단계', steps: ['c19', 'c20', 'c21', 'c22'] },
-    { id: 'wash5',   num: '④', ico: '🛁', title: '씻기 루틴 5단계', steps: ['c04', 'c02', 'c03', 'c05', 'c06'] }
+    { id: 'pee_b', num: '①', ico: '🚹', title: '소변 보기 (남자아이)', fixed: 'boy',
+      steps: ['b_t01', 'b_t02', 'c07', 'b_t03', 'c12', 'b_t04', 'c11', 'c01'] },
+    { id: 'pee_g', num: '②', ico: '🚺', title: '소변 보기 (여자아이)', fixed: 'girl',
+      steps: ['g_c07', 'g_c08', 'g_t01', 'g_t03', 'g_c09', 'g_c10', 'g_c12', 'g_c11', 'g_c01'] },
+    { id: 'poop',  num: '③', ico: '🚽', title: '대변 보기', stepsByHero: {
+        boy:  ['c07', 'c08', 'b_t05', 'c09', 'c10', 'c12', 'b_t04', 'c11', 'c01'],
+        girl: ['g_c07', 'g_c08', 'g_t02', 'g_c09', 'g_c10', 'g_c12', 'g_t04', 'g_c11', 'g_c01'] } },
+    { id: 'out4',  num: '④', ico: '🎒', title: '외출 준비 4단계', stepsByHero: {
+        boy:  ['c14', 'c15', 'c16', 'c24'], girl: ['g_c14', 'g_c15', 'g_c16', 'g_c24'] } },
+    { id: 'meal4', num: '⑤', ico: '🍚', title: '식사 마치고 정리하기 4단계', stepsByHero: {
+        boy:  ['c19', 'c20', 'c21', 'c22'], girl: ['g_c19', 'g_c20', 'g_c21', 'g_c22'] } },
+    { id: 'wash5', num: '⑥', ico: '🛁', title: '씻기 루틴 5단계', stepsByHero: {
+        boy:  ['c04', 'c02', 'c03', 'c05', 'c06'], girl: ['g_c04', 'g_c02', 'g_c03', 'g_c05', 'g_c06'] } }
   ];
   var SEQ_BY_ID = {};
   SEQS.forEach(function (s) { SEQ_BY_ID[s.id] = s; });
+
+  function heroOf(c) { if (!c) return null; if (c.h) return c.h; if (c.cat === 'aac') return null; return 'boy'; }
+  function heroPool(h) { return h === 'girl' ? GIRL_POOL : BOY_POOL; }
+  function heroDaily(h) { return h === 'girl' ? GIRL_CARDS : CARDS; }
+  function seqSteps(s) { return s.steps ? s.steps : s.stepsByHero[state.hero]; }
+  function seqTitle(s) { return s.id === 'poop' ? '대변 보기 (' + HEROES[state.hero].label + ')' : s.title; }
+  function seqHeroOf(s) { return s.fixed || state.hero; }
 
   /* ─────────────── state ─────────────── */
   var STORAGE_KEY = 'damiCards.v1';
   var FOOT_MM = 5.6;
   var PAGE_TRIM = 0.4;
   var state = {
+    hero: 'boy',
     selected: [], labels: {}, colName: '내 모음',
     format: 'cards', source: 'mine',
     sizeMode: 'auto', autoSize: 'mid', customSize: 50,
     labelPos: 'below', labelScale: 'normal',
     bg: 'white', oneColor: '#FFF3D6', border: 'cut',
     gapX: 3, gapY: 3, landscape: false, margin: 5, copies: 1,
-    seqTarget: 'toilet6', seqDir: 'row', seqNum: true, seqArrow: true, seqTitle: true, seqAac: true,
+    seqTarget: 'pee_b', seqDir: 'row', seqNum: true, seqArrow: true, seqTitle: true, seqAac: true,
     pageNum: true, myView: 'cards'
   };
   var ui = { query: '', onlySelected: false };
@@ -476,6 +556,7 @@
       if (!raw) return;
       var s = JSON.parse(raw);
       if (!s || typeof s !== 'object') return;
+      if (s.hero === 'boy' || s.hero === 'girl') state.hero = s.hero;
       if (Array.isArray(s.selected)) state.selected = s.selected.filter(function (id) { return CARD_BY_ID[id]; });
       if (s.labels && typeof s.labels === 'object') {
         Object.keys(s.labels).forEach(function (k) {
@@ -502,6 +583,7 @@
       if (typeof s.landscape === 'boolean') state.landscape = s.landscape;
       if ([3, 5, 7, 10, 15].indexOf(s.margin) !== -1) state.margin = s.margin;
       if ([1, 2, 3, 4].indexOf(s.copies) !== -1) state.copies = s.copies;
+      if (s.seqTarget === 'toilet6') state.seqTarget = 'pee_b';
       if (s.seqTarget && (s.seqTarget === 'mine' || SEQ_BY_ID[s.seqTarget])) state.seqTarget = s.seqTarget;
       if (s.seqDir === 'row' || s.seqDir === 'col') state.seqDir = s.seqDir;
       if (typeof s.seqNum === 'boolean') state.seqNum = s.seqNum;
@@ -514,6 +596,7 @@
   function saveState() {
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify({
+        hero: state.hero,
         selected: state.selected, labels: state.labels, colName: state.colName,
         size: state.autoSize, showLabel: state.labelPos !== 'none',
         cutlines: state.border === 'cut', pageNum: state.pageNum, aac: state.seqAac,
@@ -550,6 +633,11 @@
     });
   }
   function imgSrc(c) { return 'img/' + (c.img || (c.id + '.webp')); }
+  function heroBadgeHtml(c) {
+    var h = heroOf(c);
+    if (!h) return '';
+    return '<span class="hero-badge" title="' + HEROES[h].label + ' 버전">' + HEROES[h].ico + '</span>';
+  }
   function colName() { var t = (state.colName || '').trim(); return t || '내 모음'; }
   function labelOf(id) {
     var t = state.labels[id];
@@ -603,7 +691,26 @@
     else if (route.name === 'print') renderPrint();
     else if (route.name === 'about') renderAbout();
     syncNav();
+    syncHeroUI();
     applyPageStyle();
+  }
+
+  function syncHeroUI() {
+    $all('[data-hero]').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.hero === state.hero ? 'true' : 'false'); });
+  }
+  function setHero(h) {
+    if ((h !== 'boy' && h !== 'girl') || state.hero === h) return;
+    state.hero = h; saveState();
+    if (route.name === 'home') renderHome();
+    else if (route.name === 'cat') renderCat(route.cat, true);
+    else if (route.name === 'search') renderSearch(route.q);
+    else if (route.name === 'seq') renderSeq();
+    else if (route.name === 'my') renderMy();
+    else if (route.name === 'print') renderPrint();
+    else if (route.name === 'about') renderAbout();
+    syncNav();
+    syncHeroUI();
+    toast(HEROES[h].ico + ' ' + HEROES[h].label + ' 버전으로 바꿨어요');
   }
 
   function syncNav() {
@@ -637,6 +744,7 @@
     var sel = isSelected(c.id);
     var style = opts.bg ? ' style="--tile:' + opts.bg + '"' : '';
     return '<div class="pcard' + (sel ? ' selected' : '') + (opts.bg ? ' tinted' : '') + '" data-id="' + c.id + '">' +
+      (opts.showHero ? heroBadgeHtml(c) : '') +
       '<button class="add" type="button" data-add="' + c.id + '" aria-label="' + esc(c.name) + ' 모음에 담기" aria-pressed="' + sel + '">' + (sel ? '✓' : '+') + '</button>' +
       '<button class="pcard-main" type="button">' +
         '<span class="pthumb"' + style + '><img src="' + imgSrc(c) + '" alt="' + esc(c.name) + '" decoding="async"></span>' +
@@ -645,20 +753,22 @@
   }
 
   function seqCatLabel(seq) {
-    var first = CARD_BY_ID[seq.steps[0]];
+    var first = CARD_BY_ID[seqSteps(seq)[0]];
     return first ? CATS[first.cat].label : '';
   }
 
   function seqCardHtml(seq) {
-    var stepsHtml = seq.steps.map(function (id, i) {
+    var steps = seqSteps(seq);
+    var sh = seqHeroOf(seq);
+    var stepsHtml = steps.map(function (id, i) {
       var c = CARD_BY_ID[id];
       return '<figure class="step"><span class="step-num">' + (i + 1) + '</span>' +
         '<img src="' + imgSrc(c) + '" alt="' + esc(c.name) + '" loading="lazy">' +
         '<figcaption>' + esc(labelOf(id)) + '</figcaption></figure>';
     }).join('');
     return '<article class="seq-item" data-seq="' + seq.id + '">' +
-      '<div class="seq-item-head"><h3>' + seq.ico + ' ' + seq.num + ' ' + esc(seq.title) + '</h3>' +
-      '<span class="seq-item-meta">' + seq.steps.length + '단계 · ' + esc(seqCatLabel(seq)) + '</span></div>' +
+      '<div class="seq-item-head"><h3>' + seq.ico + ' ' + seq.num + ' ' + esc(seqTitle(seq)) + '</h3>' +
+      '<span class="seq-item-meta">' + steps.length + '단계 · ' + esc(seqCatLabel(seq)) + ' · ' + HEROES[sh].ico + ' ' + esc(HEROES[sh].label) + '</span></div>' +
       '<div class="seq-strip">' + stepsHtml + '</div>' +
       '<div class="seq-item-actions">' +
         '<button class="btn dark" type="button" data-print-seq="' + seq.id + '">순서표로 인쇄</button>' +
@@ -668,16 +778,17 @@
 
   /* ─────────────── home ─────────────── */
   function renderHome() {
+    var hero = state.hero, H = HEROES[hero], pool = heroPool(hero);
     var tiles = CAT_ORDER.map(function (k) {
-      var n = CARDS.filter(function (c) { return c.cat === k; }).length;
-      return '<a class="cat-tile" href="#/c/' + k + '"><span class="cat-thumb"><img src="img/' + CAT_THUMB[k] + '.webp" alt=""></span>' +
+      var n = pool.filter(function (c) { return c.cat === k; }).length;
+      return '<a class="cat-tile" href="#/c/' + k + '"><span class="cat-thumb"><img src="img/' + H.thumb[k] + '.webp" alt=""></span>' +
         '<span class="cat-meta"><b>' + esc(CATS[k].label) + '</b><small>' + n + '장</small></span></a>';
     }).join('');
     tiles += '<a class="cat-tile" href="#/c/aac"><span class="cat-thumb"><img src="img/aac_help.webp" alt=""></span>' +
       '<span class="cat-meta"><b>표현 AAC</b><small>6장</small></span></a>' +
-      '<a class="cat-tile" href="#/c/all"><span class="cat-thumb">24</span><span class="cat-meta"><b>전체 보기</b><small>24장</small></span></a>';
+      '<a class="cat-tile" href="#/c/all"><span class="cat-thumb">' + pool.length + '</span><span class="cat-meta"><b>전체 보기</b><small>' + H.ico + ' ' + pool.length + '장</small></span></a>';
 
-    var featured = HOME_FEATURED.map(function (id, i) {
+    var featured = H.featured.map(function (id, i) {
       return pcardHtml(CARD_BY_ID[id], { bg: PASTEL[i % PASTEL.length] });
     }).join('');
 
@@ -687,31 +798,36 @@
 
     view.innerHTML =
       '<section class="hero"><div class="hero-inner">' +
-        '<p class="hero-kicker">다미 그림카드 제작소 · 1탄 일상·자조</p>' +
+        '<p class="hero-kicker">다미 그림카드 제작소 · 일상·자조 남자아이 · 여자아이</p>' +
         '<h1>직접 그린 그림상징, 찾고 모아서 바로 인쇄</h1>' +
-        '<p class="hero-sub">일상·자조 그림상징 24장과 수업 표현 AAC 6종이에요. 필요한 그림을 찾아 모으고, 크기와 라벨을 골라 A4로 인쇄하세요.</p>' +
+        '<p class="hero-sub">일상·자조 그림상징은 남자아이·여자아이 버전 각 24장, 화장실 소변·대변 카드와 수업 표현 AAC 6종이에요. 주인공을 고르면 그 아이 그림으로 바뀌어요.</p>' +
+        '<div class="hero-toggle hero-pick" role="group" aria-label="주인공 선택">' +
+          '<span class="ht-label">주인공</span>' +
+          '<button type="button" data-hero="boy" aria-pressed="' + (hero === 'boy' ? 'true' : 'false') + '">👦 남자아이</button>' +
+          '<button type="button" data-hero="girl" aria-pressed="' + (hero === 'girl' ? 'true' : 'false') + '">👧 여자아이</button>' +
+        '</div>' +
         '<form class="hero-search" id="heroSearchForm" role="search">' +
-          '<input id="heroSearchInput" type="search" placeholder="예) 양치 화장실 손 씻기" aria-label="그림카드 검색" autocomplete="off">' +
+          '<input id="heroSearchInput" type="search" placeholder="예) 양치 화장실 소변 손 씻기" aria-label="그림카드 검색" autocomplete="off">' +
           '<button class="btn dark" type="submit">검색</button>' +
         '</form>' +
         '<div class="chips">' + chips + '</div>' +
       '</div></section>' +
 
       '<nav class="quick-links" aria-label="바로 가기">' +
-        '<a class="quick" href="#/c/all">🖼️ 그림상징 보기 <small>24장 →</small></a>' +
+        '<a class="quick" href="#/c/all">🖼️ 그림상징 보기 <small>' + H.ico + ' ' + pool.length + '장 →</small></a>' +
         '<a class="quick" href="#/seq">🪜 순서 활동표 <small>' + SEQS.length + '종 →</small></a>' +
         '<a class="quick" href="#/my">🛒 내 모음 <small data-badge="count">' + state.selected.length + '장</small></a>' +
         '<a class="quick" href="#/print">🖨️ 크기·라벨별 인쇄 <small>설정 →</small></a>' +
       '</nav>' +
 
-      '<section class="home-sec"><h2>범주</h2><p class="sec-sub">그림상징은 계속 늘려 갈 예정이에요.</p>' +
+      '<section class="home-sec"><h2>범주</h2><p class="sec-sub">지금은 ' + H.ico + ' ' + esc(H.label) + ' 버전을 보고 있어요. 위의 주인공 버튼으로 언제든 바꿀 수 있어요.</p>' +
         '<div class="cat-tiles">' + tiles + '</div></section>' +
 
       '<section class="home-sec"><h2>그림카드 미리보기</h2><p class="sec-sub">그림을 누르면 크게 볼 수 있고, + 를 누르면 내 모음에 담겨요.</p>' +
         '<div class="home-cards">' + featured + '</div>' +
         '<div class="center"><a class="btn ghost" href="#/c/all">더 보기 +</a></div></section>' +
 
-      '<section class="home-sec"><h2>일상·자조 순서 활동</h2><p class="sec-sub">옷 입기처럼 단계가 있는 활동은 순서표로 바로 인쇄할 수 있어요.</p>' +
+      '<section class="home-sec"><h2>일상·자조 순서 활동</h2><p class="sec-sub">소변·대변 보기와 옷 입기처럼 단계가 있는 활동은 순서표로 바로 인쇄할 수 있어요.</p>' +
         '<div class="seq-list">' + SEQS.map(seqCardHtml).join('') + '</div></section>' +
 
       '<section class="tips-card">' +
@@ -719,7 +835,7 @@
         '고른 카드·라벨·설정은 이 기기의 브라우저에만 저장돼요.' +
       '</section>';
 
-    lastList = HOME_FEATURED.slice();
+    lastList = H.featured.slice();
     var form = document.getElementById('heroSearchForm');
     if (form) form.addEventListener('submit', function (e) {
       e.preventDefault();
@@ -730,9 +846,10 @@
 
   /* ─────────────── category / search ─────────────── */
   function catCount(cat) {
-    if (cat === 'all') return CARDS.length;
+    var pool = heroPool(state.hero);
+    if (cat === 'all') return pool.length;
     if (cat === 'aac') return AACS.length;
-    return CARDS.filter(function (c) { return c.cat === cat; }).length;
+    return pool.filter(function (c) { return c.cat === cat; }).length;
   }
   function catLabel(cat) {
     if (cat === 'all') return '전체 그림카드';
@@ -744,7 +861,7 @@
       return '<a class="side-item' + (active === cat ? ' active' : '') + '" href="#/c/' + cat + '">' + esc(label) + '<span>' + n + '</span></a>';
     }
     return '<aside class="cat-side">' +
-      '<div class="side-card">' + row('all', '전체', CARDS.length) +
+      '<div class="side-card">' + row('all', '전체', catCount('all')) +
         CAT_ORDER.map(function (k) { return row(k, CATS[k].label, catCount(k)); }).join('') +
         '<div class="side-sep">수업 표현</div>' + row('aac', '표현 AAC', AACS.length) +
       '</div>' +
@@ -755,9 +872,10 @@
 
   function catPool() {
     if (route.name === 'search') return ALL.slice();
-    if (ui.cat === 'all') return CARDS.slice();
     if (ui.cat === 'aac') return AACS.slice();
-    return CARDS.filter(function (c) { return c.cat === ui.cat; });
+    var pool = heroPool(state.hero);
+    if (ui.cat === 'all') return pool.slice();
+    return pool.filter(function (c) { return c.cat === ui.cat; });
   }
 
   function filteredList() {
@@ -766,7 +884,8 @@
     return pool.filter(function (c) {
       if (ui.onlySelected && !isSelected(c.id)) return false;
       if (!tokens.length) return true;
-      var hay = (c.name + ' ' + CATS[c.cat].label + ' ' + c.kw).replace(/\s+/g, '').toLowerCase();
+      var h = heroOf(c);
+      var hay = (c.name + ' ' + CATS[c.cat].label + ' ' + c.kw + ' ' + (h ? HEROES[h].label : '')).replace(/\s+/g, '').toLowerCase();
       return tokens.every(function (t) { return hay.indexOf(t) !== -1; });
     });
   }
@@ -775,7 +894,7 @@
     var grid = document.getElementById('catGrid');
     if (!grid) return;
     var list = filteredList();
-    grid.innerHTML = list.map(function (c) { return pcardHtml(c); }).join('');
+    grid.innerHTML = list.map(function (c) { return pcardHtml(c, { showHero: route.name === 'search' }); }).join('');
     lastList = list.map(function (c) { return c.id; });
     var emptyEl = document.getElementById('catEmpty');
     if (emptyEl) {
@@ -805,10 +924,13 @@
       '</section></div>';
   }
 
-  function renderCat(cat) {
+  function renderCat(cat, keep) {
     if (cat !== 'all' && cat !== 'aac' && !CATS[cat]) cat = 'all';
-    ui.cat = cat; ui.query = ''; ui.onlySelected = false;
-    view.innerHTML = catMainHtml(esc(catLabel(cat)));
+    ui.cat = cat;
+    if (!keep) { ui.query = ''; ui.onlySelected = false; }
+    var t = esc(catLabel(cat));
+    if (cat !== 'aac') t += ' <small class="hero-tag">' + HEROES[state.hero].ico + ' ' + esc(HEROES[state.hero].label) + ' 버전</small>';
+    view.innerHTML = catMainHtml(t);
     renderCatGrid();
   }
 
@@ -830,7 +952,7 @@
     var aacCards = AACS.map(function (c) { return pcardHtml(c); }).join('');
     view.innerHTML =
       '<div class="page-head"><h1>순서 활동표 <span class="cnt">' + SEQS.length + '개</span></h1>' +
-      '<p class="sec-sub">단계가 있는 활동은 순서표로 바로 인쇄할 수 있어요. “순서표로 인쇄”를 누르면 인쇄 설정으로 넘어가요.</p></div>' +
+      '<p class="sec-sub">단계가 있는 활동은 순서표로 바로 인쇄할 수 있어요. “순서표로 인쇄”를 누르면 인쇄 설정으로 넘어가요. 소변·대변·외출·식사·씻기 순서표는 위의 주인공(👦 남자아이 / 👧 여자아이)에 맞는 그림으로 바뀌어요.</p></div>' +
       '<div class="seq-list">' + SEQS.map(seqCardHtml).join('') + '</div>' +
       '<div class="page-head" style="margin-top:34px"><h1>수업 표현 AAC <span class="cnt">6개</span></h1>' +
       '<p class="sec-sub">도와주세요 · 더 해요 · 다 했어요 · 기다려요 · 좋아요 · 그만할래요 — 낱장 카드나 의사소통판으로 인쇄해 보세요.</p></div>' +
@@ -856,12 +978,12 @@
               '<button type="button" data-myview="seq" aria-pressed="' + (state.myView === 'seq' ? 'true' : 'false') + '">순서표</button>' +
             '</div>' +
             '<a class="btn primary" href="#/print">🖨️ 인쇄하기</a>' +
-            '<button class="btn ghost" type="button" id="myAllBtn">24장 모두 담기</button>' +
+            '<button class="btn ghost" type="button" id="myAllBtn">' + HEROES[state.hero].ico + ' ' + HEROES[state.hero].label + ' 24장 모두 담기</button>' +
             '<button class="btn ghost" type="button" id="myClearBtn">모음 비우기</button>' +
           '</div>' +
         '</div>' +
         '<div class="my-items" id="myItems"></div>' +
-        '<p class="my-note">모음과 라벨은 이 기기의 브라우저에만 저장돼요. 카드를 끌어서(또는 ← → 버튼으로) 순서를 바꾸고, 이름 칸에서 라벨 글자를 고칠 수 있어요.</p>' +
+        '<p class="my-note">모음과 라벨은 이 기기의 브라우저에만 저장돼요. 남자아이·여자아이 카드를 섞어 담아도 각 카드의 그림 버전(👦/👧)이 그대로 유지돼요. 카드를 끌어서(또는 ← → 버튼으로) 순서를 바꾸고, 이름 칸에서 라벨 글자를 고칠 수 있어요.</p>' +
       '</div>';
     renderMyItems();
   }
@@ -878,8 +1000,10 @@
     var html = '';
     state.selected.forEach(function (id, i) {
       var c = CARD_BY_ID[id];
+      var ch = heroOf(c);
       html += '<div class="my-card" draggable="true" data-id="' + id + '">' +
         '<span class="my-num">' + (i + 1) + '</span>' +
+        (ch ? '<span class="my-hero" title="' + HEROES[ch].label + ' 버전">' + HEROES[ch].ico + '</span>' : '') +
         '<img src="' + imgSrc(c) + '" alt="' + esc(c.name) + '" draggable="false">' +
         '<input class="my-label' + (state.labels[id] ? ' custom' : '') + '" data-id="' + id + '" maxlength="16" value="' + esc(labelOf(id)) + '" aria-label="' + esc(c.name) + ' 라벨 글자" placeholder="' + esc(c.name) + '">' +
         '<div class="my-btns">' +
@@ -898,7 +1022,9 @@
       '<article class="about">' +
         '<h1>이용 안내</h1>' +
         '<h2>어떤 그림인가요</h2>' +
-        '<p>다미 그림카드 제작소의 그림은 모두 <b>수채화·색연필풍으로 직접 그린 오리지널 그림상징</b>이에요. 1탄은 일상·자조 24장(씻기·위생 6 · 화장실 6 · 옷·신발 6 · 식사·정리 6)과 수업 표현 AAC 6종이고, 범주는 계속 늘려 갈 예정이에요.</p>' +
+        '<p>다미 그림카드 제작소의 그림은 모두 <b>수채화·색연필풍으로 직접 그린 오리지널 그림상징</b>이에요. 일상·자조 24장이 <b>남자아이 버전(1탄)</b>과 <b>여자아이 버전(2탄)</b> 두 벌 있고, 화장실 소변·대변 전용 카드(👦 남자아이 5장 · 👧 여자아이 4장: 뚜껑 올리기·변기 앞에 서기·소변 보기·대변 보기·휴지 뜯기·뚜껑 닫기)와 수업 표현 AAC 6종이 있어요. 범주는 계속 늘려 갈 예정이에요.</p>' +
+        '<h2>주인공(남자아이 · 여자아이) 바꾸기</h2>' +
+        '<p>맨 위 내비게이션의 <b>주인공 👦 남자아이 / 👧 여자아이</b> 버튼으로 그림 버전을 바꿔요. 고른 주인공은 이 기기의 브라우저에 저장되고, 범주·순서 활동표·‘전체’ 인쇄가 그 주인공 그림으로 바뀌어요. <b>내 모음</b>에는 두 버전의 카드를 섞어 담을 수 있고, 카드마다 👦/👧 표시로 버전이 유지돼요.</p>' +
         '<h2>무료로 쓸 수 있어요</h2>' +
         '<ul><li>가정에서 아이와 함께 쓰는 경우</li><li>어린이집·유치원·학교·치료실에서 수업·치료 자료로 인쇄해 쓰는 경우</li><li>연구·교육용 자료에 일부를 넣는 경우(출처 표기)</li></ul>' +
         '<h2>내 모음은 어디에 저장되나요</h2>' +
@@ -960,10 +1086,11 @@
   }
   function dumpSeq(id) {
     var s = SEQ_BY_ID[id]; if (!s) return;
+    var steps = seqSteps(s);
     var before = state.selected.length;
-    s.steps.forEach(function (cid) { if (state.selected.indexOf(cid) === -1) state.selected.push(cid); });
+    steps.forEach(function (cid) { if (state.selected.indexOf(cid) === -1) state.selected.push(cid); });
     saveState(); syncSelectionUI();
-    toast('순서 활동 ' + s.steps.length + '단계를 ‘' + colName() + '’에 담았어요' + (state.selected.length > before ? ' (+' + (state.selected.length - before) + '장)' : ''));
+    toast('순서 활동 ' + steps.length + '단계를 ‘' + colName() + '’에 담았어요' + (state.selected.length > before ? ' (+' + (state.selected.length - before) + '장)' : ''));
   }
 
   /* ─────────────── dialog ─────────────── */
@@ -987,7 +1114,7 @@
     var id = dlgList[dlgIdx]; var c = CARD_BY_ID[id]; if (!c) return;
     var im = document.getElementById('dlgImg'); im.src = imgSrc(c); im.alt = c.name;
     document.getElementById('dlgName').textContent = labelOf(id);
-    document.getElementById('dlgCat').textContent = CATS[c.cat].label;
+    document.getElementById('dlgCat').textContent = CATS[c.cat].label + (heroOf(c) ? ' · ' + HEROES[heroOf(c)].ico + ' ' + HEROES[heroOf(c)].label : '');
     document.getElementById('dlgCount').textContent = (dlgIdx + 1) + ' / ' + dlgList.length;
     var t = document.getElementById('dlgToggle');
     var sel = isSelected(id);
@@ -1093,6 +1220,14 @@
     f.appendChild(pn);
     return f;
   }
+  function heroFoot(cards) {
+    var b = false, g = false;
+    cards.forEach(function (c) { var h = heroOf(c); if (h === 'boy') b = true; else if (h === 'girl') g = true; });
+    if (b && g) return '남자아이·여자아이 일상·자조';
+    if (g) return '여자아이 일상·자조';
+    if (b) return '남자아이 일상·자조';
+    return '수업 표현';
+  }
 
   function buildCardSheets(cards, editable) {
     if (!cards.length) return [];
@@ -1118,7 +1253,7 @@
         grid.appendChild(makeCell(c, spec, editable, colorFor(c, colorIdx), false));
       });
       sheet.appendChild(grid);
-      sheet.appendChild(makeFoot('그림: 다미 그림카드 제작소 · 1탄 일상·자조', p + 1, totalPages));
+      sheet.appendChild(makeFoot('그림: 다미 그림카드 제작소 · ' + heroFoot(cards), p + 1, totalPages));
       sheets.push(sheet);
     }
     return sheets;
@@ -1160,7 +1295,7 @@
       }
       wrap.appendChild(board);
       sheet.appendChild(wrap);
-      sheet.appendChild(makeFoot('그림: 다미 그림카드 제작소 · 의사소통판', p + 1, totalPages));
+      sheet.appendChild(makeFoot('그림: 다미 그림카드 제작소 · ' + heroFoot(cards) + ' 의사소통판', p + 1, totalPages));
       sheets.push(sheet);
     }
     return sheets;
@@ -1191,7 +1326,7 @@
     var n = steps.length;
     var perRow, rowsPerPage;
     if (dir === 'col') { perRow = 1; rowsPerPage = withAac ? 6 : 8; }
-    else { perRow = n <= 2 ? n : (n <= 4 ? 2 : 3); rowsPerPage = withAac ? 2 : 3; }
+    else { perRow = n <= 2 ? n : (n <= 4 ? 2 : 3); rowsPerPage = withAac ? (n > 6 ? 3 : 2) : 3; }
     var perPage = Math.max(1, perRow * rowsPerPage);
     var pages = Math.ceil(n / perPage);
     var sheets = [];
@@ -1259,14 +1394,14 @@
   }
 
   function currentCards() {
-    if (state.source === 'all') return CARDS.slice();
+    if (state.source === 'all') return heroPool(state.hero).slice();
     if (state.source === 'aac') return AACS.slice();
     return selectedCards();
   }
   function currentSeq() {
     if (state.seqTarget === 'mine') return { id: 'mine', title: colName(), steps: state.selected.slice() };
     var s = SEQ_BY_ID[state.seqTarget] || SEQS[0];
-    return { id: s.id, title: s.title, steps: s.steps.slice() };
+    return { id: s.id, title: seqTitle(s), steps: seqSteps(s).slice() };
   }
   function buildCurrentSheets(editable) {
     if (state.format === 'sequence') {
@@ -1282,13 +1417,13 @@
   function sourceSelectHtml() {
     return '<select id="pSource" class="p-select" aria-label="인쇄할 모음">' +
       '<option value="mine">내 모음 (' + state.selected.length + '장)</option>' +
-      '<option value="all">전체 일상·자조 (' + CARDS.length + '장)</option>' +
+      '<option value="all">전체 ' + HEROES[state.hero].ico + ' ' + HEROES[state.hero].label + ' (' + heroPool(state.hero).length + '장)</option>' +
       '<option value="aac">표현 AAC 6종</option>' +
     '</select>';
   }
   function seqSelectHtml() {
     var opts = SEQS.map(function (s) {
-      return '<option value="' + s.id + '">' + esc(s.ico + ' ' + s.num + ' ' + s.title) + ' (' + s.steps.length + '단계)</option>';
+      return '<option value="' + s.id + '">' + esc(s.ico + ' ' + s.num + ' ' + seqTitle(s)) + ' (' + seqSteps(s).length + '단계)</option>';
     }).join('');
     opts += '<option value="mine">내 모음 순서대로 (' + state.selected.length + '장)</option>';
     return '<select id="pSeqTarget" class="p-select" aria-label="순서표 선택">' + opts + '</select>';
@@ -1303,7 +1438,7 @@
     };
     view.innerHTML =
       '<div class="page-head"><h1>인쇄 설정</h1>' +
-      '<p class="sec-sub">왼쪽에서 옵션을 고르면 오른쪽 A4 미리보기가 바로 바뀌어요. 미리보기의 글자를 눌러 라벨을 바로 고칠 수도 있어요.</p></div>' +
+      '<p class="sec-sub">왼쪽에서 옵션을 고르면 오른쪽 A4 미리보기가 바로 바뀌어요. 미리보기의 글자를 눌러 라벨을 바로 고칠 수도 있어요. 지금 주인공은 <b>' + HEROES[state.hero].ico + ' ' + esc(HEROES[state.hero].label) + '</b> — 위의 주인공 버튼으로 바꾸면 미리보기도 바로 바뀌어요.</p></div>' +
       '<div class="print-layout" id="printLayout" data-format="' + state.format + '">' +
         '<aside class="print-panel" id="printPanel">' +
           '<div class="p-sec cardonly"><h3>인쇄할 모음</h3>' + sourceSelectHtml() + '</div>' +
@@ -1523,7 +1658,7 @@
       host.appendChild(el('div', 'preview-empty',
         state.format === 'sequence'
           ? '순서표로 인쇄할 단계가 없어요. “순서표 선택”에서 순서 활동을 고르거나, 모음에 카드를 담아 주세요.'
-          : '담은 그림카드가 없어요. 그림상징에서 카드를 담거나, “인쇄할 모음”에서 전체 24장을 골라 주세요.'));
+          : '담은 그림카드가 없어요. 그림상징에서 카드를 담거나, “인쇄할 모음”에서 전체 ' + HEROES[state.hero].label + ' ' + heroPool(state.hero).length + '장을 골라 주세요.'));
       return;
     }
     if (pbtn) pbtn.disabled = false;
@@ -1557,6 +1692,9 @@
     var t = e.target;
     if (!t || !t.closest) return;
 
+    var heroB = t.closest('[data-hero]');
+    if (heroB) { setHero(heroB.dataset.hero); return; }
+
     var addB = t.closest('[data-add]');
     if (addB) { toggleSelect(addB.dataset.add); return; }
     var pc = t.closest('.pcard');
@@ -1579,7 +1717,7 @@
       $all('[data-myview]').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.myview === state.myView ? 'true' : 'false'); });
       renderMyItems(); return;
     }
-    if (t.closest('#myAllBtn')) { addMany(CARDS.map(function (c) { return c.id; })); return; }
+    if (t.closest('#myAllBtn')) { addMany(heroDaily(state.hero).map(function (c) { return c.id; })); return; }
     if (t.closest('#myClearBtn')) { state.selected = []; saveState(); renderMyItems(); syncBadges(); toast('‘' + colName() + '’을 비웠어요'); return; }
 
     if (t.closest('#catSearchBtn')) { doCatSearch(); return; }
