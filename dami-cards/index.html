@@ -1417,7 +1417,7 @@
   function sourceSelectHtml() {
     return '<select id="pSource" class="p-select" aria-label="인쇄할 모음">' +
       '<option value="mine">내 모음 (' + state.selected.length + '장)</option>' +
-      '<option value="all">전체 ' + HEROES[state.hero].ico + ' ' + HEROES[state.hero].label + ' (' + heroPool(state.hero).length + '장)</option>' +
+      '<option value="all">전체 ' + HEROES[state.hero].label + ' (' + heroPool(state.hero).length + '장)</option>' +
       '<option value="aac">표현 AAC 6종</option>' +
     '</select>';
   }
