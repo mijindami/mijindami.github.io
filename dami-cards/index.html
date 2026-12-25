@@ -90,8 +90,9 @@
   .chip { display: inline-flex; padding: 7px 13px; border-radius: 999px; border: 1.5px solid #E9D4B9; background: rgba(255, 255, 255, .82); font-size: 13px; font-weight: 800; text-decoration: none; color: #7A5A3C; }
   .chip:hover { border-color: var(--accent); color: var(--accent-deep); }
   .quick-links { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px; margin: 18px 0 6px; }
-  .quick { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 12px 14px; background: #fff; border: 1.5px solid var(--line); border-radius: 14px; font-weight: 800; font-size: 14px; text-decoration: none; }
+  .quick { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: nowrap; padding: 12px 14px; background: #fff; border: 1.5px solid var(--line); border-radius: 14px; font-weight: 800; font-size: 14px; text-decoration: none; }
   .quick small { color: var(--muted); font-weight: 800; }
+  .quick .q-label { white-space: nowrap; flex: 0 0 auto; }
   .quick:hover { border-color: #D8B992; box-shadow: var(--shadow); }
   .home-sec { margin-top: 26px; }
   .home-sec h2 { margin: 0 0 4px; font-size: 22px; font-weight: 800; letter-spacing: -0.02em; }
@@ -929,7 +930,7 @@
       '<nav class="quick-links" aria-label="바로 가기">' +
         '<a class="quick" href="#/c/all">🖼️ 그림상징 보기 <small>' + H.ico + ' ' + pool.length + '장 →</small></a>' +
         '<a class="quick" href="#/seq">🪜 순서 활동표 <small>' + SEQS.length + '종 →</small></a>' +
-        '<a class="quick" href="#/hangul">📚 한글·자료실 <small>모두의 한글 · 엘코닌 박스 →</small></a>' +
+        '<a class="quick" href="#/hangul"><span class="q-label">📚 한글·자료실</span> <small>모두의 한글 · 엘코닌 박스 →</small></a>' +
         '<a class="quick" href="#/my">🛒 내 모음 <small data-badge="count">' + state.selected.length + '장</small></a>' +
         '<a class="quick" href="#/print">🖨️ 크기·라벨별 인쇄 <small>설정 →</small></a>' +
         '<a class="quick" href="#/print" data-print-emo="1">😊 감정 의사소통판 <small>12칸 A4 1장 →</small></a>' +
