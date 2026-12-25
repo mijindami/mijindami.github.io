@@ -352,7 +352,7 @@
 
       <div class="start-row">
         <button type="button" id="startBtn" class="big-btn primary">▶ 시작하기<small id="startSummary"></small></button>
-        <button type="button" id="myWordsBtn" class="big-btn ghost">📒 내 단어장 <span id="myWordsCount">0</span></button>
+        <button type="button" id="myWordsBtn" class="big-btn ghost"><span class="mw-label">📒 내 단어장 <span id="myWordsCount">0</span></span></button>
       </div>
       <p class="foot-note">입력한 내 단어는 이 기기(브라우저)에만 저장돼요. 아동 이름·개인정보는 넣지 마세요.</p>
     </div>
@@ -920,7 +920,7 @@ window.addEventListener('error', function (e) { window.__fqErrors.push(String(e.
   }
 
   /* ================= TIMER ================= */
-  const timerState = { total: 0, remaining: 0, running: false, last: 0, shown: null, id: null };
+  const timerState = { total: 0, remaining: 0, running: false, last: 0, shown: null, shownPaused: null, id: null };
   function isPaused() { return state.covered || !helperSheet.hidden; }
   function setupTimer() {
     if (timerState.id) { clearInterval(timerState.id); timerState.id = null; }
@@ -931,6 +931,7 @@ window.addEventListener('error', function (e) { window.__fqErrors.push(String(e.
     timerState.running = true;
     timerState.last = performance.now();
     timerState.shown = null;
+    timerState.shownPaused = null;
     timerPill.hidden = false;
     timerPill.classList.remove('low');
     paintTimer(true);
@@ -959,9 +960,10 @@ window.addEventListener('error', function (e) { window.__fqErrors.push(String(e.
   function paintTimer(force) {
     const sec = Math.ceil(timerState.remaining / 1000);
     const paused = isPaused();
-    if (sec !== timerState.shown || force) {
-      const changed = sec !== timerState.shown;
+    const changed = sec !== timerState.shown;
+    if (changed || paused !== timerState.shownPaused || force) {
       timerState.shown = sec;
+      timerState.shownPaused = paused;
       const m = String(Math.floor(sec / 60)).padStart(2, '0');
       const s = String(sec % 60).padStart(2, '0');
       timerPill.textContent = (paused ? '⏸ ' : '⏱ ') + m + ':' + s;
@@ -1383,7 +1385,7 @@ window.addEventListener('error', function (e) { window.__fqErrors.push(String(e.
         pendingDel.id = id;
         btn.classList.add('confirm');
         btn.textContent = '정말 삭제?';
-        pendingDel.timer = setTimeout(function () { resetDelBtn(id); pendingDel.id = null; }, 2500);
+        pendingDel.timer = setTimeout(function () { resetDelBtn(id); pendingDel.id = null; }, 5000);
       }
     });
 
