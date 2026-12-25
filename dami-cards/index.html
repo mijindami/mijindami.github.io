@@ -291,9 +291,9 @@
   .seq-head h2 { margin: 0; font-size: 7.2mm; font-weight: 800; letter-spacing: -0.02em; line-height: 1.2; }
   .seq-meta { flex: 0 0 auto; font-size: 3.5mm; color: #6E6558; font-weight: 700; white-space: nowrap; padding-bottom: 1mm; }
   .seq-body { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; }
-  .seq-rows { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; gap: 2.4mm; }
+  .seq-rows { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; gap: 3mm; }
   .seq-row { flex: 1 1 0; min-height: 0; display: flex; align-items: stretch; justify-content: center; }
-  .seq-card { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; border: 0.65mm solid var(--c, #D8B88C); border-radius: 4.5mm; padding: 2mm 2.2mm; background: #fff; overflow: hidden; }
+  .seq-card { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; border: 0.65mm solid var(--c, #D8B88C); border-radius: 4.5mm; padding: 1.6mm 2.2mm; background: #fff; overflow: hidden; }
   .seq-arrow { flex: 0 0 7mm; display: flex; align-items: center; justify-content: center; font-size: 5.6mm; font-weight: 900; color: #C98A4B; }
   .row-down { flex: 0 0 auto; text-align: center; font-size: 4.6mm; line-height: 0.9; font-weight: 900; color: #C98A4B; margin: -1.2mm 0; }
   .seq-down { flex: 0 0 auto; text-align: center; font-size: 4.2mm; line-height: 1; font-weight: 900; color: #C98A4B; margin: -0.8mm 0; }
@@ -574,7 +574,7 @@
     labelPos: 'below', labelScale: 'normal',
     bg: 'white', oneColor: '#FFF3D6', border: 'cut',
     gapX: 3, gapY: 3, landscape: false, margin: 5, copies: 1,
-    seqTarget: 'pee_b', seqDir: 'row', seqNum: true, seqArrow: true, seqTitle: true, seqAac: true,
+    seqTarget: 'pee_b', seqDir: 'row', seqNum: true, seqArrow: true, seqTitle: true, seqAac: false,
     pageNum: true, myView: 'cards'
   };
   var ui = { query: '', onlySelected: false };
@@ -1075,7 +1075,7 @@
         '<li>미리보기의 글자를 누르면 라벨을 바로 고칠 수 있어요.</li>' +
         '<li>인쇄 설정의 ‘인쇄할 모음’에서 <b>감정·상태 12장 (남자아이/여자아이)</b>을 고르고 형식을 ‘의사소통판’으로 누르면 3×4 = 12칸 감정 의사소통판이 A4 한 장에 딱 맞게 인쇄돼요.</li></ul>' +
         '<h2>형식 세 가지</h2>' +
-        '<ul><li><b>낱장 카드</b> — 한 장씩 오려 쓰는 그림카드</li><li><b>순서표</b> — 번호·화살표로 단계를 이어 주는 활동표(수업 표현 AAC 6칸 포함 가능)</li><li><b>의사소통판</b> — 칸이 빈틈없이 붙은 한 판</li></ul>' +
+        '<ul><li><b>낱장 카드</b> — 한 장씩 오려 쓰는 그림카드</li><li><b>순서표</b> — 번호·화살표로 단계를 이어 주는 활동표(단계 그림을 크게 배치)</li><li><b>의사소통판</b> — 칸이 빈틈없이 붙은 한 판</li></ul>' +
         '<p style="margin-top:20px"><a class="btn ghost" href="#/">← 처음으로</a></p>' +
       '</article>';
   }
@@ -1343,32 +1343,13 @@
     return sheets;
   }
 
-  function buildAacStrip() {
-    var strip = el('div', 'aac-strip');
-    var tt = el('div', 'aac-title');
-    tt.appendChild(document.createTextNode('수업 시간 나의 표현 '));
-    tt.appendChild(el('small', '', '(AAC 상징)'));
-    strip.appendChild(tt);
-    var row = el('div', 'aac-row');
-    AACS.forEach(function (a) {
-      var cell = el('div', 'aac-cell');
-      var ib = el('div', 'aac-img'); ib.appendChild(img(imgSrc(a), a.name));
-      cell.appendChild(ib);
-      cell.appendChild(el('span', '', labelOf(a.id)));
-      row.appendChild(cell);
-    });
-    strip.appendChild(row);
-    return strip;
-  }
-
   function buildSeqSheets(steps, title, editable) {
     if (!steps || !steps.length) return [];
     var dir = state.seqDir;
-    var withAac = state.seqAac;
     var n = steps.length;
     var perRow, rowsPerPage;
-    if (dir === 'col') { perRow = 1; rowsPerPage = withAac ? 6 : 8; }
-    else { perRow = n <= 2 ? n : (n <= 4 ? 2 : 3); rowsPerPage = withAac ? (n > 6 ? 3 : 2) : 3; }
+    if (dir === 'col') { perRow = 1; rowsPerPage = 8; }
+    else { perRow = n <= 2 ? n : (n <= 4 ? 2 : 3); rowsPerPage = 3; }
     var perPage = Math.max(1, perRow * rowsPerPage);
     var pages = Math.ceil(n / perPage);
     var sheets = [];
@@ -1389,7 +1370,7 @@
       var rowsWrap = el('div', 'seq-rows');
       var chunks = [];
       for (var i = 0; i < chunk.length; i += perRow) chunks.push(chunk.slice(i, i + perRow));
-      var labelFont = dir === 'col' ? 6 : (n <= 4 ? 6.2 : (chunks.length <= 2 ? 5.6 : 4.8));
+      var labelFont = dir === 'col' ? 6.2 : (n <= 4 ? 6.4 : (chunks.length <= 2 ? 6 : 5.2));
 
       chunks.forEach(function (rowSteps, rIdx) {
         var row = el('div', 'seq-row');
@@ -1427,7 +1408,6 @@
       });
 
       body.appendChild(rowsWrap);
-      if (withAac) body.appendChild(buildAacStrip());
       sheet.appendChild(body);
       sheet.appendChild(makeFoot('그림: 다미 그림카드 제작소 · 순서 활동표', p + 1, pages));
       sheets.push(sheet);
@@ -1505,8 +1485,7 @@
             '<label class="chk"><input type="checkbox" id="pSeqNum"> 번호 넣기</label>' +
             '<label class="chk"><input type="checkbox" id="pSeqArrow"> 화살표 넣기</label>' +
             '<label class="chk"><input type="checkbox" id="pSeqTitle"> 제목 넣기 (모음 이름)</label>' +
-            '<label class="chk"><input type="checkbox" id="pSeqAac"> 수업 표현 AAC 6칸 넣기</label>' +
-            '<p class="p-hint">순서표는 A4 세로 한 장에 맞춰 자동 배치돼요.</p>' +
+            '<p class="p-hint">순서표는 A4 세로 한 장에 맞춰 자동 배치돼요. 단계 그림이 최대한 크게 들어가요.</p>' +
           '</div>' +
           '<div class="p-sec cardonly">' +
             '<h3>카드 크기 (한 변)</h3>' +
@@ -1623,7 +1602,7 @@
     setVal('pGapY', state.gapY);
     function setChk(id, v) { var n = document.getElementById(id); if (n) n.checked = !!v; }
     setChk('pSeqNum', state.seqNum); setChk('pSeqArrow', state.seqArrow);
-    setChk('pSeqTitle', state.seqTitle); setChk('pSeqAac', state.seqAac);
+    setChk('pSeqTitle', state.seqTitle);
     setChk('pPageNum', state.pageNum);
     var sw = document.getElementById('swatches'); if (sw) sw.style.display = state.bg === 'one' ? 'flex' : 'none';
   }
@@ -1809,7 +1788,6 @@
     else if (t.id === 'pSeqNum') { state.seqNum = t.checked; afterPrintChange(); }
     else if (t.id === 'pSeqArrow') { state.seqArrow = t.checked; afterPrintChange(); }
     else if (t.id === 'pSeqTitle') { state.seqTitle = t.checked; afterPrintChange(); }
-    else if (t.id === 'pSeqAac') { state.seqAac = t.checked; afterPrintChange(); }
     else if (t.id === 'pPageNum') { state.pageNum = t.checked; afterPrintChange(); }
     else if (t.id === 'pCustomSize') {
       var v = clamp(Math.round(Number(t.value) || 50), 20, 150);
