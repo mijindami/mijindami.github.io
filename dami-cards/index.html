@@ -3,9 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>🎨 다미 그림카드 제작소 · 일상·자조 남자아이·여자아이 24장 + 화장실 소변·대변 카드</title>
+<title>🎨 다미 그림카드 제작소 · 일상·자조·감정·상태 남자아이·여자아이 + 화장실 소변·대변 카드</title>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🎨</text></svg>">
-<meta name="description" content="일상·자조 그림상징 24장 + 수업 표현 AAC 6종 — 검색하고 골라 담아 크기·라벨·순서표를 골라 A4로 인쇄하는 수업용 그림카드 제작소">
+<meta name="description" content="일상·자조 그림상징 24장 + 감정·상태 12장 + 수업 표현 AAC 6종 — 검색하고 골라 담아 크기·라벨·순서표를 골라 A4로 인쇄하는 수업용 그림카드 제작소">
 <style id="pageStyle">@page { size: A4 portrait; margin: 0; }</style>
 <style>
   :root {
@@ -367,7 +367,7 @@
 <main id="view" class="wrap"></main>
 
 <footer class="site-foot">
-  <p><b>다미 그림카드 제작소</b> · 일상·자조 남자아이·여자아이 24장 + 화장실 소변·대변 카드 · 오리지널 수채화·색연필풍 그림 · 수업·가정용 무료</p>
+  <p><b>다미 그림카드 제작소</b> · 일상·자조 남자아이·여자아이 24장 + 감정·상태 12장 + 화장실 소변·대변 카드 · 오리지널 수채화·색연필풍 그림 · 수업·가정용 무료</p>
   <p><a href="#/about">이용 안내</a> · <a href="../">수업 게임·교구 모음</a></p>
 </footer>
 
@@ -401,14 +401,15 @@
     toilet:  { label: '화장실' },
     clothes: { label: '옷·신발' },
     meal:    { label: '식사·정리' },
+    emotion: { label: '감정·상태' },
     aac:     { label: '표현 AAC' }
   };
-  var CAT_ORDER = ['wash', 'toilet', 'clothes', 'meal'];
+  var CAT_ORDER = ['wash', 'toilet', 'clothes', 'meal', 'emotion'];
   var HEROES = {
-    boy:  { label: '남자아이', ico: '👦', thumb: { wash: 'c01', toilet: 'c08', clothes: 'c13', meal: 'c19' },
-            featured: ['c01', 'c08', 'c13', 'c19', 'c03', 'c11', 'c16', 'c23'] },
-    girl: { label: '여자아이', ico: '👧', thumb: { wash: 'g_c01', toilet: 'g_c08', clothes: 'g_c13', meal: 'g_c19' },
-            featured: ['g_c01', 'g_c08', 'g_c13', 'g_c19', 'g_c03', 'g_c11', 'g_c16', 'g_c23'] }
+    boy:  { label: '남자아이', ico: '👦', thumb: { wash: 'c01', toilet: 'c08', clothes: 'c13', meal: 'c19', emotion: 'b_e01' },
+            featured: ['c01', 'c08', 'c13', 'c19', 'c03', 'c11', 'c16', 'b_e01'] },
+    girl: { label: '여자아이', ico: '👧', thumb: { wash: 'g_c01', toilet: 'g_c08', clothes: 'g_c13', meal: 'g_c19', emotion: 'g_e01' },
+            featured: ['g_c01', 'g_c08', 'g_c13', 'g_c19', 'g_c03', 'g_c11', 'g_c16', 'g_e01'] }
   };
 
   var CARDS = [
@@ -486,8 +487,37 @@
     { id: 'g_t03', name: '휴지 뜯기',     cat: 'toilet', h: 'girl', kw: '휴지 뜯기 화장실 종이' },
     { id: 'g_t04', name: '뚜껑 닫기',     cat: 'toilet', h: 'girl', kw: '뚜껑 닫기 변기 화장실' }
   ];
-  var BOY_POOL = CARDS.concat(BOY_TOILET);
-  var GIRL_POOL = GIRL_CARDS.concat(GIRL_TOILET);
+  /* 3탄 감정·상태 12종 (남자아이 12장 + 여자아이 12장) */
+  var BOY_EMOTION = [
+    { id: 'b_e01', name: '기뻐요',    cat: 'emotion', h: 'boy', kw: '기뻐요 기쁨 행복 웃어요 좋아 감정 상태' },
+    { id: 'b_e02', name: '슬퍼요',    cat: 'emotion', h: 'boy', kw: '슬퍼요 슬픔 울어요 눈물 우울 감정 상태' },
+    { id: 'b_e03', name: '화나요',    cat: 'emotion', h: 'boy', kw: '화나요 화남 분노 짜증 화가 감정 상태' },
+    { id: 'b_e04', name: '무서워요',  cat: 'emotion', h: 'boy', kw: '무서워요 무서움 두려움 겁 떨림 감정 상태' },
+    { id: 'b_e05', name: '놀랐어요',  cat: 'emotion', h: 'boy', kw: '놀랐어요 놀람 깜짝 어머 감정 상태' },
+    { id: 'b_e06', name: '부끄러워요', cat: 'emotion', h: 'boy', kw: '부끄러워요 부끄럼 쑥스러움 수줍음 얼굴 빨개 감정 상태' },
+    { id: 'b_e07', name: '신나요',    cat: 'emotion', h: 'boy', kw: '신나요 신남 기대 설렘 폴짝 감정 상태' },
+    { id: 'b_e08', name: '속상해요',  cat: 'emotion', h: 'boy', kw: '속상해요 속상 서운 삐침 토라짐 아쉬움 감정 상태' },
+    { id: 'b_e09', name: '피곤해요',  cat: 'emotion', h: 'boy', kw: '피곤해요 피곤 지침 힘듦 지쳐 감정 상태' },
+    { id: 'b_e10', name: '졸려요',    cat: 'emotion', h: 'boy', kw: '졸려요 졸림 하품 잠 눈비빔 감정 상태' },
+    { id: 'b_e11', name: '배고파요',  cat: 'emotion', h: 'boy', kw: '배고파요 배고픔 밥 식사 배 출출 감정 상태' },
+    { id: 'b_e12', name: '아파요',    cat: 'emotion', h: 'boy', kw: '아파요 아픔 통증 머리 배 찡그림 감정 상태' }
+  ];
+  var GIRL_EMOTION = [
+    { id: 'g_e01', name: '기뻐요',    cat: 'emotion', h: 'girl', kw: '기뻐요 기쁨 행복 웃어요 좋아 감정 상태' },
+    { id: 'g_e02', name: '슬퍼요',    cat: 'emotion', h: 'girl', kw: '슬퍼요 슬픔 울어요 눈물 우울 감정 상태' },
+    { id: 'g_e03', name: '화나요',    cat: 'emotion', h: 'girl', kw: '화나요 화남 분노 짜증 화가 감정 상태' },
+    { id: 'g_e04', name: '무서워요',  cat: 'emotion', h: 'girl', kw: '무서워요 무서움 두려움 겁 떨림 감정 상태' },
+    { id: 'g_e05', name: '놀랐어요',  cat: 'emotion', h: 'girl', kw: '놀랐어요 놀람 깜짝 어머 감정 상태' },
+    { id: 'g_e06', name: '부끄러워요', cat: 'emotion', h: 'girl', kw: '부끄러워요 부끄럼 쑥스러움 수줍음 얼굴 빨개 감정 상태' },
+    { id: 'g_e07', name: '신나요',    cat: 'emotion', h: 'girl', kw: '신나요 신남 기대 설렘 폴짝 감정 상태' },
+    { id: 'g_e08', name: '속상해요',  cat: 'emotion', h: 'girl', kw: '속상해요 속상 서운 삐침 토라짐 아쉬움 감정 상태' },
+    { id: 'g_e09', name: '피곤해요',  cat: 'emotion', h: 'girl', kw: '피곤해요 피곤 지침 힘듦 지쳐 감정 상태' },
+    { id: 'g_e10', name: '졸려요',    cat: 'emotion', h: 'girl', kw: '졸려요 졸림 하품 잠 눈비빔 감정 상태' },
+    { id: 'g_e11', name: '배고파요',  cat: 'emotion', h: 'girl', kw: '배고파요 배고픔 밥 식사 배 출출 감정 상태' },
+    { id: 'g_e12', name: '아파요',    cat: 'emotion', h: 'girl', kw: '아파요 아픔 통증 머리 배 찡그림 감정 상태' }
+  ];
+  var BOY_POOL = CARDS.concat(BOY_TOILET, BOY_EMOTION);
+  var GIRL_POOL = GIRL_CARDS.concat(GIRL_TOILET, GIRL_EMOTION);
   var ALL = BOY_POOL.concat(GIRL_POOL, AACS);
   var CARD_BY_ID = {};
   ALL.forEach(function (c) { CARD_BY_ID[c.id] = c; });
@@ -497,9 +527,14 @@
     mid:   { cols: 3, rows: 3, name: '보통' },
     small: { cols: 3, rows: 4, name: '작은 카드' }
   };
+  /* 감정·상태 12장 프리셋은 자유 배치일 때 3×4 = 12칸으로 A4 한 장에 딱 맞춘다 */
+  function autoPreset() {
+    if (state.source === 'emo_boy' || state.source === 'emo_girl') return { cols: 3, rows: 4, name: '감정 3×4' };
+    return AUTO[state.autoSize] || AUTO.mid;
+  }
   var PASTEL = ['#FFF1DE', '#E6F1FF', '#E7F6E9', '#FFF5C9', '#FFEAF1', '#EFEAFF'];
   var HOME_FEATURED = ['c01', 'c08', 'c13', 'c19', 'c03', 'c11', 'c16', 'c23'];
-  var SEARCH_CHIPS = ['양치', '화장실', '소변', '대변', '손 씻기', '신발', '정리', '도와주세요'];
+  var SEARCH_CHIPS = ['양치', '화장실', '소변', '대변', '손 씻기', '신발', '정리', '기뻐요', '화나요', '감정', '도와주세요'];
 
   var SEQ_CARD_COLORS = ['#D8B88C', '#F2D36B', '#A9D18E', '#E8A6BD'];
   var SEQS = [
@@ -570,7 +605,7 @@
       if (typeof s.pageNum === 'boolean') state.pageNum = s.pageNum;
       if (typeof s.aac === 'boolean') state.seqAac = s.aac;
       if (s.format === 'cards' || s.format === 'sequence' || s.format === 'board') state.format = s.format;
-      if (s.source === 'mine' || s.source === 'all' || s.source === 'aac') state.source = s.source;
+      if (s.source === 'mine' || s.source === 'all' || s.source === 'aac' || s.source === 'emo_boy' || s.source === 'emo_girl') state.source = s.source;
       if (s.sizeMode === 'auto' || s.sizeMode === 'label38' || (typeof s.sizeMode === 'string' && Number(s.sizeMode) >= 20 && Number(s.sizeMode) <= 150)) state.sizeMode = s.sizeMode;
       if (typeof s.customSize === 'number') state.customSize = clamp(Math.round(s.customSize), 20, 150);
       if (s.labelPos === 'below' || s.labelPos === 'above' || s.labelPos === 'none') state.labelPos = s.labelPos;
@@ -632,7 +667,7 @@
       return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m];
     });
   }
-  var ASSET_V = '4';
+  var ASSET_V = '5';
   function imgSrc(c) { return 'img/' + (c.img || (c.id + '.webp')) + '?v=' + ASSET_V; }
   function heroBadgeHtml(c) {
     var h = heroOf(c);
@@ -701,7 +736,9 @@
   }
   function setHero(h) {
     if ((h !== 'boy' && h !== 'girl') || state.hero === h) return;
-    state.hero = h; saveState();
+    state.hero = h;
+    if (state.source === 'emo_boy' || state.source === 'emo_girl') state.source = 'emo_' + h;
+    saveState();
     if (route.name === 'home') renderHome();
     else if (route.name === 'cat') renderCat(route.cat, true);
     else if (route.name === 'search') renderSearch(route.q);
@@ -782,7 +819,7 @@
     var hero = state.hero, H = HEROES[hero], pool = heroPool(hero);
     var tiles = CAT_ORDER.map(function (k) {
       var n = pool.filter(function (c) { return c.cat === k; }).length;
-      return '<a class="cat-tile" href="#/c/' + k + '"><span class="cat-thumb"><img src="img/' + H.thumb[k] + '.webp" alt=""></span>' +
+      return '<a class="cat-tile" href="#/c/' + k + '"><span class="cat-thumb"><img src="img/' + H.thumb[k] + '.webp?v=' + ASSET_V + '" alt=""></span>' +
         '<span class="cat-meta"><b>' + esc(CATS[k].label) + '</b><small>' + n + '장</small></span></a>';
     }).join('');
     tiles += '<a class="cat-tile" href="#/c/aac"><span class="cat-thumb"><img src="img/aac_help.webp" alt=""></span>' +
@@ -799,9 +836,9 @@
 
     view.innerHTML =
       '<section class="hero"><div class="hero-inner">' +
-        '<p class="hero-kicker">다미 그림카드 제작소 · 일상·자조 남자아이 · 여자아이</p>' +
+        '<p class="hero-kicker">다미 그림카드 제작소 · 일상·자조 · 감정·상태 남자아이 · 여자아이</p>' +
         '<h1>직접 그린 그림상징, 찾고 모아서 바로 인쇄</h1>' +
-        '<p class="hero-sub">일상·자조 그림상징은 남자아이·여자아이 버전 각 24장, 화장실 소변·대변 카드와 수업 표현 AAC 6종이에요. 주인공을 고르면 그 아이 그림으로 바뀌어요.</p>' +
+        '<p class="hero-sub">일상·자조 그림상징은 남자아이·여자아이 버전 각 24장, 감정·상태 12장, 화장실 소변·대변 카드와 수업 표현 AAC 6종이에요. 주인공을 고르면 그 아이 그림으로 바뀌어요.</p>' +
         '<div class="hero-toggle hero-pick" role="group" aria-label="주인공 선택">' +
           '<span class="ht-label">주인공</span>' +
           '<button type="button" data-hero="boy" aria-pressed="' + (hero === 'boy' ? 'true' : 'false') + '">👦 남자아이</button>' +
@@ -819,6 +856,7 @@
         '<a class="quick" href="#/seq">🪜 순서 활동표 <small>' + SEQS.length + '종 →</small></a>' +
         '<a class="quick" href="#/my">🛒 내 모음 <small data-badge="count">' + state.selected.length + '장</small></a>' +
         '<a class="quick" href="#/print">🖨️ 크기·라벨별 인쇄 <small>설정 →</small></a>' +
+        '<a class="quick" href="#/print" data-print-emo="1">😊 감정 의사소통판 <small>12칸 A4 1장 →</small></a>' +
       '</nav>' +
 
       '<section class="home-sec"><h2>범주</h2><p class="sec-sub">지금은 ' + H.ico + ' ' + esc(H.label) + ' 버전을 보고 있어요. 위의 주인공 버튼으로 언제든 바꿀 수 있어요.</p>' +
@@ -1023,7 +1061,7 @@
       '<article class="about">' +
         '<h1>이용 안내</h1>' +
         '<h2>어떤 그림인가요</h2>' +
-        '<p>다미 그림카드 제작소의 그림은 모두 <b>수채화·색연필풍으로 직접 그린 오리지널 그림상징</b>이에요. 일상·자조 24장이 <b>남자아이 버전(1탄)</b>과 <b>여자아이 버전(2탄)</b> 두 벌 있고, 화장실 소변·대변 전용 카드(👦 남자아이 5장 · 👧 여자아이 4장: 뚜껑 올리기·변기 앞에 서기·소변 보기·대변 보기·휴지 뜯기·뚜껑 닫기)와 수업 표현 AAC 6종이 있어요. 범주는 계속 늘려 갈 예정이에요.</p>' +
+        '<p>다미 그림카드 제작소의 그림은 모두 <b>수채화·색연필풍으로 직접 그린 오리지널 그림상징</b>이에요. 일상·자조 24장이 <b>남자아이 버전(1탄)</b>과 <b>여자아이 버전(2탄)</b> 두 벌 있고, <b>감정·상태 12장</b>(기뻐요·슬퍼요·화나요·무서워요·놀랐어요·부끄러워요·신나요·속상해요·피곤해요·졸려요·배고파요·아파요)도 남자아이·여자아이 버전으로 각각 있어요. 화장실 소변·대변 전용 카드(👦 남자아이 5장 · 👧 여자아이 4장: 뚜껑 올리기·변기 앞에 서기·소변 보기·대변 보기·휴지 뜯기·뚜껑 닫기)와 수업 표현 AAC 6종이 있어요. 범주는 계속 늘려 갈 예정이에요.</p>' +
         '<h2>주인공(남자아이 · 여자아이) 바꾸기</h2>' +
         '<p>맨 위 내비게이션의 <b>주인공 👦 남자아이 / 👧 여자아이</b> 버튼으로 그림 버전을 바꿔요. 고른 주인공은 이 기기의 브라우저에 저장되고, 범주·순서 활동표·‘전체’ 인쇄가 그 주인공 그림으로 바뀌어요. <b>내 모음</b>에는 두 버전의 카드를 섞어 담을 수 있고, 카드마다 👦/👧 표시로 버전이 유지돼요.</p>' +
         '<h2>무료로 쓸 수 있어요</h2>' +
@@ -1034,7 +1072,8 @@
         '<ul><li>인쇄 창에서 <b>용지 A4</b>, <b>배율 100%(실제 크기)</b>, <b>배경 그래픽 켜기</b>, <b>여백 없음</b>을 골라 주세요.</li>' +
         '<li>카드 크기를 5cm로 고르면 A4 한 장에 3×5 = 15개가 들어가요.</li>' +
         '<li>“38mm 라벨지 (5×7)”는 라벨지 용지에 맞춘 크기예요(여백 5mm·간격 1.5mm 자동).</li>' +
-        '<li>미리보기의 글자를 누르면 라벨을 바로 고칠 수 있어요.</li></ul>' +
+        '<li>미리보기의 글자를 누르면 라벨을 바로 고칠 수 있어요.</li>' +
+        '<li>인쇄 설정의 ‘인쇄할 모음’에서 <b>감정·상태 12장 (남자아이/여자아이)</b>을 고르고 형식을 ‘의사소통판’으로 누르면 3×4 = 12칸 감정 의사소통판이 A4 한 장에 딱 맞게 인쇄돼요.</li></ul>' +
         '<h2>형식 세 가지</h2>' +
         '<ul><li><b>낱장 카드</b> — 한 장씩 오려 쓰는 그림카드</li><li><b>순서표</b> — 번호·화살표로 단계를 이어 주는 활동표(수업 표현 AAC 6칸 포함 가능)</li><li><b>의사소통판</b> — 칸이 빈틈없이 붙은 한 판</li></ul>' +
         '<p style="margin-top:20px"><a class="btn ghost" href="#/">← 처음으로</a></p>' +
@@ -1138,7 +1177,7 @@
     var contentH = pageH - margin * 2 - FOOT_MM;
     var cols, rows, cw, ch;
     if (state.sizeMode === 'auto') {
-      var a = AUTO[state.autoSize] || AUTO.mid;
+      var a = autoPreset();
       cols = a.cols; rows = a.rows;
       cw = (contentW - gapX * (cols - 1)) / cols;
       ch = (contentH - gapY * (rows - 1)) / rows;
@@ -1164,7 +1203,7 @@
     var contentH = pageH - margin * 2 - FOOT_MM;
     var S;
     if (state.sizeMode === 'auto') {
-      var a = AUTO[state.autoSize] || AUTO.mid;
+      var a = autoPreset();
       var cw = (contentW - state.gapX * (a.cols - 1)) / a.cols;
       var ch = (contentH - state.gapY * (a.rows - 1)) / a.rows;
       S = Math.min(cw, ch);
@@ -1224,9 +1263,11 @@
   function heroFoot(cards) {
     var b = false, g = false;
     cards.forEach(function (c) { var h = heroOf(c); if (h === 'boy') b = true; else if (h === 'girl') g = true; });
-    if (b && g) return '남자아이·여자아이 일상·자조';
-    if (g) return '여자아이 일상·자조';
-    if (b) return '남자아이 일상·자조';
+    var allEmo = cards.length > 0 && cards.every(function (c) { return c.cat === 'emotion'; });
+    var kind = allEmo ? '감정·상태' : '일상·자조';
+    if (b && g) return '남자아이·여자아이 ' + kind;
+    if (g) return '여자아이 ' + kind;
+    if (b) return '남자아이 ' + kind;
     return '수업 표현';
   }
 
@@ -1397,6 +1438,8 @@
   function currentCards() {
     if (state.source === 'all') return heroPool(state.hero).slice();
     if (state.source === 'aac') return AACS.slice();
+    if (state.source === 'emo_boy') return BOY_EMOTION.slice();
+    if (state.source === 'emo_girl') return GIRL_EMOTION.slice();
     return selectedCards();
   }
   function currentSeq() {
@@ -1419,8 +1462,13 @@
     return '<select id="pSource" class="p-select" aria-label="인쇄할 모음">' +
       '<option value="mine">내 모음 (' + state.selected.length + '장)</option>' +
       '<option value="all">전체 ' + HEROES[state.hero].label + ' (' + heroPool(state.hero).length + '장)</option>' +
+      '<option value="emo_boy">감정·상태 12장 (남자아이)</option>' +
+      '<option value="emo_girl">감정·상태 12장 (여자아이)</option>' +
       '<option value="aac">표현 AAC 6종</option>' +
     '</select>';
+  }
+  function sourceHintHtml() {
+    return '<p class="p-hint">‘감정·상태 12장’을 고르면 자유 배치일 때 3×4(12칸)로 A4 한 장에 맞춰져요. 형식을 ‘의사소통판’으로 누르면 감정 의사소통판, ‘낱장 카드’면 낱장 카드로 바로 인쇄돼요.</p>';
   }
   function seqSelectHtml() {
     var opts = SEQS.map(function (s) {
@@ -1442,7 +1490,7 @@
       '<p class="sec-sub">왼쪽에서 옵션을 고르면 오른쪽 A4 미리보기가 바로 바뀌어요. 미리보기의 글자를 눌러 라벨을 바로 고칠 수도 있어요. 지금 주인공은 <b>' + HEROES[state.hero].ico + ' ' + esc(HEROES[state.hero].label) + '</b> — 위의 주인공 버튼으로 바꾸면 미리보기도 바로 바뀌어요.</p></div>' +
       '<div class="print-layout" id="printLayout" data-format="' + state.format + '">' +
         '<aside class="print-panel" id="printPanel">' +
-          '<div class="p-sec cardonly"><h3>인쇄할 모음</h3>' + sourceSelectHtml() + '</div>' +
+          '<div class="p-sec cardonly"><h3>인쇄할 모음</h3>' + sourceSelectHtml() + sourceHintHtml() + '</div>' +
           '<div class="p-sec"><h3>형식</h3>' +
             '<div class="pill-row">' +
               '<button type="button" data-format="cards">낱장 카드</button>' +
@@ -1706,6 +1754,7 @@
     var ds = t.closest('[data-dump-seq]');
     if (ds) { dumpSeq(ds.dataset.dumpSeq); return; }
     if (t.closest('[data-print-aac]')) { state.format = 'board'; state.source = 'aac'; saveState(); go('#/print'); return; }
+    if (t.closest('[data-print-emo]')) { state.format = 'board'; state.source = 'emo_' + state.hero; saveState(); go('#/print'); return; }
     if (t.closest('[data-add-aac]')) { addMany(AACS.map(function (c) { return c.id; })); return; }
 
     var mv = t.closest('[data-mv]');
