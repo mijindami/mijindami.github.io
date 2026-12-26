@@ -1,0 +1,1313 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#FFF9F0">
+<meta name="description" content="소통·대인관계·자기조절·집단생활 4영역 사회성기술놀이 40선 — 치료실용 오리지널 활동 가이드. 유형별 임상 팁, 동기 카드 11종, 수업 타이머, 오늘의 수업함.">
+<title>🎲 사회성기술놀이 40선</title>
+<style>
+  :root{
+    --bg:#FBF6EC; --paper:#FFFDF8; --paper-2:#FFF9EF;
+    --ink:#332C24; --ink-2:#6C6052; --ink-3:#948878;
+    --line:#EADFCB; --line-2:#DCCDB4;
+    --accent:#D9773B; --accent-deep:#B45322; --accent-soft:#FBE8D8;
+    /* 영역 파스텔 색 코딩 (스카이/앰버/코랄/민트) */
+    --comm-main:#3E97BE; --comm-deep:#2A6E8F; --comm-soft:#E3F3FA; --comm-line:#B7DCEC;
+    --social-main:#D19A2C; --social-deep:#8F640E; --social-soft:#FCF2D6; --social-line:#EDD897;
+    --self-main:#E67C5B; --self-deep:#B24E2E; --self-soft:#FDE7DF; --self-line:#F5C3B1;
+    --group-main:#59A283; --group-deep:#38715A; --group-soft:#E3F3EA; --group-line:#B6DDC9;
+    --shadow:0 4px 0 rgba(150,110,60,.12), 0 14px 28px rgba(120,80,30,.08);
+    --shadow-soft:0 2px 0 rgba(150,110,60,.08), 0 6px 14px rgba(120,80,30,.06);
+    --r:18px;
+  }
+  [data-area="comm"]{--a-main:var(--comm-main);--a-deep:var(--comm-deep);--a-soft:var(--comm-soft);--a-line:var(--comm-line);}
+  [data-area="social"]{--a-main:var(--social-main);--a-deep:var(--social-deep);--a-soft:var(--social-soft);--a-line:var(--social-line);}
+  [data-area="self"]{--a-main:var(--self-main);--a-deep:var(--self-deep);--a-soft:var(--self-soft);--a-line:var(--self-line);}
+  [data-area="group"]{--a-main:var(--group-main);--a-deep:var(--group-deep);--a-soft:var(--group-soft);--a-line:var(--group-line);}
+  [data-tone="sky"]{--t-main:var(--comm-main);--t-deep:var(--comm-deep);--t-soft:var(--comm-soft);--t-line:var(--comm-line);}
+  [data-tone="amber"]{--t-main:var(--social-main);--t-deep:var(--social-deep);--t-soft:var(--social-soft);--t-line:var(--social-line);}
+  [data-tone="coral"]{--t-main:var(--self-main);--t-deep:var(--self-deep);--t-soft:var(--self-soft);--t-line:var(--self-line);}
+  [data-tone="mint"]{--t-main:var(--group-main);--t-deep:var(--group-deep);--t-soft:var(--group-soft);--t-line:var(--group-line);}
+  *{box-sizing:border-box;}
+  [hidden]{display:none !important;}
+  html,body{margin:0;padding:0;min-height:100%;}
+  body{
+    background:
+      radial-gradient(circle at 6% 0%, #FDEBD3 0, transparent 38%),
+      radial-gradient(circle at 100% 4%, #DFF1EF 0, transparent 36%),
+      radial-gradient(circle at 50% 100%, #FBEFE0 0, transparent 46%),
+      var(--bg);
+    color:var(--ink);
+    font-family:"Pretendard","Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",system-ui,-apple-system,sans-serif;
+    -webkit-text-size-adjust:100%; -webkit-tap-highlight-color:transparent;
+    line-height:1.5;
+  }
+  body.no-scroll{overflow:hidden;}
+  button{font-family:inherit;color:inherit;cursor:pointer;}
+  button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid #4E9BC4;outline-offset:2px;}
+  a{color:var(--accent-deep);}
+
+  /* ============ header ============ */
+  .top{position:sticky;top:0;z-index:30;background:rgba(255,250,242,.93);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1.5px solid var(--line);}
+  .top-inner{max-width:1080px;margin:0 auto;padding:10px 16px 0;}
+  .brand{display:flex;align-items:center;gap:10px;}
+  .brand-badge{width:42px;height:42px;flex:0 0 42px;border-radius:14px;background:var(--accent-soft);border:1.5px solid #F3CDB3;display:flex;align-items:center;justify-content:center;font-size:24px;}
+  .brand h1{margin:0;font-size:clamp(18px,2.8vw,24px);font-weight:900;letter-spacing:-.02em;line-height:1.2;}
+  .brand p{margin:2px 0 0;font-size:12px;font-weight:700;color:var(--ink-2);}
+  .tabs{display:flex;gap:2px;margin-top:8px;overflow-x:auto;scrollbar-width:none;}
+  .tabs::-webkit-scrollbar{display:none;}
+  .tab-btn{flex:0 0 auto;display:inline-flex;align-items:center;gap:6px;text-decoration:none;color:var(--ink-2);font-weight:800;font-size:14px;padding:10px 14px 9px;border-bottom:3.5px solid transparent;border-radius:12px 12px 0 0;white-space:nowrap;}
+  .tab-btn:hover{background:rgba(217,119,59,.07);}
+  .tab-btn.active{color:var(--ink);border-bottom-color:var(--accent);background:rgba(217,119,59,.09);}
+  .tab-count{display:inline-flex;align-items:center;justify-content:center;min-width:20px;height:20px;padding:0 6px;border-radius:999px;background:var(--accent);color:#fff;font-size:11.5px;font-weight:900;}
+  .tab-count.zero{background:#D8CBB6;color:#6C6052;}
+
+  .wrap{max-width:1080px;margin:0 auto;padding:16px 16px 46px;}
+
+  /* ============ play tab tools ============ */
+  .search-row{display:flex;gap:10px;flex-wrap:wrap;}
+  .search-box{flex:1 1 280px;display:flex;align-items:center;gap:8px;background:var(--paper);border:1.5px solid var(--line-2);border-radius:14px;padding:0 12px;box-shadow:var(--shadow-soft);}
+  .search-box .s-ico{font-size:18px;}
+  .search-box input{flex:1;min-width:0;border:0;outline:none;background:transparent;padding:13px 0;font:inherit;font-size:15px;color:var(--ink);}
+  .search-box input::placeholder{color:#A99C8A;}
+  .btn-primary{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:0;border-radius:14px;padding:12px 18px;min-height:50px;font-size:15px;font-weight:900;color:#fff;background:linear-gradient(180deg,#E5894B,#D9773B);box-shadow:0 4px 0 var(--accent-deep);transition:transform .1s;}
+  .btn-primary:hover{filter:brightness(1.03);}
+  .btn-primary:active{transform:translateY(2px);box-shadow:0 2px 0 var(--accent-deep);}
+  .btn-ghost{display:inline-flex;align-items:center;gap:5px;border:1.5px solid var(--line-2);background:var(--paper);border-radius:12px;padding:9px 13px;font-size:13.5px;font-weight:800;color:var(--ink-2);min-height:42px;}
+  .btn-ghost:hover{background:#FFF3E4;}
+  .btn-ghost.danger{color:#B2432F;border-color:#EFC6B9;}
+  .btn-ghost.armed{background:#C94A3A;border-color:#9E3428;color:#fff;}
+
+  .chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;}
+  .chip{display:inline-flex;align-items:center;gap:5px;padding:8px 13px;min-height:42px;border-radius:999px;border:1.5px solid var(--line-2);background:var(--paper);font-weight:800;font-size:13.5px;color:var(--ink-2);white-space:nowrap;}
+  .chip b{font-size:11.5px;background:rgba(80,60,30,.08);padding:1px 7px;border-radius:999px;font-weight:900;}
+  .chip:hover{border-color:var(--a-main);color:var(--ink);}
+  .chip[data-area="all"]{--a-main:var(--accent);--a-deep:var(--accent-deep);}
+  .chip[data-area="fav"]{--a-main:#D9A226;--a-deep:#8F640E;}
+  .chip.active{background:var(--a-main);border-color:var(--a-deep);color:#fff;box-shadow:0 3px 0 var(--a-deep);}
+  .chip.active b{background:rgba(255,255,255,.28);}
+  .quick-links{display:flex;flex-wrap:wrap;gap:8px 16px;margin-top:11px;font-size:12.5px;font-weight:700;color:var(--ink-2);}
+  .quick-links a{text-decoration:none;border-bottom:1.5px dotted #C9B89E;}
+  .result-note{margin-top:10px;font-size:13px;font-weight:800;color:var(--accent-deep);min-height:0;}
+
+  /* ============ area blocks & play cards ============ */
+  .area-block{margin-top:22px;}
+  .area-head{display:flex;align-items:center;gap:10px;margin-bottom:10px;}
+  .area-ico{width:42px;height:42px;flex:0 0 42px;border-radius:13px;background:var(--a-soft);border:1.5px solid var(--a-line);display:flex;align-items:center;justify-content:center;font-size:21px;}
+  .area-head h2{margin:0;font-size:18px;font-weight:900;color:var(--a-deep);display:flex;align-items:center;gap:8px;letter-spacing:-.01em;}
+  .area-count{font-size:11.5px;font-weight:900;color:var(--a-deep);background:var(--a-soft);border:1px solid var(--a-line);padding:1px 9px;border-radius:999px;}
+  .area-head p{margin:1px 0 0;font-size:12.5px;font-weight:700;color:var(--ink-2);line-height:1.35;}
+  .play-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(232px,1fr));gap:13px;}
+  .play-card{position:relative;display:flex;flex-direction:column;gap:7px;text-align:left;background:var(--paper);border:1.5px solid var(--a-line);border-top:5px solid var(--a-main);border-radius:16px;padding:13px 13px 12px;box-shadow:var(--shadow-soft);transition:transform .14s,box-shadow .14s;cursor:pointer;min-height:172px;}
+  .play-card:hover{transform:translateY(-2px);box-shadow:var(--shadow);}
+  .pc-top{display:flex;align-items:center;gap:8px;}
+  .pc-icon{width:42px;height:42px;flex:0 0 42px;border-radius:13px;background:var(--a-soft);display:flex;align-items:center;justify-content:center;font-size:22px;line-height:1;}
+  .pc-head{display:flex;flex-direction:column;gap:2px;min-width:0;}
+  .pc-num{font-size:11px;font-weight:900;color:var(--a-deep);letter-spacing:.04em;}
+  .pc-goal{display:inline-block;font-size:11px;font-weight:800;color:var(--a-deep);background:var(--a-soft);border:1px solid var(--a-line);padding:2px 7px;border-radius:999px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%;line-height:1.45;}
+  .pc-fav{margin-left:auto;align-self:flex-start;width:36px;height:36px;flex:0 0 36px;border-radius:50%;border:1.5px solid transparent;background:transparent;font-size:19px;line-height:1;color:#C9BBA4;display:flex;align-items:center;justify-content:center;}
+  .pc-fav:hover{background:var(--a-soft);border-color:var(--a-line);}
+  .pc-fav.on{color:#E0A526;}
+  .pc-title{margin:2px 0 0;font-size:16.5px;font-weight:900;letter-spacing:-.015em;line-height:1.3;color:var(--ink);}
+  .pc-sum{margin:0;font-size:13px;line-height:1.5;color:var(--ink-2);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;flex:1;}
+  .pc-tags{display:flex;flex-wrap:wrap;gap:5px;margin-top:2px;}
+  .pill{display:inline-block;font-size:11px;font-weight:800;padding:2px 8px;border-radius:999px;background:#F4ECDD;color:#7A6C59;border:1px solid #E4D6BF;white-space:nowrap;}
+  .pill.pill-area{background:var(--a-soft);border-color:var(--a-line);color:var(--a-deep);}
+  .empty{margin-top:18px;padding:30px 18px;text-align:center;background:var(--paper);border:1.5px dashed var(--line-2);border-radius:18px;color:var(--ink-2);font-size:14.5px;font-weight:700;line-height:1.7;}
+
+  /* ============ overlays & detail sheet ============ */
+  .overlay{position:fixed;inset:0;z-index:60;background:rgba(46,33,18,.5);display:flex;align-items:flex-end;justify-content:center;animation:fadeIn .16s ease-out;}
+  @keyframes fadeIn{from{opacity:0;}to{opacity:1;}}
+  @keyframes slideUp{from{transform:translateY(34px);opacity:.5;}to{transform:none;opacity:1;}}
+  @keyframes popIn{from{transform:scale(.92);opacity:0;}to{transform:scale(1);opacity:1;}}
+  @keyframes pop{0%{transform:scale(1);}45%{transform:scale(1.06);}100%{transform:scale(1);}}
+  .sheet{width:100%;max-width:740px;max-height:93vh;max-height:93dvh;background:var(--paper);border-radius:22px 22px 0 0;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 -10px 40px rgba(40,25,10,.25);animation:slideUp .22s ease-out;}
+  @media(min-width:760px){.overlay{align-items:center;padding:22px;} .sheet{border-radius:24px;}}
+  .sheet-band{position:relative;flex:0 0 auto;padding:16px 18px 14px;background:linear-gradient(135deg,var(--a-soft) 0%,#FFFDF8 82%);border-bottom:1.5px solid var(--a-line);}
+  .sheet-close{position:absolute;top:12px;right:12px;width:40px;height:40px;border-radius:50%;border:1.5px solid var(--a-line);background:rgba(255,255,255,.85);font-size:17px;font-weight:800;color:var(--a-deep);display:flex;align-items:center;justify-content:center;}
+  .sheet-close:hover{background:#fff;}
+  .sb-num{font-size:12px;font-weight:900;letter-spacing:.05em;color:var(--a-deep);}
+  .sheet-band h2{margin:3px 40px 0 0;font-size:clamp(20px,3.2vw,25px);font-weight:900;letter-spacing:-.02em;line-height:1.25;color:var(--ink);}
+  .sb-emoji{display:inline-block;margin-right:4px;}
+  .sb-sum{margin:7px 0 0;font-size:14.5px;line-height:1.55;color:#4A3E31;font-weight:600;}
+  .sb-goal{display:inline-flex;align-items:center;gap:4px;margin-top:9px;font-size:12.5px;font-weight:900;color:var(--a-deep);background:rgba(255,255,255,.75);border:1.5px solid var(--a-line);padding:4px 11px;border-radius:999px;}
+  .sb-tags{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px;}
+  .sb-tags .pill{background:rgba(255,255,255,.8);border-color:var(--a-line);color:var(--a-deep);}
+  .sheet-body{overflow-y:auto;-webkit-overflow-scrolling:touch;padding:14px 18px 22px;}
+  .meta-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;}
+  .meta{background:var(--paper-2);border:1px solid var(--line);border-radius:12px;padding:8px 11px;}
+  .meta.wide{grid-column:1/-1;}
+  .meta b{display:block;font-size:11px;font-weight:800;color:var(--ink-3);letter-spacing:.03em;margin-bottom:1px;}
+  .meta span{font-size:13.5px;font-weight:700;color:var(--ink);line-height:1.45;}
+  .d-sec{margin-top:18px;}
+  .d-sec h3{display:flex;align-items:center;gap:6px;margin:0 0 8px;font-size:15px;font-weight:900;letter-spacing:-.01em;}
+  .sec-hint{font-size:11px;font-weight:800;color:var(--ink-3);background:#F2E9DA;padding:1px 7px;border-radius:999px;}
+
+  .tips-box{margin-top:14px;background:linear-gradient(135deg,#F3F7FD,#FDF7EE);border:1.5px solid #D5DEEE;border-radius:14px;padding:0;overflow:hidden;}
+  .tips-box summary{list-style:none;display:flex;align-items:center;gap:7px;padding:10px 13px;font-size:13.5px;font-weight:900;color:#3B4C69;cursor:pointer;}
+  .tips-box summary::-webkit-details-marker{display:none;}
+  .tips-sub{font-size:11px;font-weight:800;color:#6A7C99;background:#E6EDF8;padding:1px 8px;border-radius:999px;}
+  .tips-box .chev{margin-left:auto;transition:transform .15s;font-size:12px;color:#6A7C99;}
+  .tips-box[open] .chev{transform:rotate(180deg);}
+  .tips-list{display:flex;flex-direction:column;gap:6px;padding:0 11px 11px;}
+  .tip-row{display:flex;gap:8px;align-items:flex-start;background:rgba(255,255,255,.8);border-radius:10px;padding:7px 9px;font-size:13.5px;line-height:1.5;font-weight:600;color:#3A342C;}
+  .tip-badge{flex:0 0 auto;font-size:11px;font-weight:900;color:#fff;padding:2px 7px;border-radius:7px;margin-top:2px;letter-spacing:.02em;}
+  .tip-badge.asd{background:#3E8FB5;}
+  .tip-badge.adhd{background:#D9773B;}
+  .tip-badge.ld{background:#4E9377;}
+
+  .steps{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:7px;}
+  .steps li{display:flex;gap:10px;background:var(--paper-2);border:1px solid var(--line);border-radius:12px;padding:9px 11px;font-size:14.5px;line-height:1.55;font-weight:600;color:#3D342A;}
+  .step-no{flex:0 0 24px;height:24px;border-radius:50%;background:var(--a-main);color:#fff;font-weight:900;font-size:12.5px;display:flex;align-items:center;justify-content:center;margin-top:1px;}
+  .phrases{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px;}
+  .phrases li{background:var(--a-soft);border-left:4px solid var(--a-main);border-radius:0 10px 10px 0;padding:8px 12px;font-size:14px;line-height:1.5;font-weight:700;color:#3A3026;}
+  .diff-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px;}
+  .diff{border-radius:12px;padding:9px 11px;font-size:13.5px;line-height:1.5;font-weight:600;}
+  .diff b{display:block;font-size:12.5px;font-weight:900;margin-bottom:2px;}
+  .diff p{margin:0;}
+  .diff.easy{background:#EFF7EE;border:1px solid #CBE5C9;}
+  .diff.easy b{color:#3B7A4A;}
+  .diff.hard{background:#FFF0E7;border:1px solid #F4CDB8;}
+  .diff.hard b{color:#B45322;}
+  .obs-list{display:flex;flex-direction:column;gap:6px;}
+  .obs-item{display:flex;align-items:flex-start;gap:10px;padding:8px 11px;background:var(--paper-2);border:1.5px solid var(--line);border-radius:12px;cursor:pointer;font-size:14px;font-weight:700;line-height:1.45;transition:background .12s,border-color .12s;}
+  .obs-item input{flex:0 0 22px;width:22px;height:22px;margin:0;accent-color:var(--a-main);}
+  .obs-item.on{background:var(--a-soft);border-color:var(--a-line);color:var(--a-deep);}
+  #d-memo{width:100%;border:1.5px solid var(--line-2);border-radius:12px;background:var(--paper-2);padding:10px 12px;font:inherit;font-size:14.5px;line-height:1.5;color:var(--ink);resize:vertical;min-height:74px;}
+  #d-memo::placeholder{color:#A99C8A;}
+  .timer-box{background:var(--paper-2);border:1.5px solid var(--line);border-radius:14px;padding:12px 13px;display:flex;flex-direction:column;align-items:center;gap:9px;}
+  .timer-display{font-size:42px;font-weight:900;letter-spacing:.02em;font-variant-numeric:tabular-nums;line-height:1;color:var(--ink);padding:6px 18px;border-radius:12px;cursor:pointer;user-select:none;min-width:180px;text-align:center;}
+  .timer-display.running{color:var(--a-deep);}
+  .timer-display.done{color:#C94A3A;font-size:30px;padding:12px 18px;}
+  .timer-btns{display:flex;gap:7px;flex-wrap:wrap;justify-content:center;}
+  .tbtn{border:1.5px solid var(--a-line);background:#fff;color:var(--a-deep);font-weight:900;font-size:14px;padding:9px 16px;border-radius:11px;min-height:44px;}
+  .tbtn:hover{background:var(--a-soft);}
+  .tbtn-reset{border-color:var(--line-2);color:var(--ink-2);}
+  .timer-hint{margin:0;font-size:11.5px;font-weight:700;color:var(--ink-3);}
+  .sheet-foot{flex:0 0 auto;display:flex;gap:8px;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:var(--paper);border-top:1.5px solid var(--line);}
+  .act-btn{flex:1;border:1.5px solid var(--line-2);background:var(--paper-2);border-radius:13px;padding:12px 10px;min-height:50px;font-size:14.5px;font-weight:900;color:var(--ink-2);}
+  .act-btn:hover{border-color:var(--accent);}
+  .act-btn.on{background:var(--accent);border-color:var(--accent-deep);color:#fff;box-shadow:0 3px 0 var(--accent-deep);}
+
+  /* ============ cards tab ============ */
+  .sec-head h2{margin:0;font-size:clamp(20px,3.4vw,26px);font-weight:900;letter-spacing:-.02em;}
+  .sec-head p{margin:5px 0 0;font-size:14px;font-weight:600;color:var(--ink-2);line-height:1.55;}
+  .cards-hero{margin-top:13px;display:flex;gap:10px;flex-wrap:wrap;}
+  .cards-hero .btn-primary{flex:1 1 220px;min-height:54px;font-size:16px;}
+  .cards-hero .btn-ghost{min-height:54px;font-size:14.5px;background:var(--paper);}
+  .cards-group{margin-top:24px;}
+  .cards-group h3{margin:0 0 4px;font-size:17px;font-weight:900;color:var(--ink);display:flex;align-items:center;gap:8px;}
+  .cards-group .cg-note{margin:0 0 10px;font-size:12.5px;font-weight:700;color:var(--ink-2);}
+  .cards-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px;}
+  .motif-card{display:flex;flex-direction:column;gap:6px;text-align:left;background:linear-gradient(160deg,var(--t-soft) 0%,var(--paper) 62%);border:1.5px solid var(--t-line);border-top:6px solid var(--t-main);border-radius:18px;padding:13px 14px 12px;box-shadow:var(--shadow-soft);min-height:176px;transition:transform .14s,box-shadow .14s;}
+  .motif-card:hover{transform:translateY(-2px);box-shadow:var(--shadow);}
+  .mc-top{display:flex;align-items:center;gap:8px;}
+  .mc-emoji{width:48px;height:48px;flex:0 0 48px;border-radius:15px;background:rgba(255,255,255,.8);border:1.5px solid var(--t-line);display:flex;align-items:center;justify-content:center;font-size:27px;}
+  .mc-aud{font-size:11.5px;font-weight:900;color:var(--t-deep);background:rgba(255,255,255,.75);border:1px solid var(--t-line);padding:2px 8px;border-radius:999px;line-height:1.5;}
+  .mc-line{margin-top:3px;font-size:17px;font-weight:900;letter-spacing:-.015em;color:var(--ink);line-height:1.3;}
+  .mc-mission{font-size:12.5px;font-weight:600;color:var(--ink-2);line-height:1.45;flex:1;}
+  .mc-mission b{display:block;font-size:10.5px;font-weight:900;color:var(--t-deep);letter-spacing:.04em;margin-bottom:1px;}
+  .mc-more{align-self:flex-end;font-size:12px;font-weight:900;color:var(--t-deep);}
+
+  /* stage */
+  .stage-overlay{align-items:stretch;justify-content:center;background:linear-gradient(150deg,var(--t-soft,#FDEBD3) 0%,#FFFDF8 55%,var(--t-soft,#FDEBD3) 100%);padding:0;}
+  .stage-wrap{position:relative;width:100%;max-width:860px;margin:0 auto;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:20px 18px 26px;}
+  .stage-close{position:absolute;top:14px;right:14px;width:44px;height:44px;border-radius:50%;border:1.5px solid var(--t-line,#EADFCB);background:rgba(255,255,255,.85);font-size:18px;font-weight:800;color:var(--t-deep,#6C6052);z-index:2;}
+  .stage-card{width:100%;max-width:560px;background:rgba(255,255,255,.88);border:2.5px solid var(--t-line);border-top:10px solid var(--t-main);border-radius:30px;padding:26px 24px 24px;text-align:center;box-shadow:0 18px 50px rgba(90,60,20,.16);display:flex;flex-direction:column;align-items:center;gap:10px;animation:popIn .25s ease-out;}
+  .stage-aud{font-size:13px;font-weight:900;color:var(--t-deep);background:var(--t-soft);border:1.5px solid var(--t-line);padding:4px 13px;border-radius:999px;}
+  .stage-emoji{font-size:clamp(92px,22vw,156px);line-height:1.05;filter:drop-shadow(0 8px 10px rgba(120,80,30,.15));}
+  .stage-line{font-size:clamp(25px,5.4vw,40px);font-weight:900;letter-spacing:-.03em;line-height:1.22;color:var(--ink);word-break:keep-all;}
+  .stage-speech{font-size:clamp(14px,2.6vw,17px);font-weight:700;color:var(--t-deep);line-height:1.5;word-break:keep-all;}
+  .stage-mission{width:100%;max-width:440px;background:var(--t-soft);border:1.5px solid var(--t-line);border-radius:16px;padding:11px 14px;display:flex;flex-direction:column;gap:2px;}
+  .sm-label{font-size:11.5px;font-weight:900;color:var(--t-deep);letter-spacing:.06em;}
+  .stage-mission span:last-child{font-size:15px;font-weight:800;color:#3A3026;line-height:1.45;word-break:keep-all;}
+  .stage-actions{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;}
+  .stage-actions button{border:1.5px solid var(--t-line,#DCCDB4);background:#fff;border-radius:14px;padding:12px 18px;min-height:50px;font-size:14.5px;font-weight:900;color:var(--t-deep,#6C6052);box-shadow:0 3px 0 rgba(120,90,40,.14);}
+  .stage-actions button:active{transform:translateY(2px);box-shadow:none;}
+
+  /* print */
+  .print-overlay{flex-direction:column;align-items:stretch;justify-content:flex-start;background:rgba(40,30,18,.62);}
+  .print-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:10px 14px;background:var(--paper);border-bottom:1.5px solid var(--line);}
+  .print-title{font-size:14px;font-weight:900;color:var(--ink);}
+  .print-actions{display:flex;gap:8px;}
+  .print-actions .btn-primary{min-height:44px;padding:10px 18px;font-size:14px;}
+  .print-scroll{flex:1;overflow:auto;padding:16px;}
+  .print-sheet{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;max-width:760px;margin:0 auto;background:#fff;padding:14px;border-radius:14px;box-shadow:0 12px 30px rgba(0,0,0,.25);}
+  .print-card{display:flex;flex-direction:column;gap:6px;background:linear-gradient(160deg,var(--t-soft) 0%,#fff 66%);border:1.5px dashed #C4B499;border-top:7px solid var(--t-main);border-radius:14px;padding:12px 12px 10px;aspect-ratio:1.32/1;overflow:hidden;break-inside:avoid;page-break-inside:avoid;}
+  .prc-top{display:flex;align-items:center;justify-content:space-between;gap:6px;}
+  .prc-aud{font-size:10.5px;font-weight:900;color:var(--t-deep);background:rgba(255,255,255,.8);border:1px solid var(--t-line);padding:1px 7px;border-radius:999px;}
+  .prc-star{font-size:12px;}
+  .prc-emoji{font-size:clamp(38px,7vw,58px);line-height:1;text-align:center;}
+  .prc-line{font-size:clamp(14px,2.4vw,19px);font-weight:900;letter-spacing:-.02em;line-height:1.25;text-align:center;color:var(--ink);word-break:keep-all;}
+  .prc-mission{margin-top:auto;font-size:11.5px;font-weight:700;color:#4A3E31;line-height:1.4;background:rgba(255,255,255,.75);border-radius:9px;padding:6px 8px;word-break:keep-all;}
+  .prc-mission b{display:block;font-size:9.5px;font-weight:900;color:var(--t-deep);letter-spacing:.05em;}
+
+  /* ============ theory tab ============ */
+  .theory-card{margin-top:16px;background:var(--paper);border:1.5px solid var(--line);border-radius:20px;padding:17px 17px 16px;box-shadow:var(--shadow-soft);}
+  .theory-card h3{margin:0 0 10px;font-size:17px;font-weight:900;letter-spacing:-.015em;display:flex;align-items:center;gap:7px;flex-wrap:wrap;}
+  .theory-card h4{margin:0 0 6px;font-size:15px;font-weight:900;color:var(--ink);}
+  .th-lead{margin:0 0 12px;font-size:13.5px;font-weight:600;color:var(--ink-2);line-height:1.6;}
+  .th-note{margin:11px 0 0;font-size:13px;font-weight:600;color:var(--ink-2);line-height:1.6;}
+  .theory-highlight{border:2px solid #E9B98A;background:linear-gradient(170deg,#FFF4E4 0%,var(--paper) 46%);box-shadow:0 5px 0 rgba(190,120,50,.14),0 12px 24px rgba(150,90,30,.1);}
+  .theory-highlight h3{font-size:19px;}
+  .th-kicker{display:inline-block;font-size:11px;font-weight:900;letter-spacing:.06em;color:#fff;background:var(--accent);padding:3px 10px;border-radius:999px;margin-bottom:8px;}
+  .profile-grid{display:grid;grid-template-columns:1fr;gap:10px;}
+  @media(min-width:820px){.profile-grid{grid-template-columns:1fr;}}
+  .profile{border-radius:15px;border:1.5px solid #DCE4F1;background:#F7FAFE;overflow:hidden;}
+  .profile.prof-asd{border-color:#BFDDEB;background:#F2F9FD;}
+  .profile.prof-adhd{border-color:#F3C9B3;background:#FFF5EE;}
+  .profile.prof-ld{border-color:#BCDECC;background:#F1F9F4;}
+  .profile summary{list-style:none;display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:11px 13px;font-size:14.5px;font-weight:900;color:var(--ink);cursor:pointer;}
+  .profile summary::-webkit-details-marker{display:none;}
+  .profile .chev{margin-left:auto;font-size:12px;color:var(--ink-3);transition:transform .15s;}
+  .profile[open] .chev{transform:rotate(180deg);}
+  .prof-badge{font-size:12px;font-weight:900;color:#fff;padding:3px 9px;border-radius:8px;letter-spacing:.03em;}
+  .prof-asd .prof-badge{background:#3E8FB5;}
+  .prof-adhd .prof-badge{background:#D9773B;}
+  .prof-ld .prof-badge{background:#4E9377;}
+  .profile ul{margin:0;padding:2px 16px 13px 30px;display:flex;flex-direction:column;gap:6px;font-size:13.5px;line-height:1.55;font-weight:600;color:#3D342A;}
+  .profile ul b{font-weight:900;color:var(--ink);}
+
+  .area-map{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:11px;}
+  .am-box{border-radius:16px;padding:13px 13px 12px;background:var(--a-soft);border:1.5px solid var(--a-line);border-top:6px solid var(--a-main);}
+  .am-box .am-top{display:flex;align-items:center;gap:8px;}
+  .am-box .am-ico{font-size:24px;}
+  .am-box h4{margin:0;font-size:15.5px;font-weight:900;color:var(--a-deep);}
+  .am-box p{margin:5px 0 0;font-size:13px;font-weight:600;color:#3D342A;line-height:1.5;}
+  .am-box .am-ex{margin-top:7px;font-size:11.5px;font-weight:800;color:var(--a-deep);background:rgba(255,255,255,.7);border:1px solid var(--a-line);border-radius:9px;padding:4px 8px;line-height:1.4;}
+
+  .two-col{display:grid;grid-template-columns:1fr;gap:11px;}
+  @media(min-width:760px){.two-col{grid-template-columns:1fr 1fr;}}
+  .mini-card{background:var(--paper-2);border:1.5px solid var(--line);border-radius:15px;padding:13px 14px;}
+  .mini-card p{margin:0 0 7px;font-size:13.5px;line-height:1.6;font-weight:600;color:#3D342A;}
+  .mini-card ul{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:4px;font-size:13px;line-height:1.55;font-weight:600;color:var(--ink-2);}
+  .mini-card ul b{color:var(--ink);font-weight:900;}
+
+  .coach-steps{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:9px;}
+  .coach-steps li{display:flex;gap:11px;background:var(--paper-2);border:1.5px solid var(--line);border-radius:14px;padding:11px 12px;}
+  .cs-no{flex:0 0 30px;height:30px;border-radius:50%;background:var(--accent);color:#fff;font-weight:900;font-size:15px;display:flex;align-items:center;justify-content:center;margin-top:1px;}
+  .coach-steps b{display:block;font-size:14.5px;font-weight:900;color:var(--ink);}
+  .coach-steps p{margin:3px 0 0;font-size:13.5px;line-height:1.58;font-weight:600;color:#3D342A;}
+  .tip-list{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px;font-size:13.5px;line-height:1.58;font-weight:600;color:#3D342A;}
+  .tip-list b{font-weight:900;color:var(--ink);}
+  .book-card{background:linear-gradient(160deg,#F5EEE0 0%,var(--paper) 60%);}
+  .book-card p{margin:0 0 8px;font-size:13.5px;line-height:1.6;font-weight:600;color:#3D342A;}
+  .book-link{display:inline-flex;align-items:center;gap:6px;text-decoration:none;font-size:14px;font-weight:900;color:#fff;background:var(--accent);border-radius:12px;padding:11px 16px;box-shadow:0 3px 0 var(--accent-deep);}
+  .book-link:active{transform:translateY(2px);box-shadow:none;}
+
+  /* ============ session tab ============ */
+  .session-tools{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:13px;}
+  .session-summary{font-size:14px;font-weight:900;color:var(--accent-deep);background:var(--accent-soft);border:1.5px solid #F3CDB3;padding:6px 13px;border-radius:999px;}
+  .session-tool-btns{display:flex;gap:8px;flex-wrap:wrap;}
+  .sess-item{--a-main:var(--accent);--a-deep:var(--accent-deep);--a-soft:var(--accent-soft);--a-line:#F3CDB3;margin-top:11px;background:var(--paper);border:1.5px solid var(--a-line);border-left:7px solid var(--a-main);border-radius:16px;padding:11px 12px 11px 13px;box-shadow:var(--shadow-soft);}
+  .si-main{display:flex;align-items:flex-start;gap:10px;}
+  .si-check{flex:0 0 40px;width:40px;height:40px;display:flex;align-items:center;justify-content:center;cursor:pointer;position:relative;}
+  .si-check input{position:absolute;inset:0;width:100%;height:100%;opacity:0;margin:0;cursor:pointer;}
+  .si-checkmark{width:32px;height:32px;border-radius:10px;border:2px solid var(--a-line);background:#fff;display:flex;align-items:center;justify-content:center;font-size:17px;font-weight:900;color:transparent;}
+  .si-check input:checked + .si-checkmark{background:var(--a-main);border-color:var(--a-deep);color:#fff;}
+  .si-info{flex:1;min-width:0;}
+  .si-title{display:flex;align-items:center;gap:6px;flex-wrap:wrap;border:0;background:transparent;padding:0;text-align:left;font-size:15.5px;font-weight:900;color:var(--ink);line-height:1.35;}
+  .si-title:hover .si-name{text-decoration:underline;}
+  .si-num{font-size:11px;font-weight:900;color:var(--a-deep);background:var(--a-soft);padding:1px 6px;border-radius:6px;}
+  .si-badge{font-size:10.5px;font-weight:900;color:var(--a-deep);background:var(--a-soft);border:1px solid var(--a-line);padding:1px 7px;border-radius:999px;}
+  .si-goal{font-size:12px;font-weight:700;color:var(--ink-2);margin-top:2px;}
+  .si-btns{display:flex;gap:5px;flex:0 0 auto;}
+  .si-btns button{width:38px;height:38px;border-radius:10px;border:1.5px solid var(--line-2);background:var(--paper-2);font-size:15px;font-weight:900;color:var(--ink-2);display:flex;align-items:center;justify-content:center;}
+  .si-btns button:disabled{opacity:.35;cursor:default;}
+  .si-btns button[data-act="remove"]{color:#B2432F;border-color:#EFC6B9;}
+  .si-memo{width:100%;margin-top:9px;border:1.5px solid var(--line-2);border-radius:11px;background:var(--paper-2);padding:9px 11px;font:inherit;font-size:13.5px;font-weight:600;color:var(--ink);}
+  .si-memo::placeholder{color:#A99C8A;}
+  .sess-item.done{opacity:.62;}
+  .sess-item.done .si-name{text-decoration:line-through;}
+
+  /* toast */
+  .toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%) translateY(8px);z-index:90;background:#3B3024;color:#fff;font-size:14px;font-weight:800;padding:11px 18px;border-radius:999px;box-shadow:0 10px 24px rgba(0,0,0,.25);opacity:0;transition:opacity .2s,transform .2s;max-width:90vw;text-align:center;pointer-events:none;}
+  .toast.show{opacity:1;transform:translateX(-50%) translateY(0);}
+
+  /* footer */
+  .disclaimer{margin-top:30px;background:var(--paper);border:1.5px dashed var(--line-2);border-radius:16px;padding:13px 16px;font-size:12.5px;line-height:1.65;color:var(--ink-2);font-weight:600;}
+  .disclaimer p{margin:0;}
+  .disclaimer .disc-sub{margin-top:5px;color:var(--ink-3);}
+  .disclaimer strong{color:var(--ink);}
+
+  @media(max-width:560px){
+    .wrap{padding:12px 12px 40px;}
+    .top-inner{padding:8px 12px 0;}
+    .play-grid{grid-template-columns:repeat(auto-fill,minmax(158px,1fr));gap:10px;}
+    .play-card{min-height:160px;padding:11px 11px 10px;}
+    .pc-title{font-size:15px;}
+    .pc-sum{-webkit-line-clamp:2;font-size:12px;}
+    .pc-icon{width:36px;height:36px;flex-basis:36px;font-size:19px;}
+    .diff-grid{grid-template-columns:1fr;}
+    .cards-grid{grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px;}
+    .motif-card{min-height:160px;padding:11px 11px 10px;}
+    .mc-line{font-size:15px;}
+    .sheet-body{padding:12px 13px 18px;}
+    .sheet-band{padding:14px 14px 12px;}
+    .theory-card{padding:14px 13px 13px;}
+    .si-main{flex-wrap:wrap;}
+    .si-btns{margin-left:50px;}
+  }
+
+  /* ============ print ============ */
+  @page{size:A4 portrait;margin:8mm;}
+  @media print{
+    html,body{background:#fff !important;}
+    body > *:not(#print-overlay){display:none !important;}
+    #print-overlay{display:block !important;position:static !important;inset:auto !important;background:#fff !important;padding:0 !important;margin:0 !important;overflow:visible !important;animation:none !important;}
+    .print-bar{display:none !important;}
+    .print-scroll{overflow:visible !important;padding:0 !important;display:block !important;}
+    .print-sheet{display:grid !important;grid-template-columns:repeat(2,1fr) !important;gap:4mm !important;width:100% !important;max-width:none !important;margin:0 !important;padding:0 !important;background:#fff !important;box-shadow:none !important;border-radius:0 !important;}
+    .print-card{height:64mm !important;aspect-ratio:auto !important;border:1.2px dashed #A9987E !important;border-radius:5mm !important;padding:5mm !important;break-inside:avoid;page-break-inside:avoid;-webkit-print-color-adjust:exact !important;print-color-adjust:exact !important;}
+    .print-card:nth-child(8){break-after:page;page-break-after:always;}
+    .prc-emoji{font-size:40px !important;}
+    .prc-line{font-size:17px !important;}
+    .prc-aud{font-size:9.5px !important;}
+    .prc-mission{font-size:10.5px !important;}
+  }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="top-inner">
+    <div class="brand">
+      <span class="brand-badge" aria-hidden="true">🎲</span>
+      <div>
+        <h1>사회성기술놀이 40선</h1>
+        <p>소통 · 대인관계 · 자기조절 · 집단생활 — 치료실용 놀이 가이드</p>
+      </div>
+    </div>
+    <nav class="tabs" aria-label="주요 메뉴">
+      <a href="#play" class="tab-btn active" data-tab="play" aria-current="page">🎲 놀이 40선</a>
+      <a href="#cards" class="tab-btn" data-tab="cards">🃏 동기 카드</a>
+      <a href="#theory" class="tab-btn" data-tab="theory">📘 핵심 이론</a>
+      <a href="#session" class="tab-btn" data-tab="session">📋 오늘의 수업함 <span class="tab-count zero" id="session-count">0</span></a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <!-- ===================== 놀이 40선 ===================== -->
+  <section id="tab-play" class="tab-panel" aria-label="놀이 40선">
+    <div class="search-row">
+      <label class="search-box">
+        <span class="s-ico" aria-hidden="true">🔍</span>
+        <input id="search" type="search" placeholder="놀이 이름 · 준비물 · 목표 기술 검색 (예: 가위바위보, 콩주머니)" autocomplete="off">
+      </label>
+      <button class="btn-primary" id="random-btn" type="button">🎲 오늘 뭐 하지?</button>
+    </div>
+    <div class="chips" id="area-chips" role="group" aria-label="영역 필터">
+      <button class="chip active" type="button" data-area="all">전체 <b>40</b></button>
+      <button class="chip" type="button" data-area="comm">💬 소통 기술 <b>10</b></button>
+      <button class="chip" type="button" data-area="social">🤝 대인관계 기술 <b>10</b></button>
+      <button class="chip" type="button" data-area="self">🧘 자기조절 능력 <b>10</b></button>
+      <button class="chip" type="button" data-area="group">🏫 집단생활 기술 <b>10</b></button>
+      <button class="chip" type="button" data-area="fav">⭐ 즐겨찾기 <b id="fav-count">0</b></button>
+    </div>
+    <div class="quick-links">
+      <a href="#theory">🧩 ASD · ADHD · LD 유형별 지원 포인트 먼저 보기 →</a>
+      <a href="#cards">🃏 오늘의 동기 카드 뽑기 →</a>
+      <a href="#session">📋 오늘의 수업함 →</a>
+    </div>
+    <div class="result-note" id="result-note" aria-live="polite"></div>
+    <div id="play-list"></div>
+  </section>
+
+  <!-- ===================== 동기 카드 ===================== -->
+  <section id="tab-cards" class="tab-panel" aria-label="동기 카드" hidden>
+    <div class="sec-head">
+      <h2>🃏 동기 카드 11종</h2>
+      <p>놀이를 시작하기 전에 아이가 카드를 직접 뽑게 해 보세요. 유아용 8종은 취향·캐릭터 테마, 아동용 3종은 목표(감정조절 · 도움 요청 · 주변 살피기)로 골랐어요. 큰 화면으로 띄워 보여 주거나 A4 카드 시트로 인쇄해 오려 쓸 수 있어요.</p>
+    </div>
+    <div class="cards-hero">
+      <button class="btn-primary" id="draw-card-btn" type="button">🎁 오늘의 카드 뽑기</button>
+      <button class="btn-ghost" id="print-sheet-btn" type="button">🖨️ 인쇄용 카드 시트 보기 (A4)</button>
+    </div>
+    <div id="cards-list"></div>
+  </section>
+
+  <!-- ===================== 핵심 이론 ===================== -->
+  <section id="tab-theory" class="tab-panel" aria-label="핵심 이론" hidden>
+    <div class="sec-head">
+      <h2>📘 핵심 이론 요약</h2>
+      <p>놀이를 고르기 전에 함께 보면 좋은 임상 포인트를 짧게 정리했어요.</p>
+    </div>
+
+    <section class="theory-card theory-highlight">
+      <span class="th-kicker">가장 먼저 보기</span>
+      <h3>🧩 특성별 지원 포인트 — ASD · ADHD · LD</h3>
+      <p class="th-lead">같은 놀이도 아이의 특성에 따라 <b>구조 · 속도 · 언어 지원</b>을 바꾸면 참여가 달라져요. 놀이 상세 화면의 <b>🧩 유형별 임상 팁</b> 박스에서 놀이마다 1줄 힌트를 바로 확인할 수 있어요.</p>
+      <div class="profile-grid">
+        <details class="profile prof-asd" open>
+          <summary><span class="prof-badge">ASD</span> 자폐스펙트럼 — 예측 가능함과 시각 단서 <span class="chev">▾</span></summary>
+          <ul>
+            <li><b>구조를 먼저 보여 주세요.</b> 순서 카드·숫자·타이머로 “무엇을, 얼마나, 다음에 무엇”을 눈에 보이게 해요.</li>
+            <li><b>말은 짧고 구체적으로.</b> “잘 따라와”보다 “한 걸음 앞으로”처럼 행동이 그대로 보이는 지시를 써요.</li>
+            <li><b>눈맞춤·표정은 강요하지 않고,</b> 놀이 규칙 안에서 자연스럽게 유도해요.</li>
+            <li><b>변화가 어려우면</b> 규칙을 바꾸기 전에 미리 예고하고, ‘예고 카드’로 알려 주세요.</li>
+            <li><b>감각 자극 조절.</b> 소리·불빛은 낮추고, 손으로 만질 수 있는 교구를 허용해요.</li>
+          </ul>
+        </details>
+        <details class="profile prof-adhd" open>
+          <summary><span class="prof-badge">ADHD</span> 주의력결핍과잉행동 — 짧게, 자주, 움직이며 <span class="chev">▾</span></summary>
+          <ul>
+            <li><b>한 조각씩 짧게.</b> 3~5분 놀이를 여러 개로 나누고, 지루해지기 전에 마무리해요.</li>
+            <li><b>보이는 타이머·개수 세기</b>로 기다리는 시간을 구체화해요.</li>
+            <li><b>역할을 자주 바꿔</b> 참여를 유지하고, 차례·억제 규칙은 한 번에 하나만 넣어요.</li>
+            <li><b>칭찬은 즉각적으로, 행동 직후에.</b> “바로 그거야! 차례 기다렸네.”</li>
+            <li><b>앉아 있기 어려우면</b> 대기 시간에 몸 움직임(일어났다 앉기, 손 흔들기)을 허용해요.</li>
+          </ul>
+        </details>
+        <details class="profile prof-ld" open>
+          <summary><span class="prof-badge">LD</span> 학습장애 — 낮은 언어 부담, 넉넉한 처리 시간 <span class="chev">▾</span></summary>
+          <ul>
+            <li><b>지시는 한 번에 한 가지.</b> 문장을 3~4낱말로 줄이고 그림·시범을 함께 보여 줘요.</li>
+            <li><b>기다려 주세요.</b> 질문한 뒤 5~10초의 처리 시간을 주고, 대신 말해 주지 않아요.</li>
+            <li><b>시범 → 함께 → 혼자</b> 순서로 단계를 쪼개 모델링해요.</li>
+            <li><b>읽기·쓰기 부담 줄이기.</b> 고르기·가리키기·말하기로 참여하게 하고 기록은 선생님이 도와요.</li>
+            <li><b>틀린 답도 단서로.</b> “힌트 하나 더 줄게” 하고 다시 기회를 줘요.</li>
+          </ul>
+        </details>
+      </div>
+    </section>
+
+    <section class="theory-card">
+      <h3>🗺️ 사회성기술 4가지 영역 한눈에 보기</h3>
+      <div class="area-map">
+        <div class="am-box" data-area="comm">
+          <div class="am-top"><span class="am-ico" aria-hidden="true">💬</span><h4>소통 기술</h4></div>
+          <p>듣기·말하기·질문으로 생각과 마음을 주고받는 기초 기술. 이름 부르기, 차례 주고받기, 힌트로 추리하기.</p>
+          <div class="am-ex">말 전달하기 · 세 가지 힌트 · 이름 부르고 패스하기</div>
+        </div>
+        <div class="am-box" data-area="social">
+          <div class="am-top"><span class="am-ico" aria-hidden="true">🤝</span><h4>대인관계 기술</h4></div>
+          <p>역할과 차례를 이해하고 친구와 관계를 만들어 가는 기술. 질문하기, 부탁하는 말, 함께 협동하기.</p>
+          <div class="am-ex">친구 빙고 · 마법 가루 · 함께 도미노 세우기</div>
+        </div>
+        <div class="am-box" data-area="self">
+          <div class="am-top"><span class="am-ico" aria-hidden="true">🧘</span><h4>자기조절 능력</h4></div>
+          <p>충동과 감정을 알아차리고 스스로 가라앉히는 힘. 기다리기, 반대로 반응하기, 진정 전략.</p>
+          <div class="am-ex">늦게 내기 가위바위보 · 안심 상자 · 기분 전환 포즈</div>
+        </div>
+        <div class="am-box" data-area="group">
+          <div class="am-top"><span class="am-ico" aria-hidden="true">🏫</span><h4>집단생활 기술</h4></div>
+          <p>교실 규칙과 협동, 승패를 받아들이며 함께 지내는 기술. 조용히 규칙 지키기, 함께 통과하기.</p>
+          <div class="am-ex">함께 퍼즐 · 조용한 과일 바구니 · 가위바위보 열차</div>
+        </div>
+      </div>
+      <p class="th-note">네 영역은 따로 노는 것이 아니라 서로 받쳐 주는 기둥이에요. 한 회기 안에서 <b>소통 놀이 → 자기조절 놀이 → 협동 놀이</b>처럼 이어서 구성하면 자연스러워요.</p>
+    </section>
+
+    <section class="theory-card">
+      <h3>👀 공동주의집중 &amp; 마음 이론</h3>
+      <div class="two-col">
+        <div class="mini-card">
+          <h4>공동주의집중 (Joint Attention)</h4>
+          <p>같은 대상을 함께 바라보고, 상대의 관심에 반응하며, 먼저 관심을 나누려고 끌어들이는 능력이에요. 사회성과 언어 발달의 첫 기초가 돼요.</p>
+          <ul>
+            <li><b>반응하기</b> — 아이가 가리키거나 보는 것을 선생님도 따라 보며 “바로 그거야!” 하고 이름 붙여 줘요.</li>
+            <li><b>시작하기</b> — “이것 봐!”, “저기 ○○가 있네.” 하고 선생님이 먼저 관심을 끌어 반응을 기다려요.</li>
+            <li><b>차례 주고받기</b> — 공 패스·이름 부르기·동시에 말하기처럼 주고받는 놀이에서 시선과 시선을 이어 줘요.</li>
+          </ul>
+        </div>
+        <div class="mini-card">
+          <h4>마음 이론 (Theory of Mind)</h4>
+          <p>나와 다른 사람은 보고·듣고·아는 것이 다를 수 있음을 이해하는 능력이에요. 감정 알아보기 → 기분의 원인 추측하기 → 오해와 다름 이해하기 순으로 자라요.</p>
+          <ul>
+            <li><b>감정 이름 붙이기</b> — 표정 카드와 상황 그림으로 “화남·속상함·서운함·부끄러움”을 말로 표현해요.</li>
+            <li><b>마음 추측하기</b> — “지금 ○○는 기분이 어떨까?”, “왜 그랬을까?” 하고 상대 입장에서 생각해 보게 해요.</li>
+            <li><b>시점 바꾸기</b> — 누구일까요?·몸으로 말해요처럼 다른 사람의 단서와 시선으로 맞히는 놀이가 좋아요.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="theory-card">
+      <h3>🌡️ 분노·감정 관리 코칭 3단계</h3>
+      <ol class="coach-steps">
+        <li><span class="cs-no">1</span><div><b>진정 — 몸을 먼저 가라앉히기</b>
+          <p>화가 최고조일 때는 훈육보다 진정이 먼저예요. “숨을 세 번 쉬어 볼까”, 기분 전환 포즈, 안심 상자, 안심 의자로 몸의 각성부터 낮춰 줘요.</p></div></li>
+        <li><span class="cs-no">2</span><div><b>이름 붙이기 — 감정 언어로 비추기</b>
+          <p>“지금 많이 속상한 것 같아.” “화가 나서 주먹이 꽉 쥐어졌구나.” 하고 아이의 감정을 말로 반영해 주고, 아이가 고개를 끄덕이거나 따라 말하게 해요. 감정 어휘가 늘수록 조절이 쉬워져요.</p></div></li>
+        <li><span class="cs-no">3</span><div><b>다시 고르기 — 대안 행동 연습하기</b>
+          <p>“다음에 화가 나면 어떻게 할까?” 하여 멈추고 호흡하기, 기분 전환 포즈, 부탁하는 말(“같이 놀아도 돼?”), 도움 요청 문장을 역할 놀이로 미리 연습해 둬요. 차분해진 뒤에 짧게 연습하는 것이 핵심이에요.</p></div></li>
+      </ol>
+    </section>
+
+    <section class="theory-card">
+      <h3>🃏 동기 카드 활용 팁</h3>
+      <ul class="tip-list">
+        <li><b>시작 전에 아이가 직접 뽑게 해요.</b> 선택감이 동기를 만들어요. “오늘은 어떤 카드로 할까?”</li>
+        <li><b>보상보다 ‘한 줄 목표’ 단서로 써요.</b> “로봇처럼 신호에 딱 맞춰!”처럼 수업 중 행동과 카드를 연결해 줘요.</li>
+        <li><b>칭찬 문구로 써요.</b> 잘했을 때 카드를 가리키며 “로봇처럼 딱 맞췄네!” 하고 바로 칭찬해요.</li>
+        <li><b>짧게, 한 줄만.</b> 카드 설명을 길게 하면 동기가 아니라 지시가 돼요.</li>
+        <li><b>싫어하면 다른 카드를 뽑게 해요.</b> 카드에 아이를 맞추지 말고, 아이에게 맞는 카드를 골라요.</li>
+        <li><b>인쇄용 시트로 오려서</b> 책상이나 태블릿 뒤에 붙여 두거나, 큰 화면 뽑기로 아이가 직접 뽑게 해요.</li>
+      </ul>
+    </section>
+
+    <section class="theory-card book-card">
+      <h3>📚 참고 도서 &amp; 안내</h3>
+      <p><b>『발달이 걱정되는 아이를 위한 사회성기술놀이』</b> — 후지와라 사토미 지음 · 시그마북스</p>
+      <p>이 앱은 위 도서의 <b>공개된 목차</b>(1장 이론 + 4영역 놀이 40가지 + 카드 아이디어)를 참고해 구성한 <b>치료실용 오리지널 활동 가이드</b>입니다. 책 본문과 원본 카드·일러스트는 포함되어 있지 않으며, 모든 진행법·예시 발화·난이도 조절·임상 팁은 이 앱을 위해 새로 작성했어요.</p>
+      <a class="book-link" href="https://m.yes24.com/goods/detail/180338018" target="_blank" rel="noopener noreferrer">📖 예스24에서 책 보기 →</a>
+    </section>
+  </section>
+
+  <!-- ===================== 오늘의 수업함 ===================== -->
+  <section id="tab-session" class="tab-panel" aria-label="오늘의 수업함" hidden>
+    <div class="sec-head">
+      <h2>📋 오늘의 수업함</h2>
+      <p>상세 화면에서 <b>📋 수업함에 담기</b> 또는 <b>⭐ 즐겨찾기</b>한 놀이가 여기에 모여요. 순서를 정하고, 수업 중 완료 표시와 간단 메모를 남겨 보세요. (이 기기에 자동 저장)</p>
+    </div>
+    <div class="session-tools">
+      <span class="session-summary" id="session-summary">담긴 놀이 0개 · 완료 0개</span>
+      <div class="session-tool-btns">
+        <button class="btn-ghost" id="session-reset" type="button">🧹 수업 기록 초기화</button>
+        <button class="btn-ghost danger" id="session-clear" type="button">🗑️ 수업함 비우기</button>
+      </div>
+    </div>
+    <div id="session-list"></div>
+  </section>
+
+  <footer class="disclaimer">
+    <p><strong>안내</strong> — 『발달이 걱정되는 아이를 위한 사회성기술놀이』의 공개 목차를 참고해 구성한 치료실용 오리지널 활동 가이드입니다. 책 본문·원본 카드는 포함되어 있지 않습니다.</p>
+    <p class="disc-sub">참고 도서: 『발달이 걱정되는 아이를 위한 사회성기술놀이』 후지와라 사토미 지음 · 시그마북스 · <a href="https://m.yes24.com/goods/detail/180338018" target="_blank" rel="noopener noreferrer">예스24에서 보기</a></p>
+  </footer>
+</main>
+
+<!-- ===================== 놀이 상세 시트 ===================== -->
+<div class="overlay" id="detail-overlay" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="d-title">
+    <div class="sheet-band" id="d-band" data-area="comm">
+      <button class="sheet-close" id="d-close" type="button" aria-label="닫기">✕</button>
+      <div class="sb-num" id="d-num"></div>
+      <h2 id="d-title"></h2>
+      <p class="sb-sum" id="d-sum"></p>
+      <span class="sb-goal" id="d-goal"></span>
+      <div class="sb-tags" id="d-tags"></div>
+    </div>
+    <div class="sheet-body" id="d-body">
+      <div class="meta-grid" id="d-meta"></div>
+
+      <details class="tips-box" id="d-tips" open>
+        <summary>🧩 유형별 임상 팁 <span class="tips-sub">ASD · ADHD · LD</span><span class="chev">▾</span></summary>
+        <div class="tips-list" id="d-tips-list"></div>
+      </details>
+
+      <section class="d-sec">
+        <h3>🧭 단계별 진행법</h3>
+        <ol class="steps" id="d-steps"></ol>
+      </section>
+      <section class="d-sec">
+        <h3>💬 이렇게 말해요</h3>
+        <ul class="phrases" id="d-phrases"></ul>
+      </section>
+      <section class="d-sec">
+        <h3>🎚️ 난이도 조절</h3>
+        <div class="diff-grid">
+          <div class="diff easy"><b>↓ 쉽게</b><p id="d-easy"></p></div>
+          <div class="diff hard"><b>↑ 어렵게</b><p id="d-hard"></p></div>
+        </div>
+      </section>
+      <section class="d-sec">
+        <h3>👀 관찰 포인트 <span class="sec-hint">탭해서 체크 · 자동 저장</span></h3>
+        <div class="obs-list" id="d-obs"></div>
+      </section>
+      <section class="d-sec">
+        <h3>✍️ 마지막 수업 메모</h3>
+        <textarea id="d-memo" rows="3" placeholder="이 놀이에서 아이가 어떤 반응을 보였는지 적어 두세요. (자동 저장)"></textarea>
+      </section>
+      <section class="d-sec">
+        <h3>⏱️ 수업 타이머</h3>
+        <div class="timer-box">
+          <div class="timer-display" id="timer-display" role="button" tabindex="0" aria-label="타이머 일시정지 또는 다시 시작">00:00</div>
+          <div class="timer-btns">
+            <button class="tbtn" type="button" data-sec="60">1분</button>
+            <button class="tbtn" type="button" data-sec="180">3분</button>
+            <button class="tbtn" type="button" data-sec="300">5분</button>
+            <button class="tbtn tbtn-reset" type="button" id="timer-reset">초기화</button>
+          </div>
+          <p class="timer-hint">시간을 누르면 일시정지 · 다시 시작</p>
+        </div>
+      </section>
+    </div>
+    <div class="sheet-foot">
+      <button class="act-btn" id="d-bin" type="button">📋 수업함에 담기</button>
+      <button class="act-btn" id="d-fav" type="button">☆ 즐겨찾기</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== 동기 카드 큰 화면 ===================== -->
+<div class="overlay stage-overlay" id="card-stage" hidden data-tone="sky">
+  <div class="stage-wrap">
+    <button class="stage-close" id="stage-close" type="button" aria-label="닫기">✕</button>
+    <div class="stage-card" id="stage-card" data-tone="sky">
+      <div class="stage-aud" id="stage-aud"></div>
+      <div class="stage-emoji" id="stage-emoji" aria-hidden="true"></div>
+      <div class="stage-line" id="stage-line"></div>
+      <div class="stage-speech" id="stage-speech"></div>
+      <div class="stage-mission"><span class="sm-label">오늘의 미션</span><span id="stage-mission"></span></div>
+    </div>
+    <div class="stage-actions">
+      <button id="stage-draw" type="button">🔄 다른 카드 뽑기</button>
+      <button id="stage-print" type="button">🖨️ 이 카드 인쇄</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== 인쇄용 카드 시트 ===================== -->
+<div class="overlay print-overlay" id="print-overlay" hidden>
+  <div class="print-bar">
+    <span class="print-title" id="print-title">🖨️ 인쇄용 카드 시트 (A4)</span>
+    <div class="print-actions">
+      <button class="btn-primary" id="print-go" type="button">🖨️ 인쇄하기</button>
+      <button class="btn-ghost" id="print-close" type="button">닫기</button>
+    </div>
+  </div>
+  <div class="print-scroll">
+    <div class="print-sheet" id="print-sheet"></div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+<script>
+(function(){
+  "use strict";
+  window.addEventListener('error', function(e){ (window.__errs = window.__errs || []).push(String(e.message)); });
+
+  var PLAYS = [{"id": 1, "area": "comm", "emoji": "📣", "title": "말 전달하기 게임", "summary": "친구가 들려준 한 문장을 다음 친구에게 그대로 전달하며, 듣기·기억·또박또박 말하기를 함께 연습해요.", "materials": "짧은 문장 카드 5~8장 (없으면 입으로 말해요)", "people": "3~6인 그룹", "form": "3인+ 그룹", "age": "5~9세", "skill": "듣고 기억해 전달하기 · 차례 지키기", "duration": 10, "steps": ["모두 한 줄로 앉아 첫 사람에게 짧은 문장 카드를 보여 주고 소리 내어 읽게 해요. (예: “오늘 간식은 딸기 우유예요.”)", "“하나, 둘” 신호에 옆 친구 귀에만 들리게 딱 한 번 말해요. 두 번 말하면 안 돼요.", "마지막 친구가 들은 문장을 크게 말하고 첫 문장 카드와 비교해요. 그대로 전해진 낱말 수만큼 다 같이 박수!", "문장을 바꿔 2~3바퀴 반복하고, 잘 전달되려면 어떻게 말했어야 하는지 함께 이야기해요."], "phrases": ["“첫 번째 친구부터 시작해 볼까요? 친구 귀에 쏙 들어가게 말해 보세요.”", "“한 번만 말할 수 있어요. 들었던 말을 기억해 볼까?”", "“와, 이번에는 세 낱말이나 그대로 전해졌어!”"], "easy": "문장을 3~4낱말로 짧게 하고, 말하는 사람 옆에 그림 단서 카드를 함께 보여 줘요.", "hard": "두 가지 정보를 넣은 문장(시간+장소)으로 늘리거나, 한 번만 말하는 규칙을 엄격하게 지켜요.", "observe": ["친구 쪽으로 몸을 돌려 말했는가", "들었던 문장을 처음부터 끝까지 기억해 전했는가", "차례를 기다리며 끼어들지 않았는가", "어긋났을 때 웃고 다시 시도할 수 있었는가"], "goal": "듣고 기억해 전달하기", "tips": {"asd": "문장 카드를 손에 쥐게 해 기억을 돕고, 눈맞춤 요구는 줄여요.", "adhd": "한 바퀴씩 끊고 ‘한 번만 말하기’를 손가락으로 함께 세어요.", "ld": "문장을 3~4낱말로 줄이고, 전달할 말을 그림으로 먼저 보여 줘요."}, "tags": ["3인+ 그룹", "10분"]}, {"id": 2, "area": "comm", "emoji": "🗣️", "title": "동시에 말하기", "summary": "신호에 맞춰 친구와 정확히 같은 순간에 같은 말을 외치며, 상대의 속도와 타이밍에 맞추는 집중력을 길러요.", "materials": "없음", "people": "2인 짝 (또는 4인)", "form": "2인 짝", "age": "4~7세", "skill": "공동 주의 · 타이밍 맞추기 · 눈맞춤", "duration": 5, "steps": ["짝과 마주 앉아 함께 말할 한 마디를 정해요. (“안녕!”, “한다 둘 셋!”, 좋아하는 동물 이름 등)", "선생님이 “하나, 둘, 셋” 하고 손을 내리는 신호에 맞춰 두 사람이 동시에 말해요.", "둘의 입이 정확히 함께 열렸는지 서로 손가락으로 표시해 주고, 세 번 중 두 번 맞히면 성공!", "말을 점점 길게(“멋진 하루 보내자!”) 바꿔 가며 다시 해요."], "phrases": ["“친구랑 눈을 보고, 선생님 손이 내려가면 같이 말해요!”", "“하나, 둘, 셋—지금!”", "“우와, 완전 똑같이 들렸어! 비밀 신호 같았어.”"], "easy": "짝의 손을 잡고 선생님이 세는 속도를 천천히 해요.", "hard": "문장을 길게 하거나, 큰 목소리·작은 목소리·화난 목소리처럼 목소리 바꾸기 규칙을 넣어요.", "observe": ["친구의 얼굴이나 입을 힐끗 보며 타이밍을 셌는가", "신호 전에 먼저 말하지 않고 기다렸는가", "상대의 속도에 맞추려고 스스로 조절했는가"], "goal": "동시에 말하기 타이밍", "tips": {"asd": "신호를 손 모양·소리 중 하나로 고정해 예측 가능하게 해요.", "adhd": "기다리는 시간을 2~3초로 짧게 하고 바로 말하게 해요.", "ld": "따라 할 말을 미리 여러 번 들려주고 천천히 따라 하게 해요."}, "tags": ["준비물 없음", "2인 짝", "짧은 5분"]}, {"id": 3, "area": "comm", "emoji": "🙋", "title": "간단 자기소개", "summary": "이름·좋아하는 것·오늘 기분 중 두 가지를 정해 짝과 그룹 앞에서 나를 소개하는 활동이에요.", "materials": "자기소개 틀 카드(이름 / 좋아하는 것 / 오늘 기분 그림판), 이름표", "people": "3~6인 그룹", "form": "3인+ 그룹", "age": "5~10세", "skill": "자신감 · 눈맞춤 · 경청", "duration": 10, "steps": ["틀 카드를 보며 “저는 ○○예요. ○○을 좋아해요.”로 한 문장을 미리 연습해요.", "짝에게 먼저 소개하고, 짝은 “만나서 반가워요, ○○아!” 하고 이름을 불러 답해요.", "그룹 앞에 나와 한 명씩 소개하면, 들은 친구가 “○○는 ○○을 좋아한대요.”로 한 가지를 기억해 말해요.", "소개가 끝나면 들은 내용 중 같은 점을 찾아 하이파이브해요."], "phrases": ["“저는 지니예요. 동화책 읽는 걸 좋아해요. 오늘은 신나요!”", "“친구 이름을 기억한 사람, 손 들어 볼까?”", "“○○가 좋아하는 거, 나도 좋아해! 우리 똑같네.”"], "easy": "틀 카드를 보고 한 가지(이름)만 말하고, 선생님이 함께 불러 줘요.", "hard": "좋아하는 것에 이유를 한 마디 덧붙이거나(“왜냐하면…”), 친구 질문 한 가지를 받아봐요.", "observe": ["소개할 때 상대를 바라보고 말했는가", "목소리 크기를 상대에 맞게 조절했는가", "친구 소개를 끝까지 듣고 기억한 것을 말했는가"], "goal": "자신 있게 자기소개", "tips": {"asd": "문장 틀 카드를 글자 그대로 읽어도 된다고 알려 줘요.", "adhd": "이름·좋아하는 것 중 한 가지만 말하게 하고 짧게 끝내요.", "ld": "말을 빠뜨려도 ‘좋아하는 것’ 그림을 보며 다시 말해 볼 수 있게 해요."}, "tags": ["3인+ 그룹", "10분"]}, {"id": 4, "area": "comm", "emoji": "👂", "title": "무엇이 떨어졌을까?", "summary": "보이지 않는 곳에서 물건이 바닥에 떨어지는 소리를 듣고 어떤 물건인지 맞히는 청지각·소통 놀이예요.", "materials": "소리가 뚜렷한 물건 5~8개(플라스틱 컵, 열쇠, 동전, 블록, 종이뭉치, 주사위 등), 가림막 또는 상자", "people": "2~6인 그룹", "form": "2인~소그룹", "age": "4~8세", "skill": "듣고 추론하기 · 질문과 대답 · 차례", "duration": 10, "steps": ["물건을 하나씩 떨어뜨려 소리를 미리 들어 봐요. “이건 어떤 소리지?”", "아이들이 눈을 감거나 벽을 본 상태에서 선생님이 물건 하나를 떨어뜨려요.", "손을 든 친구부터 “무엇일까요?” 질문에 답하고, 맞히면 직접 떨어뜨려 봐요.", "틀렸을 때는 “다시 들어 볼까?” 하고 한 번 더 기회를 주고, 정답을 보여 주며 소리의 특징을 말해요."], "phrases": ["“귀를 쫑긋 세워 보자. 어떤 물건이 떨어졌을까?”", "“딸그락—이건 단단한 소리네. 무엇이었을까요?”", "“동전이었어요! 다시 한번 떨어뜨려 볼까?”"], "easy": "물건을 3개만 두고, 소리를 들으며 물건 사진을 눈으로 함께 보게 해요.", "hard": "물건 두 개를 잇따라 떨어뜨려 순서대로 맞히거나, 질문으로만 정답을 좁혀요.", "observe": ["소리를 듣기 위해 몸을 기울이며 집중했는가", "손을 들고 차례를 기다려 말했는가", "틀렸을 때 다시 들어 보려는 태도를 보였는가"], "goal": "소리 듣고 추론하기", "tips": {"asd": "물건을 눈으로 먼저 보고 소리를 듣게 해 불확실함을 줄여요.", "adhd": "‘눈 감기 3초’처럼 소리 듣기 시간을 짧게 끊어요.", "ld": "소리 나는 물건 이름을 먼저 알려 주고 2~3개 중에서 고르게 해요."}, "tags": ["2인~소그룹", "10분"]}, {"id": 5, "area": "comm", "emoji": "💡", "title": "세 가지 힌트 게임", "summary": "선생님이 주는 세 가지 힌트를 듣고 숨은 그림이나 물건을 맞히는 추론·질문 놀이예요.", "materials": "그림 카드 또는 교실 물건, 힌트판(1·2·3 숫자)", "people": "2~6인 그룹", "form": "2인~소그룹", "age": "5~9세", "skill": "정보 듣고 추론하기 · 질문하기 · 차례", "duration": 10, "steps": ["카드를 가리고 첫 번째 힌트를 말해요. “이것은 동물이에요.”", "맞힐 수 있으면 손을 들고 답하고, 어려우면 “두 번째 힌트 주세요!” 하고 요청해요.", "두 번째(“코가 길어요”), 세 번째(“아프리카에 살아요”) 힌트를 듣고 정답을 맞혀요.", "다음 차례에는 아이가 선생님 역할을 해서 힌트를 하나씩 말해 봐요."], "phrases": ["“첫 번째 힌트! 이건 동물이에요.”", "“더 힌트가 필요하면 뭐라고 말해야 할까?”", "“힌트 두 개 만에 맞혔어! 어떻게 알았어?”"], "easy": "힌트를 다 들은 뒤 그림 후보 2~3개 중에서 고르게 해요.", "hard": "힌트 수를 줄이거나, 아이가 스스로 힌트 세 개를 만들어 내게 해요.", "observe": ["힌트를 끝까지 듣고 답을 말했는가", "모를 때 힌트를 요청하는 말을 썼는가", "정답의 근거를 힌트와 연결해 설명했는가"], "goal": "힌트로 추리하기", "tips": {"asd": "힌트 1·2·3 숫자를 눈에 보이게 놓아 남은 힌트 수를 알려 줘요.", "adhd": "힌트마다 손가락으로 세며 잠깐 움직일 기회를 줘요.", "ld": "힌트를 그림 단서와 함께 말하고 후보 카드에서 고르게 해요."}, "tags": ["2인~소그룹", "10분"]}, {"id": 6, "area": "comm", "emoji": "🔢", "title": "번호 부르기", "summary": "선생님이 부르는 번호나 이름에 “네!” 하고 바로 대답하는 주의 집중·호명 반응 놀이예요.", "materials": "번호 카드(1~6) 또는 숫자판", "people": "2~8인 그룹", "form": "2인~소그룹", "age": "3~7세", "skill": "호명에 반응하기 · 주의 전환 · 차례", "duration": 5, "steps": ["아이마다 번호를 하나 정해 주고(“너는 3번”) 번호 카드를 들고 있게 해요.", "선생님이 “3번!” 하고 부르면 해당 아이가 “네!” 하고 손을 들어요. 손을 들면 모두 “3번 찾았다!” 하고 박수.", "점점 빠르게, 또는 두 번 부르는(“3번, 3번!”) 규칙으로 바꿔요.", "마지막에는 이름 없이 번호만 불러, 모든 아이가 자기 순서를 기억해 대답하게 해요."], "phrases": ["“3번 친구, 어디 있나요?”", "“네! 여기 있어요!”", "“번호 친구들이 아주 잘 듣고 있네. 이번엔 더 빨리 불러 볼까?”"], "easy": "이름과 번호를 함께 불러 주고, 대답하면 다 같이 따라 하게 해요.", "hard": "번호 대신 두 가지 규칙(짝수 번호면 발만 들기 등)으로 반응을 바꾸게 해요.", "observe": ["호명에 바로 눈을 맞추고 반응했는가", "다른 친구 차례에 끼어들지 않고 기다렸는가", "규칙이 바뀌었을 때 반응을 조절했는가"], "goal": "호명에 대답하기", "tips": {"asd": "번호 카드를 항상 들고 있게 해 자기 차례를 구체적으로 보여 줘요.", "adhd": "호명 사이에 짧은 박수·일어서기로 에너지를 풀게 해요.", "ld": "번호와 이름을 함께 불러 기억 부담을 줄여요."}, "tags": ["2인~소그룹", "짧은 5분"]}, {"id": 7, "area": "comm", "emoji": "🤸", "title": "몸으로 말해요", "summary": "말 없이 몸짓과 표정으로 단어나 상황을 표현하고 친구가 맞히는 비언어 소통 놀이예요.", "materials": "그림·단어 카드(동물, 생활 동작, 감정), 1분 모래시계 또는 타이머", "people": "2인 짝~3~6인", "form": "2인 짝", "age": "4~9세", "skill": "비언어 표현 · 눈맞춤 · 맥락 파악", "duration": 10, "steps": ["카드를 뽑아 말없이 몸으로 표현해요. 소리를 내면 안 돼요!", "친구는 “○○인 것 같아요?” 하고 추측해 말해요. 세 번 안에 맞히면 점수!", "맞힌 친구가 다음 차례에 표현하고, 한 바퀴 돌면 모두 박수로 격려해요.", "어려우면 선생님이 힌트(첫 글자, 장소 등)를 주고, 표현하는 아이가 도움을 요청해도 좋아요."], "phrases": ["“말은 쉿! 몸으로만 알려 주세요.”", "“친구가 어떤 동작을 하고 있지? 잘 보자.”", "“내가 생각한 건 호랑이였어. 어떻게 알았어?”"], "easy": "카드 그림을 다 보고, 행동 두세 가지로 표현할 수 있는 쉬운 단어를 골라요.", "hard": "감정(부끄러움 등)이나 문장 상황(버스에서 자리 양보하기)처럼 맥락 표현으로 바꿔요.", "observe": ["친구의 몸짓을 눈으로 끝까지 보았는가", "표현할 때 말 대신 몸이나 표정을 썼는가", "친구가 못 맞힐 때 힌트를 줄 수 있었는가"], "goal": "몸짓으로 표현하기", "tips": {"asd": "표현 동작을 미리 시범으로 보여 주고, 눈맞춤은 강요하지 않아요.", "adhd": "1분 모래시계로 시간을 보여 주고 짧게 자주 역할을 바꿔요.", "ld": "단어 카드 그림을 계속 볼 수 있게 하고 행동을 먼저 시범 보여요."}, "tags": ["2인 짝", "10분"]}, {"id": 8, "area": "comm", "emoji": "🔗", "title": "기억해서 끝말잇기", "summary": "앞 사람이 말한 낱말을 기억하며 끝말을 이어 가고, 앞서 나온 낱말은 다시 말하지 않는 기억·언어 놀이예요.", "materials": "낱말 카드(선택), 낱말 기록 판(종이)", "people": "2~5인 그룹", "form": "2인~소그룹", "age": "5~9세", "skill": "작업기억 · 음운 인식 · 차례 지키기", "duration": 10, "steps": ["선생님이 시작 낱말을 말하고(“사과”), 첫 아이가 끝말(“과자”)로 이어요.", "다음 아이는 앞 낱말의 끝말을 이어 말하되, 이미 나온 낱말은 말할 수 없어요.", "3개 이상의 낱말을 그대로 따라 말한 뒤 새 낱말을 붙이는 ‘기억 규칙’을 넣어요. (“사과, 과자, 자전거!”)", "이을 수 없으면 모두 함께 “다음 사람에게 기회!”를 외치고 다음 친구로 넘어가요."], "phrases": ["“과자! 그럼 ‘자’로 시작하는 낱말은 뭘까?”", "“잠깐, 앞에서 나온 낱말은 빼고! 무엇이 있었지?”", "“기억해서 세 개나 이었어. 대단하다!”"], "easy": "이미 나온 낱말은 다시 말해도 되게 하고, 한 음절만 이어도 되게 해요.(“과—과일”)", "hard": "나온 낱말 3개 이상을 기억해 차례로 말하게 하거나, 낱말 수 세기 보너스를 붙여요.", "observe": ["앞 사람 낱말의 끝소리를 듣고 이었는가", "이미 나온 낱말을 기억해 피하려 했는가", "차례가 돌아올 때까지 기다렸는가"], "goal": "기억하며 낱말 잇기", "tips": {"asd": "앞서 나온 낱말을 종이나 칠판에 적어 시각 단서로 남겨요.", "adhd": "차례를 화살표 카드로 보여 주고 세 낱말마다 칭찬을 줘요.", "ld": "끝소리를 길게 강조해 들려주고 낱말 카드에서 고르게 해요."}, "tags": ["2인~소그룹", "10분"]}, {"id": 9, "area": "comm", "emoji": "⚽", "title": "이름 부르고 패스하기", "summary": "이름을 부르며 공을 주고받아, 상대의 이름을 부르고 시선을 맞추는 소통 시작 놀이예요.", "materials": "부드러운 공 또는 콩주머니 1개", "people": "3~8인 그룹", "form": "3인+ 그룹", "age": "3~7세", "skill": "이름 부르기 · 눈맞춤 · 차례 주고받기", "duration": 5, "steps": ["원을 그리고 앉아 공을 한 사람이 가지며 시작해요.", "공을 줄 친구의 이름을 크게 부르고, 친구가 눈을 보고 “네!” 하면 공을 던지거나 굴려요.", "받은 친구가 다음 친구 이름을 부르고 패스해요. 모두 한 번씩 받으면 “잘했어!” 구호.", "익숙해지면 공을 두 개로 늘려 빠르게 주고받아요."], "phrases": ["“공을 주고 싶은 친구 이름을 먼저 불러 보세요!”", "“지니 선생님!” “네, 잘 들려요!”", "“어, ○○ 이름을 두 번 불렀네. 한 번 더 해 볼까?”"], "easy": "선생님이 이름을 먼저 불러 주고, 아이는 공만 주고받게 해요.", "hard": "이름과 함께 좋아하는 것을 붙여 부르기(“○○, 사과!”)로 바꿔요.", "observe": ["공을 주기 전에 상대 이름을 불렀는가", "공을 줄 친구를 눈으로 찾았는가", "받은 공을 잘 잡고 다시 차례를 이어 갔는가"], "goal": "이름 부르고 주고받기", "tips": {"asd": "원을 좁고 일정하게 만들고 공은 굴리기만 해도 되게 해요.", "adhd": "‘공은 한 번만’ 규칙을 던지기 전에 약속해요.", "ld": "이름표를 보며 이름을 따라 말하게 해요."}, "tags": ["3인+ 그룹", "짧은 5분"]}, {"id": 10, "area": "comm", "emoji": "🫘", "title": "콩주머니 옮기기", "summary": "한 사람씩 콩주머니를 옮기며 “내 차례”와 “네 차례”를 말로 주고받는 협동·차례 놀이예요.", "materials": "콩주머니 4~6개, 바구니 2개(또는 접시)", "people": "2~4인 그룹", "form": "2인~소그룹", "age": "3~7세", "skill": "차례 주고받기 · 말로 조율하기 · 눈맞춤", "duration": 10, "steps": ["바구니 A의 콩주머니를 하나씩 집어 바구니 B로 옮기는 임무를 정해요.", "옮기는 사람은 “내 차례!” 하고, 옆 친구는 “네 차례!” 하고 말해요.", "한 사람이 한 개씩만 옮긴 뒤 다음 친구에게 “○○아, 이제 네 차례야.”라고 말하며 넘겨요.", "다 옮기면 시간을 재고, 두 번째에는 첫 번째보다 빨리 해 보자고 제안해요."], "phrases": ["“콩주머니가 다 옮겨지면 미션 성공! 누구부터 시작할까?”", "“○○아, 이제 네 차례야.”", "“한 차례에 두 개 옮기면 안 돼. 한 개씩!”"], "easy": "선생님이 “차례!” 신호를 줘서 차례를 알려 줘요.", "hard": "콩주머니 색깔별로 다른 바구니에 넣기, 두 손을 번갈아 쓰기 규칙을 넣어요.", "observe": ["말로 차례를 넘겼는가", "상대 차례에 손을 넣지 않고 기다렸는가", "옮기는 동안 친구와 눈을 맞추려 했는가"], "goal": "차례 주고받기", "tips": {"asd": "차례 순서를 1→2→3 숫자 카드로 바닥에 놓아 보여 줘요.", "adhd": "옮길 개수를 작게 나누고 ‘한 개’ 규칙을 손으로 보여 줘요.", "ld": "한 개씩 세면서 옮기게 하고 ‘내 차례’ 말을 따라 하게 해요."}, "tags": ["2인~소그룹", "10분"]}, {"id": 11, "area": "social", "emoji": "🧭", "title": "안내하기", "summary": "한 사람이 눈을 감은 친구를 말로만 안내해 목표 지점까지 데려가는 신뢰·지시 말하기 놀이예요.", "materials": "목표 지점 표시(매트·테이프·의자), 선택: 작은 장애물", "people": "2인 짝", "form": "2인 짝", "age": "5~9세", "skill": "지시하기 · 경청 · 신뢰와 협동", "duration": 15, "steps": ["짝을 정해 한 명은 눈을 감거나 앞을 보지 않아요. (‘운전자’, ‘안내자’ 역할)", "안내자는 “앞으로 세 걸음”, “오른쪽으로 돌아”처럼 방향과 거리를 말로 알려 줘요.", "목표 지점에 닿으면 역할을 바꿔요. 장애물을 피하면 성공 스티커!", "끝나고 “어떤 말이 듣기 편했니?”를 물어 안내하는 말의 요령을 찾아요."], "phrases": ["“말로만 알려 주세요. 손으로 끌지 않아요!”", "“앞으로 두 걸음, 조금만 더! 멈춰!”", "“친구가 멈춰 서야 할 때는 뭐라고 말하면 좋을까?”"], "easy": "장애물 없이 직선으로 짧게 이동하고, 안내자가 친구 손을 잡아도 되게 해요.", "hard": "장애물 2~3개와 ‘큰 걸음/작은 걸음’ 구분을 넣거나, 지시 두 가지를 미리 기억해 말하게 해요.", "observe": ["방향과 거리를 말로 정확히 전했는가", "상대가 멈추면 기다려 주었는가", "역할을 바꿀 때 불안해하지 않고 참여했는가"], "goal": "말로 길 안내하기", "tips": {"asd": "“앞으로 두 걸음”처럼 정해진 안내 문장을 카드에 써 줘요.", "adhd": "이동 거리를 짧게 하고 한 번 안내할 때 한 걸음만 움직여요.", "ld": "앞·뒤·오른쪽 같은 방향 말을 바닥 표시와 함께 몸으로 먼저 익혀요."}, "tags": ["2인 짝", "15분"]}, {"id": 12, "area": "social", "emoji": "🎭", "title": "역할 가위바위보 게임", "summary": "이기고 지는 상황에 역할 카드(선생님, 친구, 가족)를 넣어 역할에 따라 말과 행동을 바꿔 보는 놀이예요.", "materials": "역할 카드(선생님·친구·부모님·손님 등), 가위바위보 판", "people": "2인 짝~4인", "form": "2인 짝", "age": "5~10세", "skill": "역할 인식 · 상황에 맞는 말 · 유연성", "duration": 10, "steps": ["역할 카드를 섞어 두 사람이 하나씩 뽑아요. (예: 나는 ‘손님’, 짝은 ‘점원’)", "가위바위보를 해서 이긴 사람이 상황을 정해요. (“편의점에서”)", "역할에 맞게 한두 마디 대화를 나눠요. 이기고 져도 역할은 그대로 유지!", "역할을 바꿔 다시 하고, 어떤 말이 역할에 어울렸는지 함께 이야기해요."], "phrases": ["“가위바위보! 이긴 친구가 장소를 골라요.”", "“어서 오세요! 무엇을 찾으세요?”", "“네가 이겼으니까 이번엔 네가 선생님이다. 나는 학생이 할게.”"], "easy": "역할 이름과 해야 할 말 예시를 카드에 함께 적어 줘요.", "hard": "그 장소에서 일어날 수 있는 문제 상황(물건이 없을 때)을 하나 넣어 해결하게 해요.", "observe": ["자기 역할의 말투와 행동을 구분했는가", "가위바위보 결과를 받아들이고 역할을 바꿨는가", "상대의 역할 말에 맞춰 대답했는가"], "goal": "역할에 맞게 말하기", "tips": {"asd": "역할 카드에 할 말을 그대로 적어 두어 역할을 예측 가능하게 해요.", "adhd": "가위바위보는 한 판만, 역할 대화는 한두 마디로 끝내요.", "ld": "역할별 말 카드를 따라 읽기부터 시작해요."}, "tags": ["2인 짝", "10분"]}, {"id": 13, "area": "social", "emoji": "🎯", "title": "친구 빙고", "summary": "친구들에 대한 질문이 적힌 빙고판을 채우며 친구의 이름을 묻고 기록하는 관계 형성 놀이예요.", "materials": "3×3 빙고판(“오늘 웃었어요”, “고양이를 좋아해요”, “형제가 있어요” 등), 스티커·펜", "people": "4인~그룹", "form": "3인+ 그룹", "age": "6~11세", "skill": "질문하기 · 친구에게 관심 갖기 · 기록하기", "duration": 15, "steps": ["빙고판을 나눠 주고, 각 칸의 질문을 소리 내어 함께 읽어요.", "짝을 지어 “너 ○○ 좋아해?” 하고 질문해 ‘응’이면 칸에 친구 이름을 쓰거나 스티커를 붙여요.", "한 줄·두 줄·전체 빙고를 채우면 “빙고!”를 외치고 친구들에게 알려요.", "다 채운 뒤 좋아하는 것이 같았던 친구를 찾아 하이파이브해요."], "phrases": ["“친구에게 직접 물어보세요. ‘○○야, 너 ○○ 좋아해?’”", "“빙고! ○○하고 ○○하고 나, 셋 다 같아!”", "“듣고 나면 꼭 ‘고마워’라고 말해 주세요.”"], "easy": "질문을 그림 단서와 함께 넣고, 2×2 칸으로 줄여요.", "hard": "“왜 좋아해?” 꼬리 질문을 한 개 하고 빙고 칸에 함께 적어요.", "observe": ["친구 이름을 불러 직접 질문했는가", "대답을 듣고 고마움을 표현했는가", "새 친구에게 먼저 말을 걸었는가"], "goal": "친구에게 질문하기", "tips": {"asd": "질문 문장을 그대로 읽게 하고, 모르는 친구에게는 같이 물어봐요.", "adhd": "칸을 4~6개로 줄이고 한 칸 채울 때마다 스티커를 줘요.", "ld": "질문에 그림 단서를 넣고 이름 쓰기는 선생님이 도와요."}, "tags": ["3인+ 그룹", "15분"]}, {"id": 14, "area": "social", "emoji": "🤝", "title": "모두 똑같은 생각하기", "summary": "서로 말하지 않고 같은 것을 선택해 모두가 같은 답을 맞히는 공감·합의 놀이예요.", "materials": "선택 카드 세트(과일·동물·색 등 4~6개), 손가락 또는 카드", "people": "3인 이상 그룹", "form": "3인+ 그룹", "age": "5~10세", "skill": "상대 생각 살피기 · 합의 · 맥락 파악", "duration": 5, "steps": ["선생님이 “과일 중 하나를 머릿속으로 골라요. 사과, 포도, 딸기, 바나나!”라고 말해요.", "“하나, 둘, 셋”에 모두가 각자 하나를 동시에 손으로 가리켜요.", "모두 같은 것을 골랐으면 “같아요!” 구호와 함께 성공! 다르면 이유를 말하지 않고 다시 도전해요.", "세 번 안에 맞히면 성공. 맞힌 뒤에는 “어떻게 친구 생각을 알았을까?”를 함께 이야기해요."], "phrases": ["“아무 말도 하지 않고, 친구가 뭘 고를지 생각해 보세요.”", "“하나, 둘, 셋!”", "“우와, 셋 다 포도! 어떻게 같은 걸 골랐을까?”"], "easy": "선택지를 2개로 줄이고, 서로 눈을 보고 얼굴 표정으로 힌트를 주게 해요.", "hard": "선택지를 6개로 늘리거나, 고르기 전에 선생님의 표정 단서만 보고 추론하게 해요.", "observe": ["상대의 표정이나 시선을 살폈는가", "자기 선택을 고집하지 않고 다시 시도했는가", "성공 후 자신의 추론을 말로 표현했는가"], "goal": "친구 생각 살피기", "tips": {"asd": "고를 것의 사진 카드를 눈앞에 펼쳐 두고 가리키게 해요.", "adhd": "선택지를 2~3개로 줄이고 한 번에 빨리 끝내요.", "ld": "두 가지 중에서만 고르게 하고 친구 선택을 볼 수 있게 해요."}, "tags": ["3인+ 그룹", "짧은 5분"]}, {"id": 15, "area": "social", "emoji": "✈️", "title": "함께 접는 종이비행기", "summary": "한 명이 한 번씩 번갈아 종이비행기를 접고, 완성한 비행기를 함께 날리는 차례·협동 놀이예요.", "materials": "A4 색종이 1~2장, 접는 순서 그림 카드", "people": "2인 짝", "form": "2인 짝", "age": "5~9세", "skill": "차례 지키기 · 협동 · 지시 따르기", "duration": 15, "steps": ["접는 순서 그림 카드를 펼쳐 놓고, 1번부터 4번까지 할 일을 함께 읽어요.", "한 사람이 한 번씩만 접어요. “내 차례 끝! 네 차례야.” 하고 종이를 넘겨요.", "4단계까지 번갈아 접어 비행기를 완성해요. 접는 칸을 맞추려면 서로 “여기 맞아?” 하고 확인해요.", "완성하면 함께 날려 누구 비행기가 멀리 가는지, 몇 번 날려야 멀리 가는지 세어 봐요."], "phrases": ["“이번 차례는 ○○ 차례야. 종이를 건네줄까?”", "“이렇게 접으면 될까? 네가 확인해 줘.”", "“우리 비행기, 하나 둘 셋—날아라!”"], "easy": "미리 접힌 선이 있는 종이를 쓰고, 선생님이 단계마다 함께 접어요.", "hard": "접는 순서를 보지 않고 기억해 번갈아 접거나, 날아간 거리를 기록해요.", "observe": ["한 번씩 번갈아 접으며 차례를 기다렸는가", "접는 것을 고칠 때 상대에게 확인을 요청했는가", "완성 후 함께 기뻐하고 결과를 견뎠는가"], "goal": "번갈아 협동하기", "tips": {"asd": "접는 순서를 그림 카드로 한 단계씩 보여 주고 완성 모형을 먼저 보여 줘요.", "adhd": "한 단계 접고 나면 10초 스트레칭으로 쉬게 해요.", "ld": "접는 선을 미리 그어 주고 접는 설명을 짧게 해요."}, "tags": ["2인 짝", "15분"]}, {"id": 16, "area": "social", "emoji": "✨", "title": "마법 가루로 말 바꾸기", "summary": "명령하는 말을 부탁하는 말로 바꾸는 마법 가루 놀이로, 같은 뜻을 다정하게 말하는 말투 조절을 배워요.", "materials": "마법 가루 병(작은 병·반짝이 스티커), 말 바꾸기 카드(“줘”, “비켜”, “조용히 해”)", "people": "2~4인 그룹", "form": "2인~소그룹", "age": "4~8세", "skill": "부탁 표현 · 말투 조절 · 사회적 맥락", "duration": 10, "steps": ["카드의 말을 그대로 말해요. (“장난감 줘!”)", "선생님이 마법 가루를 뿌리면, 같은 뜻을 “장난감 빌려줄래?”처럼 부탁하는 말로 바꿔요.", "짝과 역할을 나눠 실제 상황처럼 주고받아요. 부탁하는 말을 들은 쪽은 “그래, 알겠어.”로 답해요.", "“마법 가루가 없어도 부탁하는 말을 쓸 수 있지?” 하고 일상에서 써 보기로 약속해요."], "phrases": ["“마법 가루 뿌릴게요. 얍! 이 말을 어떻게 바꿀까?”", "“장난감 줘! → 장난감 빌려줄래?”", "“부탁하는 말을 들으니 기분이 어땠니?”"], "easy": "부탁하는 말 카드를 그대로 따라 말하고, 한 상황만 연습해요.", "hard": "화난 상황(높은 목소리)에서도 부탁 말로 바꾸거나, “왜냐하면” 이유를 붙여요.", "observe": ["같은 뜻을 말투만 바꿔 표현했는가", "부탁하는 말을 들었을 때의 감정을 말했는가", "일상에서 쓸 약속을 하나 정했는가"], "goal": "부탁하는 말로 바꾸기", "tips": {"asd": "‘명령 말 → 부탁 말’ 두 칸 카드로 바꾸는 규칙을 보여 줘요.", "adhd": "마법 가루 뿌리기 동작을 크게 해 흥미를 잡고 한 상황만 해요.", "ld": "부탁하는 말 문장을 카드에 적어 따라 말하게 해요."}, "tags": ["2인~소그룹", "10분"]}, {"id": 17, "area": "social", "emoji": "😄", "title": "웃으며 빨리 말하기", "summary": "표정과 말의 속도를 바꿔 가며 같은 문장을 말해, 말의 느낌이 상황에 따라 달라짐을 알아 가는 놀이예요.", "materials": "짧은 문장 카드(“안녕!”, “고마워요”, “같이 놀자”)", "people": "2인 짝~4인", "form": "2인 짝", "age": "5~9세", "skill": "감정 표현 조절 · 속도와 운율 조절 · 사회적 인식", "duration": 5, "steps": ["카드의 문장을 보통 목소리로 한 번 말해요.", "선생님이 “웃으면서, 아주 천천히!”처럼 표정과 속도를 함께 정해요. 아이가 그대로 말해요.", "“화난 표정으로, 아주 빠르게”처럼 바꿔 보고, 들은 친구가 어떻게 느껴지는지 말해요.", "어떤 말이 가장 듣기 좋았는지 뽑고, 왜 좋았는지 함께 이야기해요."], "phrases": ["“같은 말도 웃으며 천천히 하면 어떤 느낌이 들까?”", "“고마워요— (웃으면서, 천천히)”", "“빠르고 화난 목소리로 하니 기분이 어땠어?”"], "easy": "표정만 바꾸기, 속도만 바꾸기로 한 가지씩 나눠 연습해요.", "hard": "같은 문장을 세 가지 느낌으로 연달아 말하고, 상대가 순서를 맞히게 해요.", "observe": ["표정과 말의 속도를 함께 조절했는가", "말 느낌에 따른 감정을 인식해 말했는가", "듣기 좋은 말투를 스스로 골랐는가"], "goal": "말투·표정 조절하기", "tips": {"asd": "표정 그림 카드를 참고해 ‘웃는 얼굴’을 고르게 해요.", "adhd": "한 문장을 한 번만, 빠른 속도로 짧게 굴려요.", "ld": "표정과 속도 중 한 가지만 바꾸고 천천히 따라 말하게 해요."}, "tags": ["2인 짝", "짧은 5분"]}, {"id": 18, "area": "social", "emoji": "🧱", "title": "함께 도미노 세우기", "summary": "도미노 블록을 한 명씩 번갈아 세우고, 마지막에 함께 쓰러뜨리는 협동·인내 놀이예요.", "materials": "도미노 블록(또는 두꺼운 카드·블록) 20~30개, 평평한 바닥", "people": "2~4인 그룹", "form": "2인~소그룹", "age": "4~8세", "skill": "협동 · 차례 · 충동 조절 · 계획", "duration": 15, "steps": ["도미노를 세울 길을 정하고, “한 번에 한 개씩” 규칙을 알려 줘요.", "한 명이 하나 세우면 “내 차례 끝!” 하고 다음 친구에게 넘겨요.", "쓰러뜨리지 않으려고 조심히 한 칸씩 띄워 세워요. 실수로 넘어뜨려도 “괜찮아, 다시 하자.”를 함께 말해요.", "다 세우면 함께 “하나, 둘, 셋!” 하고 첫 블록을 살짝 밀어요."], "phrases": ["“한 사람이 하나씩! 순서대로 세워 볼까?”", "“아, 넘어졌네. 괜찮아, 우리 다시 세우자.”", "“하나, 둘, 셋—밀어!”"], "easy": "블록 수를 8~10개로 줄이고, 선생님이 칸 위치를 점으로 표시해 줘요.", "hard": "세운 블록 수를 세거나, 길을 꺾어 만들거나, 두 팀으로 나눠 번갈아 세워요.", "observe": ["한 번에 한 개씩 차례를 지켰는가", "넘어뜨렸을 때 화내지 않고 다시 세웠는가", "친구와 함께 기뻐하며 협동했는가"], "goal": "참으며 협동하기", "tips": {"asd": "세울 위치를 점으로 표시하고 몇 개 세울지 미리 정해 줘요.", "adhd": "5개마다 멈춰 서는 ‘쉼표’ 기회를 줘요.", "ld": "블록 수를 8개 이하로 줄이고 한 개씩 세며 세워요."}, "tags": ["2인~소그룹", "15분"]}, {"id": 19, "area": "social", "emoji": "🔍", "title": "친구 찾기", "summary": "선생님이 말하는 특징을 듣고 그 친구를 찾아가는 묘사 듣기·사회적 관찰 놀이예요.", "materials": "없음 (선택: 친구 특징 카드)", "people": "4인~그룹", "form": "3인+ 그룹", "age": "4~8세", "skill": "듣고 찾기 · 관찰 · 눈맞춤", "duration": 5, "steps": ["아이들이 둥그렇게 서고 선생님이 한 친구의 특징을 말해요. “오늘 머리를 양갈래로 묶은 친구.”", "특징에 해당하는 친구를 눈으로 찾아 “찾았다!” 하고 손을 들어요.", "찾은 친구에게 다가가 이름을 부르고 “네가 ○○였구나!” 하고 하이파이브.", "다음에는 아이가 친구 특징을 하나 말해 보게 해요."], "phrases": ["“선생님이 말하는 친구는 누구일까요? 잘 살펴보세요.”", "“머리를 묶었고, 웃는 친구—찾았다!”", "“○○아, 이제 네가 친구를 설명해 볼까?”"], "easy": "특징을 하나만 말하고, 해당 친구가 손을 살짝 들어 힌트를 줘요.", "hard": "특징 두 가지를 한 번에 말하거나, 소리 없이 표정·옷차림만으로 찾게 해요.", "observe": ["특징을 듣고 친구를 찾아 시선을 맞췄는가", "상대 친구 이름을 불러 말을 걸었는가", "친구의 특징을 자기 말로 묘사했는가"], "goal": "특징 듣고 찾기", "tips": {"asd": "특징을 말과 함께 옷 색 같은 사진 단서로 보여 줘요.", "adhd": "찾는 인원을 2~3명으로 좁혀 바로 찾게 해요.", "ld": "특징을 천천히 두 번 말해 주고 힌트를 하나 더 줘요."}, "tags": ["3인+ 그룹", "짧은 5분"]}, {"id": 20, "area": "social", "emoji": "🕵️", "title": "누구일까요?", "summary": "한 친구가 생각 속에 숨어 있을 때 질문을 통해 누구인지 맞히는 추리·질문 놀이예요.", "materials": "질문 도우미 카드(“머리색이 뭐예요?”, “좋아하는 장난감이 뭐예요?”), 선택: 익명 얼굴 카드", "people": "3~6인 그룹", "form": "3인+ 그룹", "age": "5~10세", "skill": "질문하기 · 단서 조합하기 · 기다리기", "duration": 10, "steps": ["한 아이가 ‘생각 속 친구’를 정하고, 나머지는 질문을 해요. 대답은 ‘예/아니요’로만!", "질문 도우미 카드를 보며 하나씩 질문해요. “그 친구는 안경을 썼나요?”", "답을 조합해 누구인지 추측해요. 맞히면 다음 ‘생각 친구’가 돼요.", "질문이 어려우면 선생님이 “예 또는 아니요로 대답할 수 있는 질문”으로 도와줘요."], "phrases": ["“예, 아니요로 대답할 수 있는 질문을 해 보세요.”", "“그 친구는 여자아이인가요?” “네!”", "“질문 세 개면 충분히 알 수 있겠는데?”"], "easy": "후보를 3명으로 좁히고, 질문 도우미 그림 카드를 만들어 줘요.", "hard": "질문 수를 5개로 제한하거나, 질문 없이 묘사만 듣고 맞히게 해요.", "observe": ["예/아니요로 답할 질문을 만들었는가", "차례를 지키며 질문했는가", "단서들을 합쳐 추리했는가"], "goal": "질문으로 추리하기", "tips": {"asd": "질문 도우미 카드를 손에 들고 그대로 읽게 해요.", "adhd": "질문 수를 3개로 제한하고 대답은 짧게 해요.", "ld": "후보를 3명으로 좁혀 두고 질문 예시를 따라 말하게 해요."}, "tags": ["3인+ 그룹", "10분"]}, {"id": 21, "area": "self", "emoji": "✋", "title": "늦게 내기 가위바위보", "summary": "신호에 맞춰 ‘늦게’ 내는 가위바위보로, 먼저 내고 싶은 충동을 참는 억제 조절 놀이예요.", "materials": "없음", "people": "2인 짝~4인", "form": "2인 짝", "age": "5~10세", "skill": "충동 억제 · 신호 기다리기", "duration": 5, "steps": ["“손을 주먹 쥐고 기다려요. 선생님이 ‘지금!’ 하면 그때만 내요.” 규칙을 정해요.", "“하나, 둘, 셋…” 하고 세다가 잠깐 멈추고 “지금!” 하면 동시에 내요. 먼저 내면 다시!", "맞으면 점수 대신 박수 한 번. 세 판 하고 역할을 바꿔요.", "익숙해지면 ‘셋’ 대신 박수 소리나 눈 깜빡임으로 신호를 줘요."], "phrases": ["“아직이야, 아직… 지금!”", "“먼저 내고 싶어도 손을 꾹 참고 기다려 보자.”", "“신호를 딱 맞춰 냈어! 손이 잘 참았네.”"], "easy": "신호를 세는 소리에 맞춰 예측 가능하게 주고, 기다리는 시간을 짧게 해요.", "hard": "신호를 가끔 늦춰 끼워 넣거나, ‘지는 사람이 이기기’ 규칙을 넣어요.", "observe": ["신호 전에 손을 내지 않고 기다렸는가", "신호가 바뀌어도 당황하지 않고 반응했는가", "결과에 승복하고 다음 판을 이어 갔는가"], "goal": "충동 참고 기다리기", "tips": {"asd": "‘기다려’ 카드와 손바닥 신호를 눈에 보이게 보여 줘요.", "adhd": "기다리는 시간을 1~2초로 시작해 조금씩 늘려요.", "ld": "세는 소리를 천천히 크게 해 신호 타이밍을 알려 줘요."}, "tags": ["준비물 없음", "2인 짝", "짧은 5분"]}, {"id": 22, "area": "self", "emoji": "🎳", "title": "굴러가는 물건 맞히기", "summary": "굴러가는 공이나 병을 눈으로 따라가며 멈출 곳을 예측해 맞히는 주의 집중·시각 추적 놀이예요.", "materials": "굴러가는 물건(테니스 공, 빈 병, 주사위), 바닥 표시(테이프·매트)", "people": "2~4인 그룹", "form": "2인~소그룹", "age": "4~8세", "skill": "시각 추적 · 예측 · 차례 기다리기", "duration": 5, "steps": ["바닥에 목표 선이나 원을 테이프로 표시해요.", "선생님이 공을 천천히 굴리면 아이는 공을 눈으로 따라가며 “멈춰!” 지점을 예측해 말해요.", "공이 멈춘 곳이 목표 원 안에 들어오면 점수를 얻고, 다음 차례에 아이가 공을 굴려요.", "굴리는 속도를 바꿔 가며(느리게 → 빠르게) 도전해요."], "phrases": ["“공을 눈으로 계속 따라가 보세요. 어디서 멈출까?”", "“내가 예측한 곳은 빨간 원! 맞았나?”", "“이번엔 더 빠르게 굴려 볼까. 준비됐니?”"], "easy": "목표 원을 크게 하고 아주 천천히 굴려요.", "hard": "공 두 개를 번갈아 굴리거나, 굴리기 전에 “여기서 멈춘다.”를 먼저 말하게 해요.", "observe": ["공에서 눈을 떼지 않고 따라갔는가", "굴리기 전에 차례를 기다렸는가", "예측과 결과를 비교해 말했는가"], "goal": "눈으로 따라가기", "tips": {"asd": "멈출 곳을 큰 원으로 표시해 예측을 돕게 해요.", "adhd": "굴리기 전에 손을 무릎에 올려 두는 규칙을 보여 줘요.", "ld": "천천히 굴리고 공을 손가락으로 따라가며 함께 봐요."}, "tags": ["2인~소그룹", "짧은 5분"]}, {"id": 23, "area": "self", "emoji": "🧰", "title": "안심 상자 만들기", "summary": "좋아하는 물건·천·사진을 넣은 ‘안심 상자’를 직접 만들어, 힘들 때 스스로 마음을 진정시키는 도구를 만들어요.", "materials": "작은 상자 또는 통, 좋아하는 사진·스티커·부드러운 천·작은 장난감(아이별 선택)", "people": "개별 또는 2인", "form": "개별·짝", "age": "4~10세", "skill": "정서 인식 · 자기 진정 전략 · 선택하기", "duration": 15, "steps": ["“기분이 답답하거나 무서울 때 마음을 편하게 해 주는 것이 무엇일까?”를 이야기해요.", "상자에 넣을 물건을 두세 가지 고르고, 각 물건을 언제 꺼낼지 말해요. (“이 천은 숨 쉴 때”)", "상자를 꾸미고 이름을 붙여요. (“○○의 안심 상자”)", "상자를 열고 닫으며 호흡을 함께 해 봐요. “숨을 들이쉬고—후—내쉬기.”"], "phrases": ["“이 상자 안에는 기분이 힘들 때 나를 도와주는 친구들이 들어 있어요.”", "“이 천을 만지면 어떤 기분이 드니?”", "“상자 이름을 무엇으로 지을까?”"], "easy": "물건 하나만 고르고, 선생님이 손을 잡고 함께 호흡을 해요.", "hard": "상자를 쓰는 상황(화날 때, 시험 볼 때)을 미리 정해 역할 놀이로 연습해요.", "observe": ["좋아하는 물건을 스스로 골랐는가", "물건을 언제 쓸지 말로 표현했는가", "호흡을 함께하며 몸이 차분해지는 것을 느꼈는가"], "goal": "스스로 진정하기", "tips": {"asd": "상자에 넣을 물건 수를 3개로 정해 선택 부담을 줄여요.", "adhd": "물건을 만지는 시간을 짧게 하고 상자 꾸미기로 흥미를 줘요.", "ld": "물건 이름을 말해 주고 고르기를 도와줘요."}, "tags": ["개별·짝", "15분"]}, {"id": 24, "area": "self", "emoji": "🔄", "title": "거꾸로 참참참", "summary": "‘참참참’ 놀이를 반대로! 선생님이 가리키는 반대 방향을 보고 손으로 거꾸로 반응하는 억제 게임이에요.", "materials": "없음", "people": "2~6인 그룹", "form": "2인~소그룹", "age": "5~10세", "skill": "반응 억제 · 주의 전환 · 유연한 사고", "duration": 5, "steps": ["기본 참참참을 먼저 해요. 선생님이 손을 내리면 아이는 손으로 막아요.", "규칙을 바꿔요. “이제는 반대로! 선생님 손이 오른쪽으로 가면 왼쪽으로 막아요.”", "선생님이 천천히 손을 움직이며 아이가 반대로 막는지 봐요. 두 번 성공하면 아이가 선생님 차례!", "마지막에는 선생님이 말로 “왼쪽!” 하면 아이가 오른쪽으로 손을 움직여요."], "phrases": ["“이제부터 거꾸로! 선생님 손을 잘 보고 반대로 막아 보세요.”", "“오른쪽? 그럼 왼쪽!”", "“거꾸로 하니 어땠어? 머리가 뱅글뱅글 돌지?”"], "easy": "선생님이 손을 움직이기 전에 “왼쪽이야!” 하고 미리 말해 줘요.", "hard": "속도를 높이거나, ‘반대’와 ‘원래’ 규칙을 한 번씩 번갈아 바꿔요.", "observe": ["반대로 반응하려고 잠깐 멈춰 생각했는가", "틀려도 다시 집중해 이어 갔는가", "규칙이 바뀌었을 때 적응했는가"], "goal": "반대로 반응하기", "tips": {"asd": "‘오른쪽 → 왼쪽’ 화살표 카드로 규칙을 눈에 보이게 해요.", "adhd": "첫 반응은 천천히, 맞히면 바로 칭찬해 흥미를 유지해요.", "ld": "손을 천천히 움직이고 방향을 말로 함께 말해 줘요."}, "tags": ["준비물 없음", "2인~소그룹", "짧은 5분"]}, {"id": 25, "area": "self", "emoji": "🎵", "title": "가위바위보송", "summary": "가위바위보 노래에 맞춰 손을 내고, 노래가 끝날 때까지 기다리는 리듬·억제 놀이예요.", "materials": "없음", "people": "2인 짝~4인", "form": "2인 짝", "age": "3~7세", "skill": "리듬에 맞추기 · 기다리기 · 차례", "duration": 5, "steps": ["가위바위보 노래를 손 동작과 함께 배워요. (“가위바위보! 가위바위보! 하나 둘 셋!”)", "노래를 부르는 동안은 손을 뒤로 숨기고, 노래 끝 “보!”에서만 손을 내요.", "짝과 함께 노래를 부르며 동시에 내고, 누가 이겼는지 확인해요.", "노래 속도를 점점 빠르게, 또는 아주 천천히 바꿔 도전해요."], "phrases": ["“노래가 끝나기 전에 내면 안 돼! 준비—가위바위보!”", "“속도가 빨라져도 노래 끝에 내면 돼!”", "“우리 노래가 맞았어! 다시 한번!”"], "easy": "선생님이 박수로 노래의 끝을 알려 줘요.", "hard": "노래의 마지막 글자를 빼고 신호만으로 내거나, 두 손으로 다른 모양을 내요.", "observe": ["노래가 끝날 때까지 손을 참았는가", "박자에 맞춰 손을 냈는가", "친구와 함께 노래를 끝까지 따라 불렀는가"], "goal": "노래 끝까지 참기", "tips": {"asd": "노래 끝 신호를 박수로 분명하게 알려 줘요.", "adhd": "노래를 짧게 끊고 한 번 부를 때마다 몸 움직임을 줘요.", "ld": "노래를 반만 불러도 되게 하고 손 모양을 함께 보여 줘요."}, "tags": ["준비물 없음", "2인 짝", "짧은 5분"]}, {"id": 26, "area": "self", "emoji": "💬", "title": "안심하고 단어 이어가기", "summary": "차분한 호흡과 함께 낱말을 하나씩 이어 가며, 불안한 상황에서도 생각을 말로 이어 가는 연습이에요.", "materials": "낱말 카드(동물·음식·색), 편안한 매트", "people": "2~4인 그룹", "form": "2인~소그룹", "age": "5~10세", "skill": "정서 진정 · 언어 유연성 · 차례", "duration": 10, "steps": ["편안히 앉아 숨을 세 번 천천히 쉬어요. (“코로 들이쉬고, 입으로 후—”)", "선생님이 낱말 하나를 말하고 차례로 낱말을 이어요. (“사과 → 과일 → 열매 → 매미”)", "이어 갈 수 없을 때는 “잠깐 쉴게요.”라고 말하고 호흡 한 번 후 다시 참여해요.", "5개가 넘으면 다 같이 박수. 차분한 목소리로 천천히 진행해요."], "phrases": ["“천천히 숨 쉬면서 낱말을 이어 가 볼까?”", "“이을 수 없으면 ‘잠깐 쉴게요’라고 말해도 괜찮아.”", "“우리 다섯 개나 이었어. 마음이 어때?”"], "easy": "낱말 대신 좋아하는 것 이름 말하기로 바꾸고, 선생님이 끝소리를 강조해 줘요.", "hard": "앞서 나온 낱말을 하나 기억해 말하거나, 감정 낱말로 이어 가요.", "observe": ["호흡을 따라 몸을 이완했는가", "이을 수 없을 때 ‘쉬겠다’고 말로 요청했는가", "차분한 목소리로 차례를 기다렸는가"], "goal": "차분히 이어 말하기", "tips": {"asd": "낱말 카드를 바닥에 놓고 골라 이어 가게 해요.", "adhd": "한 바퀴를 세 낱말로 제한하고 호흡으로 시작해요.", "ld": "끝소리를 길게 강조해 들려주고 낱말 카드 중에서 고르게 해요."}, "tags": ["2인~소그룹", "10분"]}, {"id": 27, "area": "self", "emoji": "🧘", "title": "기분 전환 포즈", "summary": "화나거나 속상할 때 몸을 바꾸는 ‘기분 전환 포즈’를 함께 만들어 실제 상황에서 쓸 수 있게 연습해요.", "materials": "포즈 그림 카드(팔 뻗기, 기지개, 가슴 두드리기, 깊게 숨 쉬기 등)", "people": "2~6인 그룹", "form": "2인~소그룹", "age": "4~9세", "skill": "감정 조절 · 신체 자각 · 대안 행동", "duration": 10, "steps": ["“화가 나면 몸이 어떻게 변할까?”를 아이들과 이야기해요. (주먹이 꽉, 얼굴이 뜨거워짐)", "포즈 카드를 하나씩 해 보며 어떤 포즈가 기분을 바꾸는지 아이가 골라요.", "“기분이 울컥할 때 내가 고른 포즈는 ○○!” 하고 외치며 실제로 해 봐요.", "선생님이 화나는 상황을 짧게 말해 주면 아이가 그 포즈를 해요."], "phrases": ["“화날 때 딱 멈추고 기분을 바꿔 주는 포즈를 만들어 볼까?”", "“나는 기지개 포즈! 하나 둘 셋—기지개!”", "“지금 화가 날 것 같으면 어떤 포즈를 할래?”"], "easy": "한 가지 포즈만 정해 반복 연습해요.", "hard": "상황을 세 가지(장난감 뺏김, 게임에서 짐, 숙제가 어려움)로 나눠 각각 포즈를 정해요.", "observe": ["화날 때의 몸 변화를 말로 표현했는가", "스스로 기분 전환 포즈를 골랐는가", "상황에 맞춰 포즈를 떠올렸는가"], "goal": "기분 바꾸는 포즈", "tips": {"asd": "포즈 그림 카드 중에서 고르게 하고 몸 접촉은 피해요.", "adhd": "포즈를 크게 몸으로 해 보며 에너지를 써요.", "ld": "‘화 → 멈춤 → 포즈’ 세 단계를 그림으로 보여 줘요."}, "tags": ["2인~소그룹", "10분"]}, {"id": 28, "area": "self", "emoji": "🧻", "title": "휴지 잡기", "summary": "손에서 떨어지는 휴지를 바닥에 닿기 전에 잡으며 집중력과 순발력, 차분함을 함께 길러요.", "materials": "뽑아 쓸 수 있는 휴지 1장, 의자", "people": "2인 짝 또는 1인 연습", "form": "2인 짝", "age": "4~9세", "skill": "주의 집중 · 반응 속도 · 인내", "duration": 5, "steps": ["선생님이 의자 높은 곳에서 휴지 한 장을 아래로 떨어뜨려요.", "아이는 휴지가 바닥에 닿기 전에 두 손으로 잡아요. 성공하면 “잡았다!”", "다섯 번 중 세 번 성공하면 도전 성공. 아이가 떨어뜨리는 차례가 돼요.", "점점 높은 곳에서, 또는 두 장을 잇달아 떨어뜨려 난이도를 높여요."], "phrases": ["“휴지가 바닥에 닿기 전에 잡아 보세요. 하나, 둘, 셋!”", "“호흡을 가다듬고 손을 낮추지 마.”", "“도전 성공! 이번엔 네가 떨어뜨려 볼까?”"], "easy": "떨어뜨리기 전에 “준비됐니?” 신호를 주고 천천히 떨어뜨려요.", "hard": "한 손으로만 잡기, 잡은 뒤 “감사합니다” 말하기 등 규칙을 더해요.", "observe": ["떨어지는 휴지를 눈으로 따라갔는가", "실패해도 다시 도전했는가", "성공 후 차례를 상대에게 넘겼는가"], "goal": "집중해 잡기", "tips": {"asd": "떨어뜨리기 전에 ‘준비’ 신호를 꼭 주고 높이를 낮춰요.", "adhd": "한 번에 한 장, 성공하면 바로 다음 도전으로 이어요.", "ld": "휴지가 떨어지는 속도를 아주 천천히 해 따라 잡게 해요."}, "tags": ["2인 짝", "짧은 5분"]}, {"id": 29, "area": "self", "emoji": "👀", "title": "달라진 부분 찾기", "summary": "잠깐 본 그림이나 친구의 모습에서 달라진 점을 찾아내는 관찰·기억력 놀이예요.", "materials": "그림 카드 2장(같은 그림의 다른 판) 또는 교실 물건", "people": "2~6인 그룹", "form": "2인~소그룹", "age": "4~9세", "skill": "시각 관찰 · 작업기억 · 차례", "duration": 5, "steps": ["선생님이 그림 카드 한 장을 5초 동안 보여 주고 다시 덮어요.", "두 번째 카드를 보여 주며 “무엇이 달라졌을까?” 하고 물어요.", "찾은 아이는 “여기 ○○가 없어졌어요.”처럼 위치와 변화를 말해요.", "다음에는 한 친구가 포즈를 바꾸고 모두가 달라진 점을 찾아요."], "phrases": ["“이 그림을 잘 기억해 두세요. 하나, 둘, 셋, 넷, 다섯!”", "“어디가 달라졌지? 손으로 가리키며 말해 보세요.”", "“○○가 없어졌어요! 정확히 찾았네.”"], "easy": "달라진 그림을 한 군데만, 크게 바꿔요.", "hard": "두 군데 이상 변화를 만들거나, 10초 이상 그림을 기억하고 찾게 해요.", "observe": ["그림을 보는 동안 집중해 기억했는가", "달라진 위치를 말로 설명했는가", "차례를 지키며 다른 친구의 답을 들었는가"], "goal": "달라진 점 찾기", "tips": {"asd": "변화를 한 군데로 제한하고 그림을 크게 보여 줘요.", "adhd": "보는 시간을 3초로 짧게 하고 바로 맞히게 해요.", "ld": "그림을 두 번 보여 주고 ‘없어졌어요’ 문장 틀을 주어요."}, "tags": ["2인~소그룹", "짧은 5분"]}, {"id": 30, "area": "self", "emoji": "🤲", "title": "셀프 마사지", "summary": "손바닥, 손가락, 어깨를 스스로 부드럽게 주물러 주며 몸의 감각을 느끼고 마음을 가라앉히는 활동이에요.", "materials": "없음 (선택: 로션 또는 부드러운 공)", "people": "개별 또는 그룹", "form": "개별·그룹", "age": "3~8세", "skill": "신체 자각 · 자기 진정 · 집중", "duration": 10, "steps": ["손바닥을 비비며 따뜻하게 해요. “손이 따뜻해졌니?”", "손가락마다 하나씩 부드럽게 주물러요. “엄지, 검지, 중지…”", "어깨와 팔을 자기 손으로 쓸어 내려요. 깊게 숨을 쉬며 마무리해요.", "어떤 부위가 편안했는지, 어디가 아팠는지 말해요."], "phrases": ["“오늘은 내 손으로 나를 편안하게 해 줄 거예요.”", "“손바닥을 비벼서 따뜻하게—어때?”", "“어깨를 쓸어 내리며 숨을 후— 내쉬어요.”"], "easy": "선생님이 시범을 보이고 하나씩 따라 하게 해요.", "hard": "마사지 순서를 스스로 정해서 친구에게 말로 안내하게 해요.", "observe": ["손과 어깨의 감각을 느끼며 참여했는가", "좋았던 부위를 말로 표현했는가", "차분하게 호흡을 이어 갔는가"], "goal": "몸 감각 느끼기", "tips": {"asd": "마사지 순서를 그림 카드로 보여 주고 손 힘의 세기를 정해 줘요.", "adhd": "한 동작을 10초씩 짧게 끊어 진행해요.", "ld": "손가락 이름을 짚어 주며 천천히 따라 하게 해요."}, "tags": ["개별·그룹", "10분"]}, {"id": 31, "area": "group", "emoji": "🧩", "title": "함께 퍼즐 맞추기", "summary": "한 조각씩 번갈아 퍼즐을 맞추며 ‘내 차례’와 협력을 경험하는 그룹 활동이에요.", "materials": "퍼즐(4~12조각), 퍼즐 판", "people": "2~4인 그룹", "form": "2인~소그룹", "age": "3~7세", "skill": "협동 · 차례 · 문제 해결", "duration": 10, "steps": ["퍼즐 조각을 바구니에 담아 가운데 두고, 한 사람씩 조각을 하나씩 집어요.", "자기 조각을 맞출 곳을 찾고, 못 찾으면 친구에게 “이거 어디에 맞을까?” 물어봐요.", "한 조각을 맞추면 “내 차례 끝!” 하고 다음 친구에게 넘겨요.", "완성하면 다 같이 그림을 보며 무엇을 만들었는지 이야기해요."], "phrases": ["“한 조각씩만! 순서대로 맞춰 볼까?”", "“이 조각은 어디에 맞을까? 친구에게 물어봐도 좋아.”", "“다 같이 맞췄다! 우리가 만든 건 무엇일까?”"], "easy": "조각 수를 4~6개로 줄이고, 조각 그림의 일부를 판에 미리 그려 줘요.", "hard": "조각 수를 12개로 늘리거나, 말없이 손짓으로만 도와주는 규칙을 넣어요.", "observe": ["자기 차례를 지켜 한 조각씩 맞췄는가", "도움이 필요할 때 친구에게 물었는가", "완성 후 함께 기뻐하며 이야기했는가"], "goal": "함께 퍼즐 맞추기", "tips": {"asd": "조각을 4~6개로 줄이고 맞출 위치를 판에 그려 줘요.", "adhd": "한 조각 맞출 때마다 작은 보상을 바로 줘요.", "ld": "조각 그림 일부를 판에 그려 두어 맞추기를 돕게 해요."}, "tags": ["2인~소그룹", "10분"]}, {"id": 32, "area": "group", "emoji": "🍎", "title": "조용한 과일 바구니 게임", "summary": "‘과일 바구니’ 놀이를 소리 없이, 몸짓으로만! 교실 규칙(조용히 하기)과 역할 교환을 익히는 집단 놀이예요.", "materials": "과일 이름 카드(사과·바나나·포도·딸기) 또는 머리띠", "people": "4~8인 그룹", "form": "3인+ 그룹", "age": "4~8세", "skill": "집단 규칙 · 비언어 의사소통 · 자기조절", "duration": 10, "steps": ["아이마다 과일 이름을 정해요. (“나는 사과, 너는 바나나”)", "선생님이 “사과!” 하면 사과 팀이 조용히 일어나 자리를 바꿔요. 소리를 내면 한 번 쉬어요.", "익숙해지면 “과일 바구니!” 하면 모두가 자리를 바꿔요. 말 없이 손짓으로 새 자리를 알려요.", "마지막에는 선생님 대신 아이가 과일 이름을 불러 봐요."], "phrases": ["“말 없이, 조용히! 발소리도 살금살금.”", "“과일 바구니! 모두 자리를 바꿔요.”", "“소리가 났네. 이번엔 아주 조용히 해 볼까?”"], "easy": "과일 대신 색깔로 정하고, 선생님이 한 팀씩 차례로 불러요.", "hard": "불려도 움직이지 않는 ‘얼음 과일’ 규칙을 넣거나, 두 팀이 동시에 자리를 바꾸게 해요.", "observe": ["규칙을 이해하고 조용히 움직였는가", "자리를 바꿀 때 친구와 부딪히지 않게 조절했는가", "차례가 아닐 때 자리에 머물렀는가"], "goal": "조용히 규칙 지키기", "tips": {"asd": "규칙을 그림 카드로 붙여 두고 한 팀씩 차례로 불러요.", "adhd": "한 번에 한 팀만 움직이게 해 소음을 줄여요.", "ld": "과일 대신 색깔로 바꾸고 손짓 예시를 보여 줘요."}, "tags": ["3인+ 그룹", "10분"]}, {"id": 33, "area": "group", "emoji": "🃏", "title": "그림 카드 뒤집기 게임", "summary": "뒤집힌 카드 두 장을 뒤집어 같은 그림을 찾는 기억력 게임으로, 차례와 실패를 견디는 연습을 해요.", "materials": "같은 그림 카드 6~12쌍", "people": "2~4인 그룹", "form": "2인~소그룹", "age": "3~8세", "skill": "차례 · 작업기억 · 실패 견디기", "duration": 10, "steps": ["카드를 뒤집어 펼쳐 놓고, 첫 사람이 카드 두 장을 골라 뒤집어요.", "같은 그림이면 가져가고 한 번 더, 다르면 “아, 다르네!” 하고 제자리에 놓아요.", "다음 친구에게 “네 차례야.” 하고 넘겨요. 다른 친구 차례에는 함부로 뒤집지 않아요.", "모든 짝을 찾으면 모은 카드 수를 세고 서로 박수. 짝이 안 맞아도 괜찮다고 말해 줘요."], "phrases": ["“두 장을 골라 뒤집어요. 같은 그림이면 가져가는 거야.”", "“다르면 제자리에—”", "“맞았어! 한 번 더 할 수 있어. 다음 차례는 누구지?”"], "easy": "쌍을 4쌍으로 줄이고, 그림이 큰 카드를 써요.", "hard": "카드 수를 12쌍으로 늘리거나, 짝을 맞히면 “○○에게 선물!”처럼 주는 규칙을 넣어요.", "observe": ["한 차례에 두 장만 뒤집었는가", "다른 사람 차례를 방해하지 않았는가", "짝이 안 맞아도 화내지 않고 다음 차례를 기다렸는가"], "goal": "차례 기다리기", "tips": {"asd": "카드를 줄로 가지런히 놓고 뒤집는 순서를 알려 줘요.", "adhd": "쌍을 4쌍으로 줄이고 차례 넘기는 카드를 손에 들게 해요.", "ld": "그림이 큰 카드를 쓰고 짝이 안 맞아도 괜찮다고 말해 줘요."}, "tags": ["2인~소그룹", "10분"]}, {"id": 34, "area": "group", "emoji": "⭕", "title": "다 함께 통과하기", "summary": "모두가 손을 잡고 훌라후프를 몸으로 통과하며 팀워크와 몸 조절을 연습해요.", "materials": "큰 훌라후프 1~2개 또는 고리", "people": "3~8인 그룹", "form": "3인+ 그룹", "age": "4~9세", "skill": "협동 · 신체 조절 · 소통", "duration": 10, "steps": ["손을 잡고 원을 만들어 훌라후프를 한 사람 팔에 걸어요.", "손을 놓지 않고 몸과 머리를 통과시켜 훌라후프를 옆 친구에게 넘겨요.", "“다음은 ○○ 차례!” 하고 말로 알려 주며 한 바퀴 돌아요.", "모두 통과하면 “한 번 더!”를 외치고 반대 방향으로 다시 해요."], "phrases": ["“손을 놓지 않고 훌라후프를 옆 친구에게 넘겨 보세요!”", "“고개를 숙이고, 발을 쏙! 잘하고 있어.”", "“○○아, 이제 네 차례야. 준비됐어?”"], "easy": "훌라후프를 크게 하고 원을 작게(3~4인) 만들어요.", "hard": "훌라후프 두 개를 동시에 돌리거나, 한 발로 통과하기 규칙을 넣어요.", "observe": ["손을 놓지 않고 차례를 넘겼는가", "친구를 기다리며 ‘네 차례야’라고 말했는가", "몸의 높낮이를 조절해 훌라후프를 통과했는가"], "goal": "함께 통과하기", "tips": {"asd": "훌라후프가 지나갈 순서를 이름으로 불러 예측 가능하게 해요.", "adhd": "원을 작게 하고 한 바퀴만 해서 대기 시간을 줄여요.", "ld": "선생님이 함께 손을 잡고 천천히 통과를 도와줘요."}, "tags": ["3인+ 그룹", "10분"]}, {"id": 35, "area": "group", "emoji": "🪣", "title": "양동이로 콩주머니 받기", "summary": "한 사람이 콩주머니를 던지고 다른 사람이 양동이로 받는 협동 던지기·받기 놀이예요.", "materials": "양동이·바구니 1~2개, 콩주머니 5~8개", "people": "2인 짝", "form": "2인 짝", "age": "4~8세", "skill": "협동 · 눈과 손 협응 · 역할 주고받기", "duration": 10, "steps": ["던지는 사람과 받는 사람 역할을 정해요. 받는 사람은 양동이를 들고 안전한 자리에 서요.", "“준비됐어?” “준비됐어!” 하고 서로 확인한 뒤 콩주머니를 하나씩 던져요.", "받으면 박수 한 번, 놓치면 “한 번 더” 하고 다시 시도해요.", "5개를 다 던진 뒤 역할을 바꿔요. 둘이 받은 개수를 함께 세어요."], "phrases": ["“양동이로 받을 준비 됐어?”", "“하나, 둘, 셋—던진다!”", "“우리가 다섯 개 중 네 개나 받았어. 대단하지?”"], "easy": "거리를 가깝게 하고 양동이를 크게 해요.", "hard": "거리를 멀게 하거나 한 손으로 받기, 받으면서 종류별로 세기로 바꿔요.", "observe": ["역할을 지키며 차례를 주고받았는가", "던지기 전에 상대의 준비를 확인했는가", "놓쳐도 다시 시도하며 협동했는가"], "goal": "던지고 받으며 협동", "tips": {"asd": "‘준비됐어?’ 말을 정해진 순서로 주고받게 해요.", "adhd": "거리를 가깝게 하고 세 개씩 끊어 해요.", "ld": "양동이를 크게 하고 거리를 가깝게 해 성공을 늘려요."}, "tags": ["2인 짝", "10분"]}, {"id": 36, "area": "group", "emoji": "🌀", "title": "훌라후프 건너기", "summary": "바닥에 놓인 훌라후프 사이를 걸어서, 뛰어서 건너며 균형과 차례를 익히는 신체·집단 놀이예요.", "materials": "훌라후프 4~6개", "people": "2~6인 그룹", "form": "2인~소그룹", "age": "3~7세", "skill": "신체 조절 · 차례 · 규칙", "duration": 10, "steps": ["훌라후프를 한 줄로 놓고 “여기는 바다, 훌라후프만 섬이에요.”라고 규칙을 정해요.", "한 명씩 차례로 훌라후프 안에 발을 넣고 건너가요. 물에 빠지면(훌라후프 밖) 처음으로!", "한 칸 뛰기, 두 칸 건너뛰기 등 방법을 아이들이 정해요.", "다 건너면 “다음은 ○○ 차례!” 하고 다음 친구에게 넘겨요."], "phrases": ["“훌라후프만 섬이야. 섬에서 섬으로 건너가자!”", "“한 명씩 차례대로! ○○가 떠나면 다음이야.”", "“두 칸 뛰어 건넜네. 균형을 잘 잡았다!”"], "easy": "훌라후프를 서로 붙여 놓아 쉽게 건너게 해요.", "hard": "훌라후프 간격을 벌리거나, 짝과 손을 잡고 함께 건너게 해요.", "observe": ["차례를 지키며 한 명씩 건넜는가", "균형을 잡고 칸 안에 발을 디뎠는가", "규칙을 지키고 친구를 기다렸는가"], "goal": "균형 잡고 건너기", "tips": {"asd": "건너는 순서를 바닥 화살표로 보여 주고 한 명씩만 건너게 해요.", "adhd": "간격을 좁게 하고 한 번 건너면 바로 차례가 돌아오게 해요.", "ld": "훌라후프를 붙여 놓고 발 디딜 곳을 표시해 줘요."}, "tags": ["2인~소그룹", "10분"]}, {"id": 37, "area": "group", "emoji": "🥫", "title": "캔으로 단어 만들기", "summary": "글자가 적힌 캔을 쌓거나 놓아 낱말을 함께 만드는 협동 언어·집단 놀이예요.", "materials": "글자 캔(또는 종이컵·블록에 글자 적기) 15~20개, 낱말 그림 카드", "people": "2~4인 그룹", "form": "2인~소그룹", "age": "5~9세", "skill": "협동 · 낱말 만들기 · 차례와 충동 조절", "duration": 15, "steps": ["낱말 그림 카드(사과, 기차 등)를 뽑아요.", "한 사람이 캔 하나를 골라 낱말 순서대로 놓아요. “사—과!”", "“다음 글자는 ○○ 차례야.” 하고 넘기며 함께 낱말을 완성해요.", "낱말을 쌓아 탑을 만들고, 무너지지 않게 조심히 쌓아요. 완성하면 다 같이 읽어요."], "phrases": ["“무슨 낱말을 만들까? 그림 카드를 뽑아 보자.”", "“사 다음엔 뭐가 와야 해? ○○ 차례야.”", "“기차! 다 같이 읽어 볼까?”"], "easy": "낱말을 2글자로 하고, 카드 그림과 같은 글자 캔을 눈앞에 두어요.", "hard": "3글자 낱말이나 초성만 보고 낱말 만들기(ㄱ ㄱ → 기차, 가구)로 바꿔요.", "observe": ["차례를 지키며 캔을 골랐는가", "낱말의 글자 순서를 이해했는가", "협동해 낱말을 완성하고 함께 기뻐했는가"], "goal": "협동해 낱말 만들기", "tips": {"asd": "글자 순서 칸을 종이에 그려 놓고 그 위에 캔을 놓게 해요.", "adhd": "두 글자 낱말로 하고 캔 쌓기는 한 번만 해요.", "ld": "그림 카드와 같은 글자 캔을 눈앞에 놓고 따라 읽게 해요."}, "tags": ["2인~소그룹", "15분"]}, {"id": 38, "area": "group", "emoji": "🪑", "title": "안심 의자 앉기 게임", "summary": "교실 한쪽의 ‘안심 의자’에서 잠시 쉬고 다시 돌아오는 규칙을 익히며, 흥분을 가라앉히는 방법을 배워요.", "materials": "의자 1개(안심 의자 표시), 모래시계 또는 타이머", "people": "3인 이상 그룹", "form": "3인+ 그룹", "age": "4~9세", "skill": "자기 조절 · 감정 진정 · 규칙 이해", "duration": 10, "steps": ["안심 의자를 꾸미고 “기분이 너무 신나거나 속상할 때 잠깐 앉아 쉬는 곳”이라고 알려 줘요.", "“쉬고 싶은 사람?” 하고 물으면 아이가 손을 들고 의자에 앉아요.", "모래시계가 끝날 때까지 조용히 숨을 쉬고, 끝나면 “다녀왔습니다!” 하고 놀이로 돌아와요.", "“의자에 앉아서 무엇을 했니?” 하고 마음을 말로 표현하게 해요."], "phrases": ["“너무 흥분됐을 때 안심 의자에 앉으면 심장이 천천히 뛰게 돼.”", "“모래시계가 끝나면 다시 놀러 가자.”", "“앉아서 마음이 어땠니? 차분해졌어?”"], "easy": "선생님이 함께 앉아 호흡을 도와줘요.", "hard": "아이가 스스로 “쉴래요.” 하고 요청해 의자에 앉도록 연습해요.", "observe": ["스스로 쉴 필요를 느끼고 요청했는가", "의자에서 정한 시간을 지켰는가", "쉬고 난 뒤 자기 마음을 말했는가"], "goal": "쉬었다 돌아오기", "tips": {"asd": "의자에 앉는 시간을 모래시계로 눈에 보이게 해요.", "adhd": "쉬는 시간을 30초~1분으로 짧게 정하고 바로 돌아오게 해요.", "ld": "‘쉴래요’ 요청 문장을 카드로 주고 따라 말하게 해요."}, "tags": ["3인+ 그룹", "10분"]}, {"id": 39, "area": "group", "emoji": "📯", "title": "호루라기 짝짓기", "summary": "같은 소리 호루라기를 불어 짝을 찾는 청지각·집단 놀이로, 소리를 듣고 단서로 짝을 찾아요.", "materials": "같은 소리 호루라기 짝(또는 소리 나는 악기 2개씩: 딸랑이, 색깔 악기 등)", "people": "4~8인 그룹", "form": "3인+ 그룹", "age": "4~9세", "skill": "소리 변별 · 집단 규칙 · 짝 찾기", "duration": 10, "steps": ["호루라기·악기를 아이마다 하나씩 숨겨서 나눠 줘요. 같은 소리끼리 2명씩이에요.", "눈을 감고 자기 소리를 불어 보며 “어떤 소리야?”를 느껴요.", "“하나, 둘, 셋” 신호에 각자 한 번씩 불고, 같은 소리가 나는 친구를 찾아 짝짓기를 해요.", "짝을 찾으면 함께 손을 잡고 “우리는 같은 소리!” 하고 앉아요."], "phrases": ["“같은 소리가 나는 친구를 찾아보세요. 귀를 잘 기울여!”", "“하나, 둘, 셋—불어 보세요!”", "“우리는 딸랑딸랑! 짝 찾았어!”"], "easy": "짝을 찾기 전에 선생님이 같은 소리끼리 예시를 들려줘요.", "hard": "소리를 두 번 들려주고 기억해 찾거나, 소리 대신 리듬 두드리기로 바꿔요.", "observe": ["같은 소리에 귀 기울여 변별했는가", "친구 소리를 듣고 차례를 지켜 다가갔는가", "짝을 찾은 후 함께 기뻐했는가"], "goal": "같은 소리 짝 찾기", "tips": {"asd": "불기 전에 자기 소리를 미리 들어 보게 하고 차례를 정해요.", "adhd": "신호에 한 번씩만 불게 하고 바로 짝을 찾게 해요.", "ld": "악기 이름을 미리 알려 주고 소리 예시를 들려줘요."}, "tags": ["3인+ 그룹", "10분"]}, {"id": 40, "area": "group", "emoji": "🚂", "title": "가위바위보 열차", "summary": "가위바위보로 이긴 사람이 앞에 서서 줄줄이 이어지는 ‘열차 놀이’로, 승패를 받아들이고 집단 규칙을 즐겨요.", "materials": "없음", "people": "4~8인 그룹", "form": "3인+ 그룹", "age": "4~9세", "skill": "승패 수용 · 집단 규칙 · 협동", "duration": 10, "steps": ["모두 기차칸처럼 서서, 앞 사람과 가위바위보를 해요.", "이긴 사람은 앞으로 가고, 진 사람은 이긴 사람 뒤에 서요. (열차가 점점 길어져요)", "계속 가위바위보를 하며 이긴 사람이 맨 앞 기관차가 돼요.", "마지막에 한 줄 열차가 완성되면 “칙칙폭폭—” 하며 교실을 한 바퀴 돌아요."], "phrases": ["“가위바위보! 이기면 앞으로, 지면 뒤에 서요.”", "“열차가 점점 길어지네. 지금 몇 칸일까?”", "“졌어도 다음 기회가 있어. 다시 가위바위보!”"], "easy": "가위바위보 대신 손가락 수 맞히기로 하거나, 선생님이 함께 열차를 이끌어요.", "hard": "3판 2선승제로 하거나, 이긴 사람이 기관차가 되어 소리로 신호를 주게 해요.", "observe": ["가위바위보 결과를 받아들이고 열차에 섰는가", "친구와 차례를 지키며 가위바위보 했는가", "열차를 함께 만들며 즐거워했는가"], "goal": "승패 받아들이기", "tips": {"asd": "열차 순서를 바닥 줄 표시로 보여 주고 규칙을 그림으로 붙여요.", "adhd": "열차가 길어지면 한 바퀴만 돌고 끝내요.", "ld": "가위바위보 대신 손가락 수 맞히기로 바꿔 참여를 돕게 해요."}, "tags": ["준비물 없음", "3인+ 그룹", "10분"]}];
+  var AREAS = [{"code": "comm", "name": "소통 기술", "emoji": "💬", "short": "소통", "desc": "듣기·말하기·질문으로 생각과 마음을 주고받는 기초 기술", "examples": "말 전달하기 · 세 가지 힌트 · 이름 부르고 패스하기"}, {"code": "social", "name": "대인관계 기술", "emoji": "🤝", "short": "대인관계", "desc": "역할과 차례를 이해하고 친구와 관계를 만들어 가는 기술", "examples": "친구 빙고 · 마법 가루 · 함께 도미노 세우기"}, {"code": "self", "name": "자기조절 능력", "emoji": "🧘", "short": "자기조절", "desc": "충동과 감정을 알아차리고 스스로 가라앉히는 힘", "examples": "늦게 내기 가위바위보 · 안심 상자 · 기분 전환 포즈"}, {"code": "group", "name": "집단생활 기술", "emoji": "🏫", "short": "집단생활", "desc": "교실 규칙과 협동, 승패를 받아들이며 함께 지내는 기술", "examples": "함께 퍼즐 · 조용한 과일 바구니 · 가위바위보 열차"}];
+  var CARDS = [{"id": 1, "aud": "유아용", "theme": "로봇", "emoji": "🤖", "tone": "sky", "line": "로봇처럼 딱딱 박자 맞춰!", "speech": "신호에 맞춰 로봇처럼 움직여 볼까?", "mission": "선생님 신호에 로봇처럼 딱 맞춰 움직여요."}, {"id": 2, "aud": "유아용", "theme": "힘센 캐릭터", "emoji": "🦖", "tone": "mint", "line": "힘센 파워로 한 번 더!", "speech": "어려운 것도 힘센 캐릭터처럼 한 번 더!", "mission": "어려운 놀이도 한 번 더 힘내서 해 봐요."}, {"id": 3, "aud": "유아용", "theme": "활발한 캐릭터", "emoji": "🐰", "tone": "amber", "line": "깡충깡충 손 번쩍!", "speech": "하고 싶은 말이 있으면 깡충 손을 번쩍!", "mission": "손을 번쩍 들고 자신 있게 대답해요."}, {"id": 4, "aud": "유아용", "theme": "여유 있는 행동", "emoji": "🐢", "tone": "mint", "line": "천천히 해도 괜찮아!", "speech": "서두르지 않아도 돼. 거북이처럼 천천히!", "mission": "서두르지 않고 내 차례를 기다려요."}, {"id": 5, "aud": "유아용", "theme": "교통수단", "emoji": "🚂", "tone": "sky", "line": "칙칙폭폭 줄 서서 출발!", "speech": "기차처럼 줄을 서서 차례대로 출발!", "mission": "친구 줄에 서서 차례를 지켜요."}, {"id": 6, "aud": "유아용", "theme": "다정한 캐릭터", "emoji": "🐻", "tone": "amber", "line": "살살, 다정하게 말해요!", "speech": "곰돌이처럼 살살, 다정하게 말해 볼까?", "mission": "친구에게 부탁하는 다정한 말로 이야기해요."}, {"id": 7, "aud": "유아용", "theme": "정의로운 영웅", "emoji": "🦸", "tone": "coral", "line": "정의의 용사, 규칙을 지켜!", "speech": "정의의 용사라면 규칙을 꼭 지켜요!", "mission": "규칙을 지키고 도움이 필요한 친구를 도와줘요."}, {"id": 8, "aud": "유아용", "theme": "공주님", "emoji": "👑", "tone": "coral", "line": "우아하게, 활짝 인사!", "speech": "공주님처럼 자세를 곧게 하고 예쁘게 인사해요!", "mission": "자세를 곧게 하고 바른 목소리로 인사해요."}, {"id": 9, "aud": "아동용", "theme": "감정조절 · 실패 견디기", "emoji": "🌋", "tone": "coral", "line": "화가 솟구쳐도 잠깐 멈춰!", "speech": "화가 솟구쳐도 괜찮아. 잠깐 멈추고 숨을 세 번!", "mission": "지고 화날 것 같으면 숨을 세 번 쉬고 다시 도전해요."}, {"id": 10, "aud": "아동용", "theme": "도움 요청 · 집중 · 유연성", "emoji": "🧭", "tone": "sky", "line": "막히면 말해요, 길을 바꿔요!", "speech": "막히면 혼자 끙끙대지 말고, 말하고 방법을 바꿔 봐요!", "mission": "어려우면 “잠깐 도와주세요”라고 말하고 방법을 바꿔요."}, {"id": 11, "aud": "아동용", "theme": "주변 살피기 · 배려", "emoji": "🔭", "tone": "mint", "line": "친구 마음 한 번 살펴봐!", "speech": "친구 표정을 한 번 살펴보고, 도와줄 일이 있는지 찾아봐요!", "mission": "친구 표정을 살피고 도와줄 일이 있는지 찾아요."}];
+
+  var BY_ID = {};
+  PLAYS.forEach(function(p){ BY_ID[p.id] = p; });
+  var AREA_BY = {};
+  AREAS.forEach(function(a){ AREA_BY[a.code] = a; });
+
+  function $(id){ return document.getElementById(id); }
+  function esc(s){ return String(s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+  function pad(n){ return (n < 10 ? '0' : '') + n; }
+
+  /* ---------------- state (localStorage) ---------------- */
+  var STORE = 'ssp_state_v1';
+  function freshState(){ return { favs:[], bin:[], order:[], done:{}, memo:{}, obs:{} }; }
+  var state;
+  try {
+    var raw = JSON.parse(localStorage.getItem(STORE) || '{}');
+    state = Object.assign(freshState(), raw);
+  } catch(e){ state = freshState(); }
+  if(!Array.isArray(state.favs)) state.favs = [];
+  if(!Array.isArray(state.bin)) state.bin = [];
+  if(!Array.isArray(state.order)) state.order = [];
+  if(!state.done || typeof state.done !== 'object') state.done = {};
+  if(!state.memo || typeof state.memo !== 'object') state.memo = {};
+  if(!state.obs || typeof state.obs !== 'object') state.obs = {};
+  function save(){ try { localStorage.setItem(STORE, JSON.stringify(state)); } catch(e){} }
+
+  function inSession(id){ return state.favs.indexOf(id) !== -1 || state.bin.indexOf(id) !== -1; }
+  function syncOrder(){
+    var set = {};
+    state.favs.forEach(function(id){ set[id] = 1; });
+    state.bin.forEach(function(id){ set[id] = 1; });
+    state.order = state.order.filter(function(id){ return set[id]; });
+    Object.keys(set).forEach(function(k){
+      var id = Number(k);
+      if(state.order.indexOf(id) === -1) state.order.push(id);
+    });
+  }
+  function addToSession(id){ if(!inSession(id)) state.bin.push(id); syncOrder(); save(); refreshAll(); }
+  function removeFromSession(id){
+    state.favs = state.favs.filter(function(x){ return x !== id; });
+    state.bin = state.bin.filter(function(x){ return x !== id; });
+    state.order = state.order.filter(function(x){ return x !== id; });
+    save(); refreshAll();
+  }
+  function toggleFav(id){
+    if(state.favs.indexOf(id) !== -1){ state.favs = state.favs.filter(function(x){ return x !== id; }); }
+    else { state.favs.push(id); }
+    syncOrder(); save(); refreshAll();
+  }
+
+  /* ---------------- toast ---------------- */
+  var toastT = null;
+  function showToast(msg){
+    var t = $('toast');
+    t.textContent = msg; t.hidden = false;
+    requestAnimationFrame(function(){ t.classList.add('show'); });
+    clearTimeout(toastT);
+    toastT = setTimeout(function(){ t.classList.remove('show'); setTimeout(function(){ t.hidden = true; }, 220); }, 1900);
+  }
+
+  /* ---------------- tabs ---------------- */
+  var TABS = ['play','cards','theory','session'];
+  function applyHash(){
+    var h = (location.hash || '#play').slice(1);
+    if(TABS.indexOf(h) === -1) h = 'play';
+    document.querySelectorAll('.tab-btn').forEach(function(b){
+      var on = b.getAttribute('data-tab') === h;
+      b.classList.toggle('active', on);
+      if(on) b.setAttribute('aria-current','page'); else b.removeAttribute('aria-current');
+    });
+    document.querySelectorAll('.tab-panel').forEach(function(p){ p.hidden = (p.id !== 'tab-' + h); });
+    window.scrollTo(0, 0);
+  }
+  window.addEventListener('hashchange', applyHash);
+
+  /* ---------------- play list ---------------- */
+  var filter = { area: 'all', q: '' };
+  var visibleIds = [];
+
+  function matchesQuery(p, q){
+    if(!q) return true;
+    var hay = [p.title, p.summary, p.materials, p.skill, p.goal, p.people, p.age,
+      p.steps.join(' '), p.phrases.join(' '), p.easy, p.hard, p.observe.join(' '),
+      p.tips.asd, p.tips.adhd, p.tips.ld, (p.tags||[]).join(' ')].join(' ').toLowerCase();
+    return hay.indexOf(q) !== -1;
+  }
+
+  function playCardHTML(p){
+    var fav = state.favs.indexOf(p.id) !== -1;
+    var tags = p.tags.map(function(t){ return '<span class="pill">' + esc(t) + '</span>'; }).join('');
+    return '<div class="play-card" data-area="' + p.area + '" data-id="' + p.id + '" role="button" tabindex="0" aria-label="' + esc(pad(p.id) + ' ' + p.title + ' — ' + p.goal) + '">' +
+      '<div class="pc-top">' +
+        '<span class="pc-icon" aria-hidden="true">' + p.emoji + '</span>' +
+        '<span class="pc-head"><span class="pc-num">' + pad(p.id) + '</span><span class="pc-goal">🎯 ' + esc(p.goal) + '</span></span>' +
+        '<button class="pc-fav' + (fav ? ' on' : '') + '" type="button" aria-label="즐겨찾기" aria-pressed="' + (fav ? 'true' : 'false') + '" data-fav="' + p.id + '">' + (fav ? '★' : '☆') + '</button>' +
+      '</div>' +
+      '<div class="pc-title">' + esc(p.title) + '</div>' +
+      '<p class="pc-sum">' + esc(p.summary) + '</p>' +
+      '<div class="pc-tags">' + tags + '</div>' +
+    '</div>';
+  }
+
+  function areaBlockHTML(areaCode, arr, withHeader){
+    var head = '';
+    if(withHeader){
+      var a = AREA_BY[areaCode];
+      head = '<div class="area-head" data-area="' + a.code + '">' +
+        '<span class="area-ico" aria-hidden="true">' + a.emoji + '</span>' +
+        '<div><h2>' + esc(a.name) + ' <span class="area-count">' + arr.length + '</span></h2>' +
+        '<p>' + esc(a.desc) + '</p></div></div>';
+    }
+    return '<div class="area-block" data-area="' + areaCode + '">' + head +
+      '<div class="play-grid">' + arr.map(playCardHTML).join('') + '</div></div>';
+  }
+
+  function renderPlays(){
+    var q = filter.q.trim().toLowerCase();
+    var listEl = $('play-list');
+    var note = $('result-note');
+    var html = '';
+    var shown = 0;
+    visibleIds = [];
+
+    function pick(areaCode){
+      return PLAYS.filter(function(p){ return p.area === areaCode && matchesQuery(p, q); });
+    }
+
+    if(filter.area === 'fav'){
+      var favs = PLAYS.filter(function(p){ return state.favs.indexOf(p.id) !== -1 && matchesQuery(p, q); });
+      favs.forEach(function(p){ visibleIds.push(p.id); });
+      shown = favs.length;
+      if(favs.length){
+        html += '<div class="area-block"><div class="area-head" data-area="social"><span class="area-ico" aria-hidden="true">⭐</span>' +
+          '<div><h2>즐겨찾기 <span class="area-count">' + favs.length + '</span></h2><p>놀이 카드의 ☆를 눌러 담은 놀이예요.</p></div></div>' +
+          '<div class="play-grid">' + favs.map(playCardHTML).join('') + '</div></div>';
+      }
+    } else if(filter.area === 'all'){
+      AREAS.forEach(function(a){
+        var arr = pick(a.code);
+        if(arr.length){
+          arr.forEach(function(p){ visibleIds.push(p.id); });
+          shown += arr.length;
+          html += areaBlockHTML(a.code, arr, true);
+        }
+      });
+    } else {
+      var arr2 = pick(filter.area);
+      if(arr2.length){
+        arr2.forEach(function(p){ visibleIds.push(p.id); });
+        shown += arr2.length;
+        html += areaBlockHTML(filter.area, arr2, true);
+      }
+    }
+
+    if(!shown){
+      if(filter.area === 'fav' && !q){
+        html = '<div class="empty">⭐ 아직 즐겨찾기한 놀이가 없어요.<br>놀이 카드 오른쪽 위 ☆를 누르거나, 놀이 상세에서 <b>⭐ 즐겨찾기</b>를 눌러 보세요.</div>';
+      } else {
+        html = '<div class="empty">🔍 조건에 맞는 놀이가 없어요.<br>검색어를 지우거나 다른 영역을 골라 보세요.</div>';
+      }
+    }
+
+    listEl.innerHTML = html;
+    note.textContent = q ? ('‘' + filter.q.trim() + '’ 검색 결과 ' + shown + '개') : '';
+    $('fav-count').textContent = state.favs.length;
+    updateSessionBadge();
+  }
+
+  /* play list interactions */
+  $('play-list').addEventListener('click', function(e){
+    var favBtn = e.target.closest('[data-fav]');
+    if(favBtn){
+      e.stopPropagation();
+      var id = Number(favBtn.getAttribute('data-fav'));
+      var was = state.favs.indexOf(id) !== -1;
+      toggleFav(id);
+      showToast(was ? '즐겨찾기에서 뺐어요.' : '⭐ 즐겨찾기에 담았어요.');
+      return;
+    }
+    var card = e.target.closest('.play-card');
+    if(card) openDetail(Number(card.getAttribute('data-id')));
+  });
+  $('play-list').addEventListener('keydown', function(e){
+    if(e.key !== 'Enter' && e.key !== ' ') return;
+    var card = e.target.closest('.play-card');
+    if(card && e.target === card){ e.preventDefault(); openDetail(Number(card.getAttribute('data-id'))); }
+  });
+
+  /* chips */
+  $('area-chips').addEventListener('click', function(e){
+    var chip = e.target.closest('.chip');
+    if(!chip) return;
+    filter.area = chip.getAttribute('data-area');
+    document.querySelectorAll('#area-chips .chip').forEach(function(c){ c.classList.toggle('active', c === chip); });
+    renderPlays();
+  });
+
+  /* search */
+  var searchT = null;
+  $('search').addEventListener('input', function(e){
+    var v = e.target.value;
+    clearTimeout(searchT);
+    searchT = setTimeout(function(){ filter.q = v; renderPlays(); }, 120);
+  });
+
+  /* random */
+  $('random-btn').addEventListener('click', function(){
+    var pool = visibleIds.length ? visibleIds.slice() : PLAYS.map(function(p){ return p.id; });
+    var id = pool[Math.floor(Math.random() * pool.length)];
+    openDetail(id);
+    showToast('🎲 오늘의 놀이: ' + BY_ID[id].title);
+  });
+
+  /* ---------------- detail sheet ---------------- */
+  var detailOverlay = $('detail-overlay');
+  var activeId = null;
+
+  function openDetail(id){
+    var p = BY_ID[id];
+    if(!p) return;
+    activeId = id;
+    var a = AREA_BY[p.area];
+    $('d-band').setAttribute('data-area', p.area);
+    $('d-num').textContent = pad(p.id) + ' · ' + a.emoji + ' ' + a.name;
+    $('d-title').innerHTML = '<span class="sb-emoji" aria-hidden="true">' + p.emoji + '</span>' + esc(p.title);
+    $('d-sum').textContent = p.summary;
+    $('d-goal').textContent = '🎯 ' + p.goal;
+    $('d-tags').innerHTML = p.tags.map(function(t){ return '<span class="pill">' + esc(t) + '</span>'; }).join('');
+
+    $('d-meta').innerHTML =
+      '<div class="meta wide"><b>준비물</b><span>' + esc(p.materials) + '</span></div>' +
+      '<div class="meta"><b>추천 인원</b><span>' + esc(p.people) + '</span></div>' +
+      '<div class="meta"><b>대상 연령</b><span>' + esc(p.age) + '</span></div>' +
+      '<div class="meta"><b>소요 시간</b><span>약 ' + p.duration + '분</span></div>' +
+      '<div class="meta wide"><b>목표 기술</b><span>' + esc(p.skill) + '</span></div>';
+
+    $('d-tips-list').innerHTML =
+      '<div class="tip-row"><span class="tip-badge asd">ASD</span><span>' + esc(p.tips.asd) + '</span></div>' +
+      '<div class="tip-row"><span class="tip-badge adhd">ADHD</span><span>' + esc(p.tips.adhd) + '</span></div>' +
+      '<div class="tip-row"><span class="tip-badge ld">LD</span><span>' + esc(p.tips.ld) + '</span></div>';
+    $('d-tips').open = true;
+
+    $('d-steps').innerHTML = p.steps.map(function(s, i){
+      return '<li><span class="step-no">' + (i + 1) + '</span><span>' + esc(s) + '</span></li>';
+    }).join('');
+    $('d-phrases').innerHTML = p.phrases.map(function(s){ return '<li>' + esc(s) + '</li>'; }).join('');
+    $('d-easy').textContent = p.easy;
+    $('d-hard').textContent = p.hard;
+
+    var savedObs = Array.isArray(state.obs[id]) ? state.obs[id] : [];
+    $('d-obs').innerHTML = p.observe.map(function(o, i){
+      var on = !!savedObs[i];
+      return '<label class="obs-item' + (on ? ' on' : '') + '"><input type="checkbox" data-obs="' + i + '"' + (on ? ' checked' : '') + '><span>' + esc(o) + '</span></label>';
+    }).join('');
+
+    $('d-memo').value = state.memo[id] || '';
+    resetTimer();
+
+    detailOverlay.hidden = false;
+    syncScrollLock();
+    $('d-body').scrollTop = 0;
+    $('d-close').focus({ preventScroll: true });
+    updateDetailButtons();
+  }
+
+  function closeDetail(){
+    detailOverlay.hidden = true;
+    activeId = null;
+    resetTimer();
+    syncScrollLock();
+  }
+
+  function updateDetailButtons(){
+    if(activeId == null) return;
+    var fav = state.favs.indexOf(activeId) !== -1;
+    var ins = inSession(activeId);
+    var fb = $('d-fav'), bb = $('d-bin');
+    fb.textContent = fav ? '⭐ 즐겨찾기 해제' : '☆ 즐겨찾기';
+    fb.classList.toggle('on', fav);
+    bb.textContent = ins ? '✅ 수업함에서 빼기' : '📋 수업함에 담기';
+    bb.classList.toggle('on', ins);
+  }
+
+  $('d-close').addEventListener('click', closeDetail);
+  detailOverlay.addEventListener('click', function(e){ if(e.target === detailOverlay) closeDetail(); });
+
+  $('d-fav').addEventListener('click', function(){
+    if(activeId == null) return;
+    var was = state.favs.indexOf(activeId) !== -1;
+    toggleFav(activeId);
+    updateDetailButtons();
+    showToast(was ? '즐겨찾기에서 뺐어요.' : '⭐ 즐겨찾기에 담았어요.');
+  });
+  $('d-bin').addEventListener('click', function(){
+    if(activeId == null) return;
+    if(inSession(activeId)){ removeFromSession(activeId); showToast('수업함에서 뺐어요.'); }
+    else { addToSession(activeId); showToast('📋 오늘의 수업함에 담았어요.'); }
+    updateDetailButtons();
+  });
+
+  $('d-obs').addEventListener('change', function(e){
+    var cb = e.target.closest('input[data-obs]');
+    if(!cb || activeId == null) return;
+    var p = BY_ID[activeId];
+    var arr = [];
+    for(var i = 0; i < p.observe.length; i++) arr.push(false);
+    if(Array.isArray(state.obs[activeId])) state.obs[activeId].forEach(function(v, i){ if(i < arr.length) arr[i] = !!v; });
+    arr[Number(cb.getAttribute('data-obs'))] = cb.checked;
+    state.obs[activeId] = arr;
+    cb.closest('.obs-item').classList.toggle('on', cb.checked);
+    save();
+  });
+
+  $('d-memo').addEventListener('input', function(e){
+    if(activeId == null) return;
+    state.memo[activeId] = e.target.value;
+    save();
+    var si = document.querySelector('.si-memo[data-id="' + activeId + '"]');
+    if(si) si.value = e.target.value;
+  });
+
+  /* ---------------- timer ---------------- */
+  var timer = { left: 0, total: 0, running: false, finished: false, iv: null };
+  var timerDisplay = $('timer-display');
+
+  function fmt(s){ return pad(Math.floor(s / 60)) + ':' + pad(s % 60); }
+  function paintTimer(){
+    timerDisplay.classList.toggle('running', timer.running);
+    timerDisplay.classList.toggle('done', timer.finished && timer.left <= 0);
+    if(timer.finished && timer.left <= 0) timerDisplay.textContent = '⏰ 시간 끝!';
+    else timerDisplay.textContent = fmt(timer.left);
+  }
+  function stopTick(){ if(timer.iv){ clearInterval(timer.iv); timer.iv = null; } }
+  function beep(){
+    try {
+      var AC = window.AudioContext || window.webkitAudioContext;
+      if(!AC) return;
+      if(!beep.ctx) beep.ctx = new AC();
+      var ctx = beep.ctx;
+      var o = ctx.createOscillator(), g = ctx.createGain();
+      o.type = 'sine'; o.frequency.value = 880;
+      g.gain.setValueAtTime(0.0001, ctx.currentTime);
+      g.gain.exponentialRampToValueAtTime(0.25, ctx.currentTime + 0.02);
+      g.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + 0.7);
+      o.connect(g); g.connect(ctx.destination);
+      o.start(); o.stop(ctx.currentTime + 0.72);
+    } catch(e){}
+  }
+  function startTick(){
+    stopTick();
+    timer.running = true;
+    timer.iv = setInterval(function(){
+      if(timer.left > 0){
+        timer.left--;
+        if(timer.left === 0){
+          timer.running = false; timer.finished = true; stopTick();
+          beep();
+          try { if(navigator.vibrate) navigator.vibrate([200, 100, 200]); } catch(e){}
+        }
+        paintTimer();
+      }
+    }, 1000);
+    paintTimer();
+  }
+  function setTimer(sec){
+    stopTick();
+    timer.total = sec; timer.left = sec; timer.finished = false; timer.running = false;
+    if(sec > 0) startTick(); else paintTimer();
+  }
+  function toggleTimer(){
+    if(timer.total <= 0 || timer.left <= 0) return;
+    if(timer.running){ stopTick(); timer.running = false; paintTimer(); }
+    else startTick();
+  }
+  function resetTimer(){
+    stopTick();
+    timer = { left: 0, total: 0, running: false, finished: false, iv: null };
+    paintTimer();
+  }
+  document.querySelectorAll('.tbtn[data-sec]').forEach(function(b){
+    b.addEventListener('click', function(){ setTimer(Number(b.getAttribute('data-sec'))); });
+  });
+  $('timer-reset').addEventListener('click', resetTimer);
+  timerDisplay.addEventListener('click', toggleTimer);
+  timerDisplay.addEventListener('keydown', function(e){
+    if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); toggleTimer(); }
+  });
+
+  /* ---------------- cards ---------------- */
+  function motifCardHTML(c){
+    return '<button class="motif-card" type="button" data-tone="' + c.tone + '" data-card="' + c.id + '">' +
+      '<span class="mc-top"><span class="mc-emoji" aria-hidden="true">' + c.emoji + '</span><span class="mc-aud">' + esc(c.aud) + ' · ' + esc(c.theme) + '</span></span>' +
+      '<span class="mc-line">' + esc(c.line) + '</span>' +
+      '<span class="mc-mission"><b>오늘의 미션</b>' + esc(c.mission) + '</span>' +
+      '<span class="mc-more">크게 보기 →</span>' +
+    '</button>';
+  }
+  function renderCards(){
+    var yu = CARDS.filter(function(c){ return c.aud === '유아용'; });
+    var a = CARDS.filter(function(c){ return c.aud === '아동용'; });
+    $('cards-list').innerHTML =
+      '<div class="cards-group"><h3>🧸 유아용 8종 — 취향·캐릭터 테마</h3><p class="cg-note">좋아하는 캐릭터와 행동을 골라 “오늘은 이 카드로!” 하고 뽑아 보세요. 카드를 누르면 큰 화면으로 보여 줘요.</p>' +
+      '<div class="cards-grid">' + yu.map(motifCardHTML).join('') + '</div></div>' +
+      '<div class="cards-group"><h3>🎯 아동용 3종 — 목표별</h3><p class="cg-note">학령기 아동에게는 오늘의 목표(감정조절·도움 요청·주변 살피기)를 한 줄로 알려 주는 카드가 좋아요.</p>' +
+      '<div class="cards-grid">' + a.map(motifCardHTML).join('') + '</div></div>';
+  }
+  $('cards-list').addEventListener('click', function(e){
+    var b = e.target.closest('[data-card]');
+    if(b) openStage(Number(b.getAttribute('data-card')));
+  });
+
+  var stageOverlay = $('card-stage');
+  var stageId = null;
+  function paintStage(){
+    var c = null;
+    CARDS.forEach(function(x){ if(x.id === stageId) c = x; });
+    if(!c) return;
+    stageOverlay.setAttribute('data-tone', c.tone);
+    $('stage-card').setAttribute('data-tone', c.tone);
+    $('stage-aud').textContent = c.aud + ' · ' + c.theme;
+    $('stage-emoji').textContent = c.emoji;
+    $('stage-line').textContent = c.line;
+    $('stage-speech').textContent = c.speech;
+    $('stage-mission').textContent = c.mission;
+    var cardEl = $('stage-card');
+    cardEl.style.animation = 'none';
+    void cardEl.offsetWidth;
+    cardEl.style.animation = '';
+  }
+  function openStage(id){
+    stageId = id;
+    paintStage();
+    stageOverlay.hidden = false;
+    syncScrollLock();
+    $('stage-close').focus({ preventScroll: true });
+  }
+  function closeStage(){
+    stageOverlay.hidden = true;
+    syncScrollLock();
+  }
+  function drawRandomCard(){
+    var others = CARDS.filter(function(c){ return c.id !== stageId; });
+    var c = others[Math.floor(Math.random() * others.length)];
+    stageId = c.id;
+    paintStage();
+  }
+  $('stage-close').addEventListener('click', closeStage);
+  stageOverlay.addEventListener('click', function(e){ if(e.target === stageOverlay) closeStage(); });
+  $('stage-draw').addEventListener('click', drawRandomCard);
+  $('draw-card-btn').addEventListener('click', function(){ openStage(CARDS[Math.floor(Math.random() * CARDS.length)].id); });
+  $('stage-print').addEventListener('click', function(){
+    stageOverlay.hidden = true;
+    openPrint([stageId], true);
+  });
+
+  /* ---------------- print ---------------- */
+  var printOverlay = $('print-overlay');
+  var printReturnStage = false;
+
+  function printCardHTML(c){
+    return '<div class="print-card" data-tone="' + c.tone + '">' +
+      '<div class="prc-top"><span class="prc-aud">' + esc(c.aud) + ' · ' + esc(c.theme) + '</span><span class="prc-star" aria-hidden="true">⭐</span></div>' +
+      '<div class="prc-emoji" aria-hidden="true">' + c.emoji + '</div>' +
+      '<div class="prc-line">' + esc(c.line) + '</div>' +
+      '<div class="prc-mission"><b>오늘의 미션</b>' + esc(c.mission) + '</div>' +
+    '</div>';
+  }
+  function openPrint(ids, fromStage){
+    printReturnStage = !!fromStage;
+    var cards = ids.map(function(id){ var c = null; CARDS.forEach(function(x){ if(x.id === id) c = x; }); return c; }).filter(Boolean);
+    $('print-title').textContent = cards.length === 1
+      ? '🖨️ 인쇄용 카드 1장 — ' + cards[0].aud + ' · ' + cards[0].theme
+      : '🖨️ 인쇄용 카드 시트 — 전체 ' + cards.length + '장 (A4 2장)';
+    $('print-sheet').innerHTML = cards.map(printCardHTML).join('');
+    printOverlay.hidden = false;
+    syncScrollLock();
+    $('print-go').focus({ preventScroll: true });
+  }
+  function closePrint(){
+    printOverlay.hidden = true;
+    if(printReturnStage){ printReturnStage = false; stageOverlay.hidden = false; }
+    syncScrollLock();
+  }
+  $('print-close').addEventListener('click', closePrint);
+  $('print-go').addEventListener('click', function(){ window.print(); });
+  $('print-sheet-btn').addEventListener('click', function(){
+    openPrint(CARDS.map(function(c){ return c.id; }), false);
+  });
+
+  /* ---------------- session ---------------- */
+  function updateSessionBadge(){
+    var n = state.order.length;
+    var badge = $('session-count');
+    badge.textContent = n;
+    badge.classList.toggle('zero', n === 0);
+  }
+
+  function renderSession(){
+    syncOrder();
+    updateSessionBadge();
+    var ids = state.order;
+    var doneCount = ids.filter(function(id){ return !!state.done[id]; }).length;
+    $('session-summary').textContent = '담긴 놀이 ' + ids.length + '개 · 완료 ' + doneCount + '개';
+    var el = $('session-list');
+    if(!ids.length){
+      el.innerHTML = '<div class="empty">🍃 오늘의 수업함이 비어 있어요.<br>놀이 40선에서 놀이를 열고 <b>📋 수업함에 담기</b>를 누르거나, 카드의 <b>☆</b>를 눌러 담아 보세요.</div>';
+      return;
+    }
+    el.innerHTML = ids.map(function(id, idx){
+      var p = BY_ID[id];
+      if(!p) return '';
+      var a = AREA_BY[p.area];
+      var done = !!state.done[id];
+      var memo = state.memo[id] || '';
+      return '<div class="sess-item' + (done ? ' done' : '') + '" data-area="' + p.area + '" data-id="' + id + '">' +
+        '<div class="si-main">' +
+          '<label class="si-check" aria-label="수업 완료 표시"><input type="checkbox" data-act="done"' + (done ? ' checked' : '') + '><span class="si-checkmark">✓</span></label>' +
+          '<div class="si-info">' +
+            '<button class="si-title" type="button" data-act="open"><span class="si-num">' + pad(idx + 1) + '</span><span class="si-name">' + p.emoji + ' ' + esc(p.title) + '</span><span class="si-badge">' + a.emoji + ' ' + esc(a.short) + '</span></button>' +
+            '<div class="si-goal">🎯 ' + esc(p.goal) + ' · ' + esc(p.people) + ' · ' + p.duration + '분</div>' +
+          '</div>' +
+          '<div class="si-btns">' +
+            '<button type="button" data-act="up" aria-label="위로"' + (idx === 0 ? ' disabled' : '') + '>↑</button>' +
+            '<button type="button" data-act="down" aria-label="아래로"' + (idx === ids.length - 1 ? ' disabled' : '') + '>↓</button>' +
+            '<button type="button" data-act="remove" aria-label="수업함에서 빼기">✕</button>' +
+          '</div>' +
+        '</div>' +
+        '<input class="si-memo" data-act="memo" data-id="' + id + '" type="text" placeholder="간단 메모 — 예: 2인으로 하니 잘 참음, 다음엔 타이머 3분" value="' + esc(memo) + '">' +
+      '</div>';
+    }).join('');
+  }
+
+  function moveSession(id, dir){
+    var i = state.order.indexOf(id);
+    var j = i + dir;
+    if(i === -1 || j < 0 || j >= state.order.length) return;
+    var tmp = state.order[i]; state.order[i] = state.order[j]; state.order[j] = tmp;
+    save(); renderSession();
+  }
+
+  $('session-list').addEventListener('click', function(e){
+    var btn = e.target.closest('[data-act]');
+    if(!btn) return;
+    var item = btn.closest('.sess-item');
+    if(!item) return;
+    var id = Number(item.getAttribute('data-id'));
+    var act = btn.getAttribute('data-act');
+    if(act === 'open') openDetail(id);
+    else if(act === 'up') moveSession(id, -1);
+    else if(act === 'down') moveSession(id, 1);
+    else if(act === 'remove'){ removeFromSession(id); showToast('수업함에서 뺐어요.'); }
+  });
+  $('session-list').addEventListener('change', function(e){
+    var cb = e.target.closest('input[data-act="done"]');
+    if(!cb) return;
+    var item = cb.closest('.sess-item');
+    var id = Number(item.getAttribute('data-id'));
+    state.done[id] = cb.checked;
+    item.classList.toggle('done', cb.checked);
+    save();
+    var doneCount = state.order.filter(function(x){ return !!state.done[x]; }).length;
+    $('session-summary').textContent = '담긴 놀이 ' + state.order.length + '개 · 완료 ' + doneCount + '개';
+  });
+  $('session-list').addEventListener('input', function(e){
+    var inp = e.target.closest('input[data-act="memo"]');
+    if(!inp) return;
+    var id = Number(inp.getAttribute('data-id'));
+    state.memo[id] = inp.value;
+    save();
+    var d = $('d-memo');
+    if(activeId === id && d) d.value = inp.value;
+  });
+
+  function armable(btn, armedLabel, action){
+    var armed = false, t = null, orig = btn.innerHTML;
+    btn.addEventListener('click', function(){
+      if(!armed){
+        armed = true;
+        btn.innerHTML = armedLabel;
+        btn.classList.add('armed');
+        t = setTimeout(function(){ armed = false; btn.innerHTML = orig; btn.classList.remove('armed'); }, 3200);
+      } else {
+        clearTimeout(t); armed = false;
+        btn.innerHTML = orig; btn.classList.remove('armed');
+        action();
+      }
+    });
+  }
+  armable($('session-reset'), '한 번 더 누르면 초기화!', function(){
+    state.done = {}; state.memo = {};
+    save(); refreshAll();
+    showToast('🧹 수업 기록(완료·메모)을 초기화했어요.');
+  });
+  armable($('session-clear'), '한 번 더 누르면 비워요!', function(){
+    state.favs = []; state.bin = []; state.order = [];
+    state.done = {}; state.memo = {}; state.obs = {};
+    save(); refreshAll();
+    showToast('🗑️ 수업함을 비웠어요.');
+  });
+
+  /* ---------------- misc ---------------- */
+  function syncScrollLock(){
+    var any = !detailOverlay.hidden || !stageOverlay.hidden || !printOverlay.hidden;
+    document.body.classList.toggle('no-scroll', any);
+  }
+  document.addEventListener('keydown', function(e){
+    if(e.key !== 'Escape') return;
+    if(!printOverlay.hidden) closePrint();
+    else if(!stageOverlay.hidden) closeStage();
+    else if(!detailOverlay.hidden) closeDetail();
+  });
+
+  function refreshAll(){
+    renderPlays();
+    renderSession();
+    updateDetailButtons();
+  }
+
+  /* ---------------- init ---------------- */
+  renderCards();
+  renderSession();
+  renderPlays();
+  applyHash();
+  paintTimer();
+  updateDetailButtons();
+})();
+</script>
+</body>
+</html>
