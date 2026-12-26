@@ -136,7 +136,7 @@
   .sb-tags .pill{background:rgba(255,255,255,.8);border-color:var(--a-line);color:var(--a-deep);}
   .sheet-body{overflow-y:auto;-webkit-overflow-scrolling:touch;padding:14px 18px 22px;}
   .d-art{margin:0 0 13px;background:#FFFFFF;border:1.5px solid var(--a-line);border-radius:16px;padding:8px;display:flex;align-items:center;justify-content:center;box-shadow:var(--shadow-soft);}
-  .d-art img{display:block;width:auto;max-width:100%;height:auto;max-height:min(40vh,340px);object-fit:contain;border-radius:11px;}
+  .d-art img{display:block;width:100%;max-width:560px;height:auto;object-fit:contain;border-radius:11px;}
   .d-art-cap{margin:7px 0 0;text-align:center;font-size:11.5px;font-weight:800;color:var(--ink-3);letter-spacing:.01em;}
   .meta-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;}
   .meta{background:var(--paper-2);border:1px solid var(--line);border-radius:12px;padding:8px 11px;}
@@ -345,7 +345,6 @@
     .pc-fav{width:32px;height:32px;font-size:17px;top:6px;right:6px;}
     .pc-title{font-size:15px;}
     .pc-sum{-webkit-line-clamp:2;font-size:12px;}
-    .d-art img{max-height:34vh;}
     .diff-grid{grid-template-columns:1fr;}
     .cards-grid{grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px;}
     .motif-card{min-height:160px;padding:11px 11px 10px;}
@@ -701,7 +700,7 @@
   function $(id){ return document.getElementById(id); }
   function esc(s){ return String(s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
   function pad(n){ return (n < 10 ? '0' : '') + n; }
-  var ILLUS_V = 2;
+  var ILLUS_V = 3;
   var IMG_INLINE = null; /* __IMG_INLINE__ */
   function illusSrc(id){
     if(IMG_INLINE && IMG_INLINE[id]) return IMG_INLINE[id];
@@ -790,7 +789,7 @@
     var tags = p.tags.map(function(t){ return '<span class="pill">' + esc(t) + '</span>'; }).join('');
     return '<div class="play-card" data-area="' + p.area + '" data-id="' + p.id + '" role="button" tabindex="0" aria-label="' + esc(pad(p.id) + ' ' + p.title + ' — ' + p.goal) + '">' +
       '<div class="pc-thumb">' +
-        '<img class="pc-img" src="' + illusSrc(p.id) + '" alt="' + esc(p.title + ' 놀이 방법 삽화') + '" loading="lazy" decoding="async" width="400" height="400">' +
+        '<img class="pc-img" src="' + illusSrc(p.id) + '" alt="' + esc(p.title + ' 놀이 방법 삽화') + '" loading="lazy" decoding="async" width="420" height="315">' +
         '<span class="pc-emoji" aria-hidden="true">' + p.emoji + '</span>' +
         '<button class="pc-fav' + (fav ? ' on' : '') + '" type="button" aria-label="즐겨찾기" aria-pressed="' + (fav ? 'true' : 'false') + '" data-fav="' + p.id + '">' + (fav ? '★' : '☆') + '</button>' +
       '</div>' +
