@@ -334,6 +334,10 @@
   .mat-rule b.fact { background: #BFE5C8; }
   .mat-rule b.think { background: #D9C8F5; }
   .mat-rule b.glasses { background: #F9D9A8; }
+  .mat-rule b.s-ok { background: #8FCFE1; }
+  .mat-rule b.s-no { background: #F08F92; }
+  .mat-rule b.s-tri { background: #CDB2DC; }
+  .mat-tag.sage { background: #E8F3E0; color: #3E6A39; }
   .mat-group { margin-top: 26px; }
   .mat-sec-head { display: flex; flex-direction: column; gap: 6px; }
   .mat-sec-head h2 { margin: 0; font-size: 21px; font-weight: 800; letter-spacing: -0.02em; }
@@ -1236,6 +1240,35 @@
     }
   ];
 
+  var MATERIALS_SOCIAL = [
+    {
+      id: 'social1',
+      tags: [['초2 수준', 'green'], ['A4 세로 10쪽', 'plain'], ['오리지널 제작 · 가상 인물', 'sage']],
+      title: '이럴 땐 왜 그럴까? 어떻게 말할까? — 사회적 상황 이야기 1편',
+      desc: '내가 먼저 한 일을 되감아 보고 친구 마음을 읽어 보는 <b>사회적 상황 이야기</b> 1편이에요. 7가지 상황에 빈 템플릿 1쪽을 더해 <b>10쪽</b>으로 만들었어요. <b>세이지 그린 O/X/△</b>(좋아요 · 안 돼요 · 상황에 따라 달라요)와 <b>원인 되감기 → 친구 기분 → 오해 vs 진짜 이유 → 다음엔 이렇게 말해 봐요</b> 순서로 활동해요. 100% 오리지널 · 가상 인물 전용 · 개인정보 없음.',
+      pages: [
+        ['1쪽', '표지 ‘이럴 땐 왜 그럴까? 어떻게 말할까?’ — 4단계 약속(내가 먼저 한 일 · 친구 기분 · 진짜 이유 · 어떻게 말할까?) + 이름·날짜'],
+        ['2쪽', '선생님·부모용 활용 안내 — 거꾸로 되감기 질문법 3가지 · O/X/△ 해석 · 상황별 참고 답'],
+        ['3쪽', '상황 1 · 친구 과자 — 묻지 않고 손을 뻗어 과자를 집어 먹었을 때'],
+        ['4쪽', '상황 2 · 새치기 — 줄을 서지 않고 친구들 앞으로 먼저 들어갔을 때'],
+        ['5쪽', '상황 3 · 그림에 물감 — 붓을 흔들다 친구 그림에 물감이 튀었을 때'],
+        ['6쪽', '상황 4 · 블록 탑 — 뛰어가다 부딪혀 블록 탑이 무너졌을 때'],
+        ['7쪽', '상황 5 · 친구 차례 장난감 — 차례를 기다리지 않고 먼저 가져갔을 때'],
+        ['8쪽', '상황 6 · 말 끊기 — 친구 말을 끊고 내 이야기만 했을 때'],
+        ['9쪽', '상황 7 · 모둠 놀이 규칙 — 규칙을 무시하고 내 마음대로 하려 했을 때'],
+        ['10쪽', '빈 시트 — 오늘 있었던 일을 적고 같은 순서로 정리하는 빈 템플릿']
+      ],
+      imgs: [
+        ['img/materials/social_story_1_p1.webp', '1쪽 표지'],
+        ['img/materials/social_story_1_p3.webp', '3쪽 상황 1 · 친구 과자'],
+        ['img/materials/social_story_1_p4.webp', '4쪽 상황 2 · 새치기'],
+        ['img/materials/social_story_1_p10.webp', '10쪽 빈 템플릿']
+      ],
+      pdf: 'files/social_story_part1_10p.pdf',
+      downloadName: '이럴땐_왜그럴까_사회적상황이야기_1편_10쪽.pdf'
+    }
+  ];
+
   function materialCardHtml(m) {
     var main = m.imgs[0];
     var thumbs = m.imgs.map(function (im, i) {
@@ -1266,7 +1299,7 @@
     view.innerHTML =
       '<section class="mat-banner">' +
         '<h1>📚 한글·자료실</h1>' +
-        '<p>한글 해독 수업에 쓰는 <b>3색 엘코닌 박스</b> 활동지·『모두의 한글』 공개 게시물 정리 노트와, 사실과 생각을 가려 내는 마음 수업 자료 <b>『사실과 생각』</b> 1·2편을 모았어요. 미리보기로 펼쳐 보거나 PDF로 내려받아 인쇄할 수 있어요.</p>' +
+        '<p>한글 해독 수업에 쓰는 <b>3색 엘코닌 박스</b> 활동지·『모두의 한글』 공개 게시물 정리 노트와, 사실과 생각을 가려 내는 마음 수업 자료 <b>『사실과 생각』</b> 1·2편, 사회적 상황을 읽고 말해 보는 <b>『이럴 땐 왜 그럴까?』 사회적 상황 이야기</b> 1편을 모았어요. 미리보기로 펼쳐 보거나 PDF로 내려받아 인쇄할 수 있어요.</p>' +
       '</section>' +
 
       '<section class="mat-group" aria-labelledby="matHangulTitle">' +
@@ -1299,11 +1332,27 @@
         '<div class="mat-grid">' + MATERIALS_FACT.map(materialCardHtml).join('') + '</div>' +
       '</section>' +
 
+      '<section class="mat-group" aria-labelledby="matSocialTitle">' +
+        '<div class="mat-sec-head">' +
+          '<h2 id="matSocialTitle">🌿 사회적 상황 이야기 · 이럴 땐 왜 그럴까?</h2>' +
+          '<p>초등 2학년 언어 수준. 내가 먼저 한 일을 되감아 보고, 친구의 진짜 이유를 찾고, 다음엔 어떻게 말할지 연습해요. 7가지 상황 + 빈 템플릿 1쪽, 모두 <b>가상 인물</b>로 새로 지은 그림과 이야기예요.</p>' +
+          '<div class="mat-rules" aria-label="사회적 상황 이야기 약속">' +
+            '<span class="mat-rule"><b class="s-ok">O</b>좋아요 = 친구도 나도 기분이 좋아지는 말·행동</span>' +
+            '<span class="mat-rule"><b class="s-no">X</b>안 돼요 = 친구가 속상해지는 말·행동</span>' +
+            '<span class="mat-rule"><b class="s-tri">△</b>상황에 따라 달라요</span>' +
+            '<span class="mat-rule tip">↩️ 원인 되감기</span>' +
+            '<span class="mat-rule tip">💭 오해 vs 진짜 이유</span>' +
+            '<span class="mat-rule tip">🗣️ 다음엔 이렇게 말해 봐요</span>' +
+          '</div>' +
+        '</div>' +
+        '<div class="mat-grid">' + MATERIALS_SOCIAL.map(materialCardHtml).join('') + '</div>' +
+      '</section>' +
+
       '<div class="mat-foot">' +
         '<b>안내</b> · 유료 상업 교재인 『모두의 한글』(ON FCT LAB)의 원본 파일은 이곳에 포함하지 않았어요. ' +
         '위 PDF는 <b>직접 제작한 오리지널 활동지</b>(3색 엘코닌 박스 · 『사실과 생각』 1·2편)와 <b>인스타그램 공개 게시물을 요약한 정리 노트</b>이며, 교재·과정의 공식 자료가 아니에요. ' +
         '정리 노트에서는 게시물에서 직접 확인된 사실(<b>게시물 확인</b>)과 일반 임상 경험에 기반한 적용 제안(<b>임상 제안</b>)을 구분해 표기했어요. ' +
-        '『사실과 생각』 활동지는 아동 이름·사진 없이 새로 지은 그림과 문항으로만 만들었어요. 수업·가정용으로 자유롭게 인쇄해 쓸 수 있어요.' +
+        '『사실과 생각』 활동지와 『이럴 땐 왜 그럴까?』 사회적 상황 이야기 1편은 아동 이름·사진 없이 새로 지은 가상 인물 그림과 이야기로만 만들었어요(100% 오리지널 · 개인정보 없음). 수업·가정용으로 자유롭게 인쇄해 쓸 수 있어요.' +
       '</div>';
   }
 
